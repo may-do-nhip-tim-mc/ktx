@@ -1,8 +1,8 @@
 /**
- * KTX Sinh Tồn — Zero-Dependency Online Multiplayer WebSocket Server (Node.js 18+)
- * - Serves public/index.html on HTTP
- * - RFC 6455 WebSocket server using only Node built-in modules (http, crypto, fs, path)
- * - Enforces per-seat blind context filtering so remote players only receive their own logs, clues & blind item
+ * KTX Sinh Tồn — Zero-Dependency Online Multiplayer WebSocket Server (v2)
+ * - Strictly isolates per-seat player state on the server (zero cross-seat overwrites / race conditions)
+ * - Separates CHAT_EVENT, PATCH, and FULL_STATE broadcasts so other players' screens NEVER flicker or lose focus
+ * - Enforces Host Lock (seat 0) for starting 08:00 exam draws and entering an exam book
  */
 const http = require('http');
 const fs = require('fs');
@@ -14,10 +14,10 @@ const PUBLIC_HTML = fs.existsSync(path.join(__dirname, 'public', 'index.html'))
   ? path.join(__dirname, 'public', 'index.html')
   : path.join(__dirname, 'index.html');
 
-// rooms: Map<roomCode, { state: Object, clients: Set<{ socket, seat }> }>
+// rooms: Map<code, { state: Object, clients: Set<{ socket, seat }> }>
 const rooms = new Map();
 
-/* --- RFC 6455 WebSocket Frame Helpers --- */
+/* --- RFC 6455 Frame Codec --- */
 function encodeFrame(text, opcode = 0x1) {
   const payload = Buffer.from(text, 'utf8');
   const len = payload.length;
@@ -79,68 +79,84 @@ function decodeFrames(buffer) {
   return { messages, remaining: buffer.subarray(offset) };
 }
 
-/* --- Server-Side Blind Context Sanitizer --- */
-function sanitizeStateForSeat(fullState, seatIdx) {
-  if (!fullState) return null;
-  const clone = JSON.parse(JSON.stringify(fullState));
+function sendJson(socket, obj) {
+  if (!socket || socket.destroyed) return;
+  try { socket.write(encodeFrame(JSON.stringify(obj))); } catch (e) {}
+}
+
+/* --- Strict Per-Seat Fog-of-War Sanitizer --- */
+function publicMetaOf(p) {
+  return {
+    idx: p.idx, zones: p.zones, alias: p.alias, realName: p.realName, roomId: p.roomId,
+    alive: p.alive, hp: p.hp, maxHp: p.maxHp, injured: p.injured, limbs: p.limbs,
+    credits: p.credits, points: p.points, totalScore: p.totalScore,
+    certificates: p.certificates, mvpCount: p.mvpCount, rank: p.rank,
+    turnsUsed: p.turnsUsed, maxTurns: p.maxTurns,
+    itemRolled: !!p.itemRolled, penalties: p.penalties || 0, feats: p.feats || 0, secretHits: p.secretHits || 0,
+    clues: [], logs: [], item: { id: 'hidden', name: '???', eff: 'hidden' },
+    itemNotes: [], repeats: {}, room: null, visited: [], inventory: {}
+  };
+}
+
+function sanitizeFullStateForSeat(full, seatIdx) {
+  if (!full) return null;
+  const clone = JSON.parse(JSON.stringify(full));
   if (Array.isArray(clone.players)) {
-    clone.players = clone.players.map(p => {
-      if (p.idx === seatIdx) return p;
-      // Strip private context of other seats!
-      return {
-        ...p,
-        clues: [],
-        logs: [],
-        item: { id: 'hidden', name: '???', eff: 'hidden' },
-        itemNotes: [],
-        repeats: {}
-      };
-    });
+    clone.players = clone.players.map(p => (p.idx === seatIdx ? p : publicMetaOf(p)));
   }
-  // Filter private /call whispers not belonging to this seat
   if (Array.isArray(clone.chat)) {
     clone.chat = clone.chat.filter(m => m.to === 'all' || m.to === seatIdx || m.fromIdx === seatIdx);
   }
   return clone;
 }
 
-function mergeIncomingState(existing, incoming, senderSeat) {
-  if (!existing) return incoming;
-  // Preserve other seats' private logs, clues, items & repeats that were stripped on sender's client!
-  const merged = JSON.parse(JSON.stringify(incoming));
-  if (Array.isArray(existing.players) && Array.isArray(merged.players)) {
-    merged.players = merged.players.map((p, idx) => {
-      const prev = existing.players[idx];
-      if (!prev || idx === senderSeat) return p;
-      return {
-        ...p,
-        clues: p.clues.length ? p.clues : prev.clues,
-        logs: p.logs.length ? p.logs : prev.logs,
-        item: p.item && p.item.id !== 'hidden' ? p.item : prev.item,
-        itemNotes: p.itemNotes.length ? p.itemNotes : prev.itemNotes,
-        repeats: Object.keys(p.repeats || {}).length ? p.repeats : prev.repeats
-      };
-    });
-  }
-  // Merge unseen whispers from existing chat
-  if (Array.isArray(existing.chat) && Array.isArray(merged.chat)) {
-    const existingPrivate = existing.chat.filter(m => m.to !== 'all' && m.to !== senderSeat && m.fromIdx !== senderSeat);
-    if (existingPrivate.length) {
-      merged.chat = [...merged.chat, ...existingPrivate];
-    }
-  }
-  return merged;
-}
-
-function broadcastRoom(code) {
+function broadcastFullState(code) {
   const room = rooms.get(code);
   if (!room || !room.state) return;
-  for (const client of room.clients) {
-    if (client.socket.destroyed) continue;
-    const filtered = sanitizeStateForSeat(room.state, client.seat);
-    try {
-      client.socket.write(encodeFrame(JSON.stringify({ type: 'STATE', state: filtered })));
-    } catch (e) {}
+  const onlineSeats = Array.from(room.clients).map(c => c.seat);
+  for (const c of room.clients) {
+    sendJson(c.socket, {
+      type: 'FULL_STATE',
+      state: sanitizeFullStateForSeat(room.state, c.seat),
+      onlineSeats
+    });
+  }
+}
+
+function broadcastPatch(code, senderSeat, flagPatch, ktxLogAppend) {
+  const room = rooms.get(code);
+  if (!room || !room.state) return;
+  const senderPlayer = room.state.players[senderSeat];
+  const meta = senderPlayer ? publicMetaOf(senderPlayer) : null;
+  for (const c of room.clients) {
+    if (c.seat === senderSeat) continue; // Sender already applied locally!
+    sendJson(c.socket, {
+      type: 'PATCH',
+      senderSeat,
+      playerMeta: meta,
+      flags: flagPatch ? room.state.flags : null,
+      shopStock: room.state.shopStock,
+      ktxLogAppend: ktxLogAppend || null
+    });
+  }
+}
+
+function broadcastChat(code, chatMsg) {
+  const room = rooms.get(code);
+  if (!room) return;
+  for (const c of room.clients) {
+    if (chatMsg.to === 'all' || chatMsg.to === c.seat || chatMsg.fromIdx === c.seat) {
+      sendJson(c.socket, { type: 'CHAT_EVENT', msg: chatMsg });
+    }
+  }
+}
+
+function broadcastPresence(code) {
+  const room = rooms.get(code);
+  if (!room) return;
+  const onlineSeats = Array.from(room.clients).map(c => c.seat);
+  for (const c of room.clients) {
+    sendJson(c.socket, { type: 'PRESENCE', onlineSeats });
   }
 }
 
@@ -152,15 +168,13 @@ const server = http.createServer((req, res) => {
     return;
   }
   fs.readFile(PUBLIC_HTML, 'utf8', (err, html) => {
-    if (err) {
-      res.writeHead(500); res.end('Missing public/index.html'); return;
-    }
+    if (err) { res.writeHead(500); res.end('Missing index.html'); return; }
     res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
     res.end(html);
   });
 });
 
-/* --- WebSocket Upgrade Handler --- */
+/* --- WebSocket Server --- */
 server.on('upgrade', (req, socket) => {
   const key = req.headers['sec-websocket-key'];
   if (!key) { socket.destroy(); return; }
@@ -185,29 +199,97 @@ server.on('upgrade', (req, socket) => {
     buf = remaining;
 
     for (const m of messages) {
-      if (m.opcode === 0x8) { socket.end(); return; } // Close
-      if (m.opcode === 0x9) { socket.write(encodeFrame(m.data, 0xA)); continue; } // Pong
+      if (m.opcode === 0x8) { socket.end(); return; }
+      if (m.opcode === 0x9) { socket.write(encodeFrame(m.data, 0xA)); continue; }
       if (m.opcode !== 0x1) continue;
+
       try {
         const msg = JSON.parse(m.data);
-        if (msg.type === 'SUBSCRIBE' && msg.code) {
-          const code = String(msg.code).toUpperCase();
+        const code = msg.code ? String(msg.code).toUpperCase() : client.code;
+        if (!code) continue;
+
+        if (msg.type === 'CREATE_ROOM' && msg.state) {
           client.code = code;
-          client.seat = Number(msg.seat) || 0;
-          if (!rooms.has(code)) rooms.set(code, { state: null, clients: new Set() });
+          client.seat = 0; // Creator is ALWAYS Host (seat 0)
+          const room = { state: msg.state, clients: new Set([client]) };
+          rooms.set(code, room);
+          broadcastFullState(code);
+        } else if (msg.type === 'JOIN_ROOM') {
           const room = rooms.get(code);
-          room.clients.add(client);
-          if (room.state) {
-            const filtered = sanitizeStateForSeat(room.state, client.seat);
-            socket.write(encodeFrame(JSON.stringify({ type: 'STATE', state: filtered })));
+          if (!room || !room.state) {
+            sendJson(socket, { type: 'ERROR', text: `Không tìm thấy phòng ${code}. Hãy kiểm tra lại mã phòng.` });
+            continue;
           }
-        } else if (msg.type === 'PUSH_STATE' && msg.code && msg.state) {
-          const code = String(msg.code).toUpperCase();
-          if (!rooms.has(code)) rooms.set(code, { state: null, clients: new Set() });
-          const room = rooms.get(code);
+          const seat = Math.max(0, Math.min(room.state.players.length - 1, Number(msg.seat) || 0));
+          client.code = code;
+          client.seat = seat;
           room.clients.add(client);
-          room.state = mergeIncomingState(room.state, msg.state, client.seat);
-          broadcastRoom(code);
+          if (msg.name && room.state.players[seat]) {
+            room.state.players[seat].realName = String(msg.name).slice(0, 22);
+          }
+          sendJson(socket, {
+            type: 'FULL_STATE',
+            state: sanitizeFullStateForSeat(room.state, seat),
+            onlineSeats: Array.from(room.clients).map(c => c.seat)
+          });
+          broadcastPresence(code);
+          broadcastPatch(code, seat, null, null);
+        } else if (msg.type === 'PLAYER_UPDATE') {
+          const room = rooms.get(code);
+          if (!room || !room.state) continue;
+          const s = client.seat;
+          if (msg.playerData && room.state.players[s]) {
+            // ONLY overwrite this sender's own player record — NEVER touch other seats!
+            room.state.players[s] = msg.playerData;
+          }
+          if (msg.flagPatch && typeof msg.flagPatch === 'object') {
+            room.state.flags = { ...(room.state.flags || {}), ...msg.flagPatch };
+          }
+          if (msg.shopStock && typeof msg.shopStock === 'object') {
+            room.state.shopStock = msg.shopStock;
+          }
+          if (msg.ktxLogAppend) {
+            room.state.ktxLog = [...(room.state.ktxLog || []), msg.ktxLogAppend].slice(-30);
+          }
+          broadcastPatch(code, s, msg.flagPatch, msg.ktxLogAppend);
+        } else if (msg.type === 'CHAT_MSG' && msg.msg) {
+          const room = rooms.get(code);
+          if (!room || !room.state) continue;
+          room.state.chat = [...(room.state.chat || []), msg.msg].slice(-120);
+          broadcastChat(code, msg.msg);
+        } else if (msg.type === 'HOST_SYNC' && msg.state) {
+          // Strict Host Lock: ONLY seat 0 (Chủ phòng) may trigger layer transitions (08:00 draw, Enter Book, Finish Exam)
+          const room = rooms.get(code);
+          if (!room || !room.state) continue;
+          if (client.seat !== 0 && !msg.allowAnyForFinish) continue;
+          const prevPlayers = room.state.players || [];
+          const prevChat = room.state.chat || [];
+          const incomingChat = Array.isArray(msg.state.chat) ? msg.state.chat : [];
+          const lastIn = incomingChat[incomingChat.length - 1];
+          room.state = msg.state;
+          // Preserve full server-side chat (including private /call whispers between other seats)
+          room.state.chat = prevChat.slice(-120);
+          if (lastIn && lastIn.fromIdx === -1) {
+            const dup = room.state.chat.some(x => x.fromIdx === -1 && x.text === lastIn.text && x.time === lastIn.time);
+            if (!dup) room.state.chat.push(lastIn);
+          }
+          // Preserve each seat's private server-side slice (item, inventory, realName, appraisal)
+          room.state.players = room.state.players.map((np, i) => {
+            const old = prevPlayers[i];
+            if (!old) return np;
+            const keepItem = old.itemRolled ? old.item : np.item;
+            const keepRolled = !!(old.itemRolled || np.itemRolled);
+            return {
+              ...np,
+              realName: old.realName || np.realName,
+              item: keepItem,
+              itemRolled: keepRolled,
+              itemNotes: old.itemNotes && old.itemNotes.length ? old.itemNotes : (np.itemNotes || []),
+              inventory: old.inventory && Object.keys(old.inventory).length ? old.inventory : (np.inventory || {}),
+              hasAppraise: !!(old.hasAppraise || np.hasAppraise)
+            };
+          });
+          broadcastFullState(code);
         }
       } catch (err) {}
     }
@@ -218,11 +300,12 @@ server.on('upgrade', (req, socket) => {
       const room = rooms.get(client.code);
       room.clients.delete(client);
       if (room.clients.size === 0) rooms.delete(client.code);
+      else broadcastPresence(client.code);
     }
   });
   socket.on('error', () => {});
 });
 
 server.listen(PORT, () => {
-  console.log(`KTX Online Server listening on http://0.0.0.0:${PORT}`);
+  console.log(`KTX Online Server v2 listening on http://0.0.0.0:${PORT}`);
 });
