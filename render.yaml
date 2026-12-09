@@ -1,0 +1,8 @@
+services:
+  - type: web
+    name: ktx-sinh-ton-online
+    env: node
+    plan: free
+    buildCommand: ""
+    startCommand: "node server.js"
+    healthCheckPath: /health
