@@ -915,93 +915,107 @@ function build4ZoneExam(book, elapsedExams = 1) {
     morse_ref: `Bảng Morse: ${Object.entries(MORSE_TABLE).map(([k,v])=>`${k}:${v}`).join('  ')}`
   };
 
-  /* Each room defines visual SVG hotspots directly on the canvas (x,y,kind,id,label,needLight,puzzle,reqFlag,moveTo) */
+  /* Strict Non-Overlapping 12x8 RPG Maker Tile-Grid Slots (432x288 SVG) */
+  const SLOTS = {
+    W_LEFT:   { x: 64,  y: 48 },  // Top-left wall (back door / window / clock)
+    W_MID1:   { x: 164, y: 46 },  // Top-center-left wall (painting / map / wall scratch)
+    W_MID2:   { x: 266, y: 48 },  // Top-center-right wall (side door / breaker / window)
+    W_RIGHT:  { x: 364, y: 48 },  // Top-right wall (locked vault door / terminal)
+    F_TOP_L:  { x: 64,  y: 108 }, // Upper-left against wall (wardrobe hiding spot)
+    F_TOP_M:  { x: 170, y: 108 }, // Upper-center against wall (desk / counter / altar)
+    F_TOP_R:  { x: 362, y: 112 }, // Upper-right against wall (chute box / cabinet / drawer)
+    F_CENTER: { x: 216, y: 174 }, // Centerpiece on woven rug (puzzle table / chessboard / trap floor)
+    F_BOT_L:  { x: 76,  y: 208 }, // Lower-left floor (drawer / radio / exit window)
+    F_BOT_R:  { x: 356, y: 208 }  // Lower-right floor (ritual / trap / secondary object)
+  };
+  function hs(slotKey, obj) { const p = SLOTS[slotKey]; return { slot:slotKey, x:p.x, y:p.y, ...obj }; }
+
   const rooms = {
     z1_a:{ zone:'Z1', name:`${A.roomNames[0]} (${book.pastYear})`, links: gRank>=2?['z1_b','z1_c']:['z1_b'], dark:isDarkMap,
       desc: book.sensory,
       hotspots:[
-        { id:'z1_doc', kind:'desk_doc', x:92, y:168, label:'Tài liệu trên bàn' },
-        { id:'z1_lock', kind:'lock_door', x:345, y:118, label:`Khóa ${A.roomNames[1]}`, puzzle:{ type:z1Puz, target:'z1VaultOpen' }, openTo:'z1_b', openFlag:'z1VaultOpen' },
-        { id:'z1_search', kind:'drawer', x:185, y:192, label:'Ngăn tủ tối', needLight:true },
-        { id:'hide_spot', kind:'hide', x:36, y:142, label:A.hideName },
-        { id:'end_bail', kind:'exit_window', x:265, y:88, label:'Cửa sổ phụ' }
-      ].concat(gRank>=2 ? [{ id:'mv_z1_c', kind:'side_door', x:222, y:120, label:`→ ${A.extraRooms[0]}`, moveTo:'z1_c' }] : [])
+        hs('F_TOP_L', { id:'hide_spot', kind:'hide', label:A.hideName }),
+        hs('F_TOP_M', { id:'z1_doc', kind:'desk_doc', label:'Tài liệu trên bàn' }),
+        hs('W_RIGHT', { id:'z1_lock', kind:'lock_door', label:`Cửa ${A.roomNames[1]}`, puzzle:{ type:z1Puz, target:'z1VaultOpen' }, openTo:'z1_b', openFlag:'z1VaultOpen' }),
+        hs('F_BOT_L', { id:'z1_search', kind:'drawer', label:'Ngăn tủ tối', needLight:true }),
+        hs('W_LEFT',  { id:'end_bail', kind:'exit_window', label:'Cửa sổ phụ (Phá lối thoát)' })
+      ].concat(gRank>=2 ? [hs('W_MID2', { id:'mv_z1_c', kind:'side_door', label:`Sang ${A.extraRooms[0]}`, moveTo:'z1_c' })] : [])
     },
     z1_b:{ zone:'Z1', name:A.roomNames[1], links: gRank>=3?['z1_a','z1_d']:['z1_a'], lockedBy:'z1VaultOpen', lockHint:`Cửa ${A.roomNames[1]} vẫn khóa cứng.`, dark:isDarkMap,
-      desc:`Không khí bên trong ${A.roomNames[1]} lạnh hẳn xuống. Trên tường treo sơ đồ chịu lực ${gridSize}×${gridSize}; ở góc khuất có một chi tiết khác thường.`,
+      desc:`Không khí bên trong ${A.roomNames[1]} lạnh hẳn xuống. Trên tường treo sơ đồ chịu lực ${gridSize}×${gridSize}; ở góc phòng có một chi tiết khác thường.`,
       hotspots:[
-        { id:'mv_z1_a', kind:'back_door', x:38, y:126, label:`← ${A.roomNames[0]}`, moveTo:'z1_a' },
-        { id:'z1_blueprint', kind:'wall_map', x:195, y:92, label:`Sơ đồ ${gridSize}×${gridSize}`, puzzle:{ type:'trap_blueprint' } },
-        { id:'z1_ritual', kind:'ritual_spot', x:318, y:178, label:book.ritualAct, needLight:true },
-        { id:'hide_spot', kind:'hide', x:112, y:148, label:A.hideName },
-        { id:'final_code_act', kind:'terminal', x:356, y:112, label:'Mật mã đồng bộ', puzzle:{ type:'final_code' }, reqFlag:'readyFinal' }
-      ].concat(gRank>=3 ? [{ id:'mv_z1_d', kind:'side_door', x:266, y:116, label:'→ Ngách Cấm', moveTo:'z1_d' }] : [])
+        hs('W_LEFT',  { id:'mv_z1_a', kind:'back_door', label:`Về ${A.roomNames[0]}`, moveTo:'z1_a' }),
+        hs('W_MID1',  { id:'z1_blueprint', kind:'wall_map', label:`Sơ đồ sàn ${gridSize}×${gridSize}`, puzzle:{ type:'trap_blueprint' } }),
+        hs('F_TOP_L', { id:'hide_spot', kind:'hide', label:A.hideName }),
+        hs('F_BOT_R', { id:'z1_ritual', kind:'ritual_spot', label:book.ritualAct, needLight:true }),
+        hs('W_RIGHT', { id:'final_code_act', kind:'terminal', label:'Bảng nhập mật mã đồng bộ', puzzle:{ type:'final_code' }, reqFlag:'readyFinal' })
+      ].concat(gRank>=3 ? [hs('W_MID2', { id:'mv_z1_d', kind:'side_door', label:'Sang Ngách Đá Cấm', moveTo:'z1_d' })] : [])
     },
     z2_a:{ zone:'Z2', name:A.roomNames[2], links: gRank>=2?['z2_b','z2_c']:['z2_b'], dark:isDarkMap,
       desc:`Hành lang ${A.roomNames[2]} tối om, thoảng mùi ẩm lạnh. Trên vách có cầu dao phụ gỉ sét và một hộc sắt nằm ngay dưới miệng ống thông từ Tầng 3.`,
       hotspots:[
-        { id:'z2_wall', kind:'wall_scratch', x:116, y:102, label:'Vết khắc trên vách', needLight:true },
-        { id:'z2_z3help', kind:'desk_doc', x:212, y:168, label:'Mảnh sơ đồ', needLight:true },
-        { id:'z2_breaker', kind:'breaker', x:62, y:122, label:'Cầu dao phụ' },
-        { id:'z2_ironbox', kind:'chute_box', x:286, y:176, label:'Hộc sắt dưới ống' },
-        { id:'mv_z2_b', kind:'lock_door', x:358, y:118, label:`${A.roomNames[3]}`, moveTo:'z2_b', openFlag:'z2RoomOpen' },
-        { id:'z2_trap', kind:'dark_crack', x:172, y:126, label:'Cửa không biển số' },
-        { id:'hide_spot', kind:'hide', x:32, y:168, label:A.hideName },
-        { id:'end_bail', kind:'exit_window', x:245, y:76, label:'Lối thoát hông' }
-      ].concat(gRank>=2 ? [{ id:'mv_z2_c', kind:'side_door', x:310, y:118, label:`→ ${A.extraRooms[1]}`, moveTo:'z2_c' }] : [])
+        hs('W_LEFT',  { id:'z2_breaker', kind:'breaker', label:'Cầu dao phụ trên vách' }),
+        hs('W_MID1',  { id:'z2_wall', kind:'wall_scratch', label:'Vết khắc sau lớp vữa', needLight:true }),
+        hs('F_TOP_L', { id:'hide_spot', kind:'hide', label:A.hideName }),
+        hs('F_TOP_M', { id:'z2_z3help', kind:'desk_doc', label:'Mảnh sơ đồ trên bàn', needLight:true }),
+        hs('F_TOP_R', { id:'z2_ironbox', kind:'chute_box', label:'Hộc sắt dưới ống thả' }),
+        hs('W_RIGHT', { id:'mv_z2_b', kind:'lock_door', label:`Cửa ${A.roomNames[3]}`, moveTo:'z2_b', openFlag:'z2RoomOpen' }),
+        hs('F_BOT_R', { id:'z2_trap', kind:'dark_crack', label:'Cánh cửa không biển số' }),
+        hs('F_BOT_L', { id:'end_bail', kind:'exit_window', label:'Lối thoát hông (Phá cửa)' })
+      ].concat(gRank>=2 ? [hs('W_MID2', { id:'mv_z2_c', kind:'side_door', label:`Sang ${A.extraRooms[1]}`, moveTo:'z2_c' })] : [])
     },
     z2_b:{ zone:'Z2', name:A.roomNames[3], links:['z2_a'], lockedBy:'z2RoomOpen', lockHint:'Ổ khóa rỉ sét — cần chiếc chìa khóa thả từ tầng trên.', dark:isDarkMap,
       desc: useMorse
         ? `Bên trong ${A.roomNames[3]}, một rơ-le đồng tự gõ nhịp chấm-gạch đều đặn trong bóng tối.`
         : `Giữa ${A.roomNames[3]} treo một tấm khung nứt khắc 4 dòng chữ mờ.`,
       hotspots:[
-        { id:'mv_z2_a', kind:'back_door', x:38, y:126, label:`← ${A.roomNames[2]}`, moveTo:'z2_a' },
-        { id:'z2_cipher', kind:'wall_map', x:205, y:96, label:useMorse?'Máy gõ Morse':'Khung chữ khắc', puzzle:{ type:useMorse?'morse_decode':'acrostic' } },
-        { id:'z2_search', kind:'drawer', x:142, y:186, label:'Hộc tủ tối', needLight:true },
-        { id:'hide_spot', kind:'hide', x:320, y:154, label:A.hideName },
-        { id:'final_code_act', kind:'terminal', x:362, y:112, label:'Mật mã đồng bộ', puzzle:{ type:'final_code' }, reqFlag:'readyFinal' }
+        hs('W_LEFT',  { id:'mv_z2_a', kind:'back_door', label:`Về ${A.roomNames[2]}`, moveTo:'z2_a' }),
+        hs('W_MID1',  { id:'z2_cipher', kind:'wall_map', label:useMorse?'Máy gõ tín hiệu Morse':'Khung chữ khắc cổ', puzzle:{ type:useMorse?'morse_decode':'acrostic' } }),
+        hs('F_BOT_L', { id:'z2_search', kind:'drawer', label:'Hộc tủ tối', needLight:true }),
+        hs('F_TOP_L', { id:'hide_spot', kind:'hide', label:A.hideName }),
+        hs('W_RIGHT', { id:'final_code_act', kind:'terminal', label:'Bảng nhập mật mã đồng bộ', puzzle:{ type:'final_code' }, reqFlag:'readyFinal' })
       ]
     },
     z3_a:{ zone:'Z3', name:A.roomNames[4], links: gRank>=2?['z3_b','z3_c']:['z3_b'], dark:isDarkMap,
       desc:`Giữa ${A.roomNames[4]} đặt một bàn cơ quan cũ kỹ. Sát góc tường có miệng ống sắt tròn thông thẳng xuống Tầng 2.`,
       hotspots:[
-        { id:'z3_main', kind:'puzzle_table', x:188, y:162, label: z3Puz==='chess_mate2'?'Bàn cờ 6×6':(z3Puz==='lights_3x3'?'Bảng đèn 3×3':'Van áp suất'), puzzle:{ type:z3Puz, target:'hasZ3Key' } },
-        { id:'z3_dropkey', kind:'chute_box', x:292, y:172, label:'Ống thả → Tầng 2', reqFlag:'hasZ3Key' },
-        { id:'mv_z3_b', kind:'side_door', x:356, y:120, label:`→ ${A.roomNames[5]}`, moveTo:'z3_b' },
-        { id:'z3_trap', kind:'dark_crack', x:105, y:108, label:'Khe kính mờ' },
-        { id:'z3_search', kind:'drawer', x:112, y:190, label:'Kệ gỗ mục', needLight:true },
-        { id:'hide_spot', kind:'hide', x:38, y:152, label:A.hideName }
-      ].concat(gRank>=2 ? [{ id:'mv_z3_c', kind:'side_door', x:262, y:112, label:`→ ${A.extraRooms[2]}`, moveTo:'z3_c' }] : [])
+        hs('F_TOP_L',  { id:'hide_spot', kind:'hide', label:A.hideName }),
+        hs('F_CENTER', { id:'z3_main', kind:'puzzle_table', label: z3Puz==='chess_mate2'?'Bàn cờ vua 6×6':(z3Puz==='lights_3x3'?'Bảng ma trận đèn 3×3':'Cụm van áp suất'), puzzle:{ type:z3Puz, target:'hasZ3Key' } }),
+        hs('F_TOP_R',  { id:'z3_dropkey', kind:'chute_box', label:'Thả chìa xuống ống → Tầng 2', reqFlag:'hasZ3Key' }),
+        hs('W_RIGHT',  { id:'mv_z3_b', kind:'side_door', label:`Sang ${A.roomNames[5]}`, moveTo:'z3_b' }),
+        hs('W_MID1',   { id:'z3_trap', kind:'dark_crack', label:'Tấm gương đồng mờ' }),
+        hs('F_BOT_L',  { id:'z3_search', kind:'drawer', label:'Kệ gỗ mục', needLight:true })
+      ].concat(gRank>=2 ? [hs('W_MID2', { id:'mv_z3_c', kind:'side_door', label:`Sang ${A.extraRooms[2]}`, moveTo:'z3_c' })] : [])
     },
     z3_b:{ zone:'Z3', name:`${A.roomNames[5]}`, links:['z3_a'], dark:isDarkMap,
       desc:`Mặt sàn trải dài ${gridSize*gridSize} ô vuông giống hệt nhau. Phía bên kia là bệ công tắc đá.`,
       hotspots:[
-        { id:'mv_z3_a', kind:'back_door', x:38, y:126, label:`← ${A.roomNames[4]}`, moveTo:'z3_a' },
-        { id:'z3_floor', kind:'floor_grid', x:205, y:180, label:`Bước qua sàn ${gridSize}×${gridSize}`, puzzle:{ type:'blind_floor' } },
-        { id:'hide_spot', kind:'hide', x:102, y:148, label:A.hideName },
-        { id:'final_code_act', kind:'terminal', x:358, y:112, label:'Mật mã đồng bộ', puzzle:{ type:'final_code' }, reqFlag:'readyFinal' }
+        hs('W_LEFT',   { id:'mv_z3_a', kind:'back_door', label:`Về ${A.roomNames[4]}`, moveTo:'z3_a' }),
+        hs('F_CENTER', { id:'z3_floor', kind:'floor_grid', label:`Mặt sàn ${gridSize}×${gridSize}`, puzzle:{ type:'blind_floor' } }),
+        hs('F_TOP_L',  { id:'hide_spot', kind:'hide', label:A.hideName }),
+        hs('W_RIGHT',  { id:'final_code_act', kind:'terminal', label:'Bảng nhập mật mã đồng bộ', puzzle:{ type:'final_code' }, reqFlag:'readyFinal' })
       ]
     },
     z4_a:{ zone:'Z4', name:A.roomNames[6], links: gRank>=2?['z4_b','z4_c']:['z4_b'], dark:isDarkMap,
       desc:`Trong ${A.roomNames[6]}, mùi ozon và sắt ẩm trộn lẫn. Trên bàn đặt máy thu phát Radio rè nhẹ cạnh cơ quan khóa cửa thép.`,
       hotspots:[
-        { id:'z4_rules', kind:'desk_doc', x:96, y:172, label:'Sổ kỹ thuật' },
-        { id:'z4_main', kind:'puzzle_table', x:265, y:134, label: z4Puz==='alchemy_mix'?'Bàn pha chế':(z4Puz==='balance_valves'?'Cụm 3 van':'Hộp 4 dây màu'), puzzle:{ type:z4Puz, target:'z4PowerRoomOpen' } },
-        { id:'z4_radio', kind:'radio_box', x:176, y:166, label:'Radio MHz', puzzle:{ type:'radio' } },
-        { id:'mv_z4_b', kind:'lock_door', x:356, y:118, label:`${A.roomNames[7]}`, moveTo:'z4_b', openFlag:'z4PowerRoomOpen' },
-        { id:'z4_search', kind:'drawer', x:142, y:204, label:'Tủ đồ nghề', needLight:true },
-        { id:'hide_spot', kind:'hide', x:36, y:152, label:A.hideName }
-      ].concat(gRank>=2 ? [{ id:'mv_z4_c', kind:'lock_door', x:212, y:102, label:`${A.extraRooms[3]}`, moveTo:'z4_c', openFlag:'secretDoorOpen' }] : [])
+        hs('F_TOP_L',  { id:'hide_spot', kind:'hide', label:A.hideName }),
+        hs('F_TOP_M',  { id:'z4_rules', kind:'desk_doc', label:'Sổ hướng dẫn kỹ thuật' }),
+        hs('F_CENTER', { id:'z4_main', kind:'puzzle_table', label: z4Puz==='alchemy_mix'?'Bàn pha chế 3 bước':(z4Puz==='balance_valves'?'Cụm 3 van tổng':'Hộp nối 4 dây màu'), puzzle:{ type:z4Puz, target:'z4PowerRoomOpen' } }),
+        hs('F_BOT_L',  { id:'z4_radio', kind:'radio_box', label:'Máy thu phát Radio MHz', puzzle:{ type:'radio' } }),
+        hs('W_RIGHT',  { id:'mv_z4_b', kind:'lock_door', label:`Cửa ${A.roomNames[7]}`, moveTo:'z4_b', openFlag:'z4PowerRoomOpen' }),
+        hs('F_BOT_R',  { id:'z4_search', kind:'drawer', label:'Tủ đồ nghề gỉ sét', needLight:true })
+      ].concat(gRank>=2 ? [hs('W_MID2', { id:'mv_z4_c', kind:'lock_door', label:`Cửa ${A.extraRooms[3]}`, moveTo:'z4_c', openFlag:'secretDoorOpen' })] : [])
     },
     z4_b:{ zone:'Z4', name:A.roomNames[7], links: gRank>=3?['z4_a','z4_d']:['z4_a'], lockedBy:'z4PowerRoomOpen', lockHint:`Cửa thép vào ${A.roomNames[7]} vẫn đóng chặt.`, dark:isDarkMap,
       desc:`Bảng mạch tổng nối dọc bốn tầng kêu rì rì dưới ánh đèn yếu ớt, kế bên là thanh đồng cao áp bị hở.`,
       hotspots:[
-        { id:'mv_z4_a', kind:'back_door', x:38, y:126, label:`← ${A.roomNames[6]}`, moveTo:'z4_a' },
-        { id:'z4_master_on', kind:'breaker', x:186, y:118, label:'Đóng mạch tổng' },
-        { id:'z4_trap', kind:'dark_crack', x:278, y:164, label:'Thanh đồng hở' },
-        { id:'hide_spot', kind:'hide', x:104, y:156, label:A.hideName },
-        { id:'final_code_act', kind:'terminal', x:358, y:112, label:'Mật mã đồng bộ', puzzle:{ type:'final_code' }, reqFlag:'readyFinal' }
-      ].concat(gRank>=3 ? [{ id:'mv_z4_d', kind:'side_door', x:286, y:106, label:'→ Lối Ngầm', moveTo:'z4_d' }] : [])
+        hs('W_LEFT',  { id:'mv_z4_a', kind:'back_door', label:`Về ${A.roomNames[6]}`, moveTo:'z4_a' }),
+        hs('W_MID1',  { id:'z4_master_on', kind:'breaker', label:'Cầu dao tổng 4 tầng' }),
+        hs('F_BOT_R', { id:'z4_trap', kind:'dark_crack', label:'Thanh đồng cao áp hở' }),
+        hs('F_TOP_L', { id:'hide_spot', kind:'hide', label:A.hideName }),
+        hs('W_RIGHT', { id:'final_code_act', kind:'terminal', label:'Bảng nhập mật mã đồng bộ', puzzle:{ type:'final_code' }, reqFlag:'readyFinal' })
+      ].concat(gRank>=3 ? [hs('W_MID2', { id:'mv_z4_d', kind:'side_door', label:'Sang Lối Thoát Ngầm', moveTo:'z4_d' })] : [])
     }
   };
 
@@ -1009,52 +1023,51 @@ function build4ZoneExam(book, elapsedExams = 1) {
     rooms.z1_c = { zone:'Z1', name:A.extraRooms[0], links:['z1_a'], dark:true,
       desc:`Căn phòng phụ vắng lặng sau vách ${A.roomNames[0]}. Trên chiếc bàn đơn đặt một tờ cam kết viền đỏ còn ướt mực.`,
       hotspots:[
-        { id:'mv_z1_a', kind:'back_door', x:38, y:126, label:`← ${A.roomNames[0]}`, moveTo:'z1_a' },
-        { id:'ex_corrupt_read', kind:'desk_doc', x:176, y:166, label:'Đọc bản cam kết' },
-        { id:'end_corrupt', kind:'ritual_spot', x:295, y:166, label:'Ký tên chấp nhận' },
-        { id:'hide_spot', kind:'hide', x:106, y:148, label:A.hideName }
+        hs('W_LEFT',   { id:'mv_z1_a', kind:'back_door', label:`Về ${A.roomNames[0]}`, moveTo:'z1_a' }),
+        hs('F_TOP_L',  { id:'hide_spot', kind:'hide', label:A.hideName }),
+        hs('F_CENTER', { id:'ex_corrupt_read', kind:'desk_doc', label:'Bản cam kết mực đỏ' }),
+        hs('F_BOT_R',  { id:'end_corrupt', kind:'ritual_spot', label:'Ký tên chấp nhận thỏa hiệp' })
       ] };
     rooms.z2_c = { zone:'Z2', name:A.extraRooms[1], links:['z2_a'], dark:true,
       desc:`Khu phụ chật hẹp cuối hành lang Tầng 2. Sau lớp bụi có chốt thép kéo thông xuống tầng dưới.`,
       hotspots:[
-        { id:'mv_z2_a', kind:'back_door', x:38, y:126, label:`← ${A.roomNames[2]}`, moveTo:'z2_a' },
-        { id:'ex_unlock_secret', kind:'breaker', x:222, y:122, label:'Chốt thép ẩn', needLight:true },
-        { id:'hide_spot', kind:'hide', x:332, y:152, label:A.hideName }
+        hs('W_LEFT',  { id:'mv_z2_a', kind:'back_door', label:`Về ${A.roomNames[2]}`, moveTo:'z2_a' }),
+        hs('W_MID1',  { id:'ex_unlock_secret', kind:'breaker', label:'Chốt thép ẩn trên vách', needLight:true }),
+        hs('F_TOP_L', { id:'hide_spot', kind:'hide', label:A.hideName })
       ] };
     rooms.z3_c = { zone:'Z3', name:A.extraRooms[2], links:['z3_a'], dark:true,
       desc:`Lối phụ lạnh ngắt ở Tầng 3, còn sót lại vật dụng của người đi trước.`,
       hotspots:[
-        { id:'mv_z3_a', kind:'back_door', x:38, y:126, label:`← ${A.roomNames[4]}`, moveTo:'z3_a' },
-        { id:'z3_c_relic', kind:'desk_doc', x:194, y:176, label:'Vật chứng trên sàn', needLight:true },
-        { id:'z3_c_trap', kind:'dark_crack', x:308, y:150, label:'Chiếc ghế phủ vải' },
-        { id:'hide_spot', kind:'hide', x:112, y:150, label:A.hideName }
+        hs('W_LEFT',   { id:'mv_z3_a', kind:'back_door', label:`Về ${A.roomNames[4]}`, moveTo:'z3_a' }),
+        hs('F_TOP_L',  { id:'hide_spot', kind:'hide', label:A.hideName }),
+        hs('F_CENTER', { id:'z3_c_relic', kind:'desk_doc', label:'Vật chứng trên bàn cũ', needLight:true }),
+        hs('F_BOT_R',  { id:'z3_c_trap', kind:'dark_crack', label:'Chiếc ghế phủ vải trắng' })
       ] };
     rooms.z4_c = { zone:'Z4', name:A.extraRooms[3], links:['z4_a'], lockedBy:'secretDoorOpen', lockHint:'Cửa khóa ngầm từ một tầng khác.', dark:true,
       desc:`${A.extraRooms[3]} — nơi áp lực dị tượng đè nặng đến khó thở. Giữa sàn có lõi nguồn cổ và chốt giữ cửa cưỡng chế.`,
       hotspots:[
-        { id:'mv_z4_a', kind:'back_door', x:38, y:126, label:`← ${A.roomNames[6]}`, moveTo:'z4_a' },
-        { id:'end_secret', kind:'ritual_spot', x:210, y:168, label:'Phá hủy lõi dị tượng', reqFlag:'hasRelic' },
-        { id:'end_sacrifice', kind:'breaker', x:332, y:126, label:'Giữ chốt cưỡng chế' }
+        hs('W_LEFT',   { id:'mv_z4_a', kind:'back_door', label:`Về ${A.roomNames[6]}`, moveTo:'z4_a' }),
+        hs('F_CENTER', { id:'end_secret', kind:'ritual_spot', label:'Phá hủy lõi dị tượng', reqFlag:'hasRelic' }),
+        hs('W_RIGHT',  { id:'end_sacrifice', kind:'breaker', label:'Tự giữ chốt cưỡng chế' })
       ] };
   }
   if (gRank >= 3) {
     rooms.z1_d = { zone:'Z1', name:'Ngách Đá Cấm', links:['z1_b'], dark:true,
       desc:`Ngách đá hẹp sau ${A.roomNames[1]}. Trên vách khắc chi chít mã phòng ký túc xá.`,
       hotspots:[
-        { id:'mv_z1_b', kind:'back_door', x:38, y:126, label:`← ${A.roomNames[1]}`, moveTo:'z1_b' },
-        { id:'ex_lore_deep', kind:'wall_scratch', x:196, y:112, label:'Chữ khắc sâu', needLight:true },
-        { id:'ex_taboo_trap', kind:'dark_crack', x:318, y:96, label:'Dòng chữ đỏ trên trần' }
+        hs('W_LEFT',  { id:'mv_z1_b', kind:'back_door', label:`Về ${A.roomNames[1]}`, moveTo:'z1_b' }),
+        hs('W_MID1',  { id:'ex_lore_deep', kind:'wall_scratch', label:'Dãy chữ khắc sâu trên đá', needLight:true }),
+        hs('F_BOT_R', { id:'ex_taboo_trap', kind:'dark_crack', label:'Dòng chữ đỏ trên bệ đá' })
       ] };
     rooms.z4_d = { zone:'Z4', name:'Lối Thoát Ngầm', links:['z4_b'], dark:true,
       desc:`Đường ống ẩm lạnh chạy sâu dưới nền móng ${book.place}, phía cuối có tay gạt cưỡng chế.`,
       hotspots:[
-        { id:'mv_z4_b', kind:'back_door', x:38, y:126, label:`← ${A.roomNames[7]}`, moveTo:'z4_b' },
-        { id:'end_sacrifice', kind:'breaker', x:264, y:130, label:'Tự giữ chốt cưỡng chế' },
-        { id:'hide_spot', kind:'hide', x:132, y:158, label:A.hideName }
+        hs('W_LEFT',  { id:'mv_z4_b', kind:'back_door', label:`Về ${A.roomNames[7]}`, moveTo:'z4_b' }),
+        hs('W_RIGHT', { id:'end_sacrifice', kind:'breaker', label:'Tự giữ chốt cưỡng chế' }),
+        hs('F_TOP_L', { id:'hide_spot', kind:'hide', label:A.hideName })
       ] };
   }
 
-  /* Natural Vietnamese spoken questions (interpolated with player's real name!) */
   return {
     book, arch:book.arch, hiddenGrade, gRank, dmgScale, gridSize, useMorse,
     place:book.place, pastYear:book.pastYear, deathKind:book.death, isCold:!!book.isCold,
@@ -1063,7 +1076,7 @@ function build4ZoneExam(book, elapsedExams = 1) {
     alchemySol:book.alchemySol, valveSol:book.valveSol, freq:book.freq||'96.4',
     stalkerSign:book.stalkerSign, hideName:A.hideName, docs,
     npcs: {
-      npc_z1:{ zone:'Z1', room:'z1_a', x:282, y:134, name:n1, color:'#4c2e3b', glasses:true, style:0, hidden:false,
+      npc_z1:{ zone:'Z1', room:'z1_a', x:286, y:134, name:n1, color:'#5c3041', glasses:true, style:0, hidden:false,
         greet:`(Không ngẩng đầu. Ngón tay gõ nhẹ lên mặt bàn.) “Trời tối thế này rồi, còn đứng lại ở ${book.place} làm gì?”`,
         qa:[
           { label:`Hỏi về chuyện năm ${book.pastYear}`,
@@ -1081,7 +1094,7 @@ function build4ZoneExam(book, elapsedExams = 1) {
               `(${n1} quay mặt vào bóng tối, không trả lời thêm.)`
             ] }
         ] },
-      npc_z2:{ zone:'Z2', room:'z2_a', x:148, y:136, name:n2, color:'#2d3e4f', glasses:false, style:1, hidden:false,
+      npc_z2:{ zone:'Z2', room:'z2_a', x:286, y:134, name:n2, color:'#314d63', glasses:false, style:1, hidden:false,
         greet:`(Mắt nhìn chằm chằm lên miệng ống sắt trên trần.) “Cứ cách vài phút lại có tiếng lách cách trên kia...”`,
         qa:[{ label:'Hỏi về hộc sắt và cầu dao trên vách',
           ask:(me)=>`“Cái cầu dao kia nối đi đâu thế? Còn hộc sắt dưới ống thì sao?”`,
@@ -1090,7 +1103,7 @@ function build4ZoneExam(book, elapsedExams = 1) {
             `“Cầu dao phụ trên vách nối thẳng mạch xuống cơ quan ở Tầng 4.”`,
             `“Cạnh ống còn kẹt một mảnh sơ đồ cũ — nhớ soi đèn đọc rồi báo cho người ở Tầng 3.”`
           ] }] },
-      npc_z3:{ zone:'Z3', room:'z3_a', x:224, y:126, name:n3, color:'#3b3154', glasses:false, style:2, hidden:false,
+      npc_z3:{ zone:'Z3', room:'z3_a', x:286, y:134, name:n3, color:'#473a66', glasses:false, style:2, hidden:false,
         greet:`(Chỉ tay về phía cánh cửa dẫn sang sàn đá.) “Đừng bước vào đó nếu chưa thấy bản vẽ chịu lực.”`,
         qa:[{ label:`Hỏi về mặt sàn phía trong`,
           ask:(me)=>`“Mặt sàn bên kia có bẫy à? Làm sao qua được?”`,
@@ -1099,7 +1112,7 @@ function build4ZoneExam(book, elapsedExams = 1) {
             `“Sơ đồ mặt sàn bị khóa trong phòng trong ở Tầng 1.”`,
             `“Giải xong cơ quan giữa phòng này sẽ có chìa khóa thả qua ống sắt xuống Tầng 2.”`
           ] }] },
-      npc_hidden:{ zone:'Z1', room:'z1_b', x:265, y:142, name:nHidden, color:'#26332f', glasses:true, style:1, hidden:true,
+      npc_hidden:{ zone:'Z1', room:'z1_b', x:286, y:134, name:nHidden, color:'#2c4a42', glasses:true, style:1, hidden:true,
         greet:`(Giọng khàn đặc như vọng từ dưới nước.) “Từ khóa ở Tầng 2 ghép cùng năm ${book.pastYear}... đừng để ai đánh tráo.”`,
         qa:[{ label:'Hỏi mật mã đầy đủ',
           ask:(me)=>`“Cụ thể mật mã để rời khỏi đây là gì?”`,
@@ -1110,8 +1123,21 @@ function build4ZoneExam(book, elapsedExams = 1) {
 }
 
 /* ============================================================================
-   4. INTERACTIVE CUBE-ESCAPE SVG ROOM RENDERER (With Flashlight Mask & Hotspots)
+   4. RPG MAKER HORROR 12x8 TILE-GRID ROOM RENDERER (432x288, ZERO OVERLAP!)
 ============================================================================ */
+const ROOM_THEMES = {
+  FOLKLORE:  { wall:'#59342b', stripe:'#4a2a22', wain:'#3b211a', trim:'#8a6443', floorA:'#6b4834', floorB:'#5e3e2c', line:'#422a1e', rug1:'#7d282f', rug2:'#a8423e', wood:'#7c5338', woodDk:'#4a2f1e', pat:'planks' },
+  MEDICAL:   { wall:'#4c6b70', stripe:'#425e63', wain:'#344c52', trim:'#7ea3a8', floorA:'#52686c', floorB:'#485c60', line:'#354549', rug1:'#2c4a4e', rug2:'#3f6b70', wood:'#63797e', woodDk:'#3a4a4e', pat:'tiles' },
+  MARITIME:  { wall:'#3b556e', stripe:'#32495f', wain:'#2a3c4f', trim:'#7c9eb8', floorA:'#6a4e3b', floorB:'#5c4332', line:'#3f2d21', rug1:'#24435c', rug2:'#3a6485', wood:'#6e4e39', woodDk:'#422e20', pat:'planks' },
+  CLOCKWORK: { wall:'#524434', stripe:'#45382a', wain:'#362b20', trim:'#9e8254', floorA:'#59493a', floorB:'#4e3f32', line:'#362b22', rug1:'#6e4e2a', rug2:'#966e3b', wood:'#785b3d', woodDk:'#4a3622', pat:'tiles' },
+  CINEMA:    { wall:'#542b3c', stripe:'#462231', wain:'#331723', trim:'#9c6c4a', floorA:'#4f3742', floorB:'#452f39', line:'#2e1e26', rug1:'#7a1f2d', rug2:'#a83244', wood:'#6b4338', woodDk:'#3d231d', pat:'planks' },
+  MUSEUM:    { wall:'#4f3f52', stripe:'#423445', wain:'#332736', trim:'#a68b60', floorA:'#695547', floorB:'#5c4a3d', line:'#40332a', rug1:'#6e2e3b', rug2:'#944756', wood:'#7d5a40', woodDk:'#4a3322', pat:'parquet' },
+  WEDDING:   { wall:'#6b4b56', stripe:'#5c3f49', wain:'#472e37', trim:'#c29980', floorA:'#785c4d', floorB:'#6b5143', line:'#4a372d', rug1:'#8a2d43', rug2:'#b54a62', wood:'#8a6550', woodDk:'#543a2c', pat:'parquet' },
+  ARCHIVE:   { wall:'#4d3e31', stripe:'#413428', wain:'#30251c', trim:'#967956', floorA:'#634a36', floorB:'#56402e', line:'#3b2b1e', rug1:'#2e4c3f', rug2:'#446e5c', wood:'#735238', woodDk:'#452f1e', pat:'planks' },
+  ARCHITECT: { wall:'#444d66', stripe:'#3a4259', wain:'#2c3245', trim:'#8a96b8', floorA:'#565d73', floorB:'#4b5266', line:'#343a4a', rug1:'#363e5c', rug2:'#4d5880', wood:'#636a82', woodDk:'#3c4152', pat:'tiles' },
+  CAMPUS:    { wall:'#3f5950', stripe:'#354c44', wain:'#283b34', trim:'#7fa394', floorA:'#5d5245', floorB:'#52483c', line:'#383128', rug1:'#2b4d42', rug2:'#3f6e5f', wood:'#755840', woodDk:'#473424', pat:'tiles' }
+};
+
 function svgNpcBust(color = '#4a3548', hasGlasses = false, style = 0) {
   const hair = style%3===1 ? '<path d="M12,24 C12,7 36,7 36,24 L35,31 L13,31 Z" fill="#1b1824" stroke="#0c0d14" stroke-width="2"/>'
     : '<path d="M13,18 C15,7 33,7 35,18 C30,13 18,13 13,18 Z" fill="#1e1b26" stroke="#0c0d14" stroke-width="2"/>';
@@ -1123,125 +1149,287 @@ function svgNpcBust(color = '#4a3548', hasGlasses = false, style = 0) {
   </svg>`;
 }
 
-function drawHotspotSvg(h, flags, acc) {
-  const locked = h.openFlag && !flags[h.openFlag];
-  const x = h.x, y = h.y;
-  let shape = '';
-  if (h.kind === 'lock_door' || h.kind === 'side_door' || h.kind === 'back_door') {
-    const fill = locked ? '#2b1d20' : '#252b42';
-    const strk = locked ? '#df5360' : '#5ec9a7';
-    shape = `<rect x="${x-24}" y="${y-44}" width="48" height="84" rx="4" fill="${fill}" stroke="${strk}" stroke-width="2.5"/>
-      <circle cx="${x+14}" cy="${y}" r="3.5" fill="${acc}"/>
-      ${locked ? `<text x="${x}" y="${y-6}" text-anchor="middle" font-size="14">🔒</text>` : `<text x="${x}" y="${y-6}" text-anchor="middle" fill="#5ec9a7" font-size="14" font-weight="900">${h.kind==='back_door'?'←':'→'}</text>`}`;
-  } else if (h.kind === 'desk_doc') {
-    shape = `<rect x="${x-26}" y="${y-12}" width="52" height="28" rx="4" fill="#2d231d" stroke="#0b0c12" stroke-width="2"/>
-      <rect x="${x-14}" y="${y-10}" width="26" height="17" rx="2" fill="#f4e6cc" stroke="${acc}" stroke-width="1.8" transform="rotate(-6 ${x} ${y})"/>`;
-  } else if (h.kind === 'drawer') {
-    shape = `<rect x="${x-24}" y="${y-16}" width="48" height="30" rx="4" fill="#252024" stroke="${acc}" stroke-width="1.8" stroke-dasharray="3,2"/>
-      <line x1="${x-12}" y1="${y}" x2="${x+12}" y2="${y}" stroke="${acc}" stroke-width="2.5"/>`;
-  } else if (h.kind === 'hide') {
-    shape = `<rect x="${x-22}" y="${y-42}" width="44" height="82" rx="4" fill="#1e1920" stroke="#7c85a6" stroke-width="2"/>
-      <line x1="${x}" y1="${y-42}" x2="${x}" y2="${y+40}" stroke="#0b0c12" stroke-width="2"/>
-      <circle cx="${x-5}" cy="${y}" r="2.2" fill="#9fa6c2"/><circle cx="${x+5}" cy="${y}" r="2.2" fill="#9fa6c2"/>`;
-  } else if (h.kind === 'exit_window') {
-    shape = `<rect x="${x-24}" y="${y-24}" width="48" height="44" rx="3" fill="#0d1322" stroke="#535c80" stroke-width="2.5"/>
-      <line x1="${x}" y1="${y-24}" x2="${x}" y2="${y+20}" stroke="#535c80" stroke-width="2"/>
-      <line x1="${x-24}" y1="${y-2}" x2="${x+24}" y2="${y-2}" stroke="#535c80" stroke-width="2"/>`;
-  } else if (h.kind === 'wall_map' || h.kind === 'wall_scratch') {
-    shape = `<rect x="${x-32}" y="${y-22}" width="64" height="44" rx="3" fill="#18151d" stroke="${acc}" stroke-width="2"/>
-      <path d="M${x-20},${y-6} L${x+18},${y-6} M${x-16},${y+6} L${x+12},${y+6}" stroke="${acc}" stroke-width="2" stroke-dasharray="4,3"/>`;
-  } else if (h.kind === 'breaker') {
-    const on = !!flags.z2BreakerOn || !!flags.z4MasterPower;
-    shape = `<rect x="${x-16}" y="${y-24}" width="32" height="48" rx="4" fill="#232836" stroke="${on?'#5ec9a7':acc}" stroke-width="2.2"/>
-      <rect x="${x-5}" y="${on?y-14:y+2}" width="10" height="14" rx="2" fill="${on?'#5ec9a7':'#df5360'}"/>`;
-  } else if (h.kind === 'chute_box') {
-    shape = `<rect x="${x-18}" y="${y-20}" width="36" height="32" rx="4" fill="#2b211e" stroke="${acc}" stroke-width="2"/>
-      <rect x="${x-8}" y="${y-44}" width="16" height="26" fill="#2b3342" stroke="#0c0d14" stroke-width="2"/>`;
-  } else if (h.kind === 'puzzle_table') {
-    shape = `<rect x="${x-32}" y="${y-18}" width="64" height="36" rx="6" fill="#242038" stroke="${acc}" stroke-width="2.4"/>
-      <circle cx="${x-12}" cy="${y}" r="5" fill="${acc}" opacity="0.8"/><rect x="${x+2}" y="${y-6}" width="14" height="12" rx="2" fill="#df5360" opacity="0.85"/>`;
-  } else if (h.kind === 'radio_box') {
-    shape = `<rect x="${x-26}" y="${y-16}" width="52" height="30" rx="5" fill="#182226" stroke="${acc}" stroke-width="2"/>
-      <rect x="${x-18}" y="${y-9}" width="24" height="10" rx="2" fill="#091012"/><line x1="${x-6}" y1="${y-9}" x2="${x-6}" y2="${y+1}" stroke="#df5360" stroke-width="2.2"/>
-      <circle cx="${x+16}" cy="${y-2}" r="5" fill="${acc}"/>`;
-  } else if (h.kind === 'floor_grid') {
-    shape = `<polygon points="${x-58},${y-18} ${x+58},${y-18} ${x+74},${y+22} ${x-74},${y+22}" fill="#1a1f30" stroke="${acc}" stroke-width="2.2"/>
-      <line x1="${x}" y1="${y-18}" x2="${x}" y2="${y+22}" stroke="#434b6b" stroke-width="1.5"/>
-      <line x1="${x-66}" y1="${y+2}" x2="${x+66}" y2="${y+2}" stroke="#434b6b" stroke-width="1.5"/>`;
-  } else if (h.kind === 'terminal') {
-    shape = `<rect x="${x-22}" y="${y-26}" width="44" height="52" rx="6" fill="#112822" stroke="#5ec9a7" stroke-width="2.8"/>
-      <rect x="${x-14}" y="${y-16}" width="28" height="14" rx="2" fill="#5ec9a7" opacity="0.85"/>
-      <text x="${x}" y="${y+14}" text-anchor="middle" fill="#5ec9a7" font-size="11" font-weight="900">CODE</text>`;
-  } else if (h.kind === 'ritual_spot') {
-    shape = `<circle cx="${x}" cy="${y}" r="18" fill="#2a161d" stroke="${acc}" stroke-width="2" stroke-dasharray="4,3"/>
-      <text x="${x}" y="${y+5}" text-anchor="middle" fill="${acc}" font-size="14">✦</text>`;
-  } else {
-    shape = `<rect x="${x-18}" y="${y-28}" width="36" height="56" rx="3" fill="#0a0b10" stroke="#6c303a" stroke-width="2" stroke-dasharray="3,2"/>
-      <circle cx="${x-5}" cy="${y-6}" r="2" fill="#df5360"/><circle cx="${x+5}" cy="${y-6}" r="2" fill="#df5360"/>`;
-  }
-
-  const labelY = y + (h.kind.includes('door') || h.kind==='hide' ? 50 : 28);
-  return `<g class="hotspot" data-hid="${h.id}" data-needlight="${h.needLight?1:0}" onclick="Exam.tapHotspot('${h.id}')">
-    ${shape}
-    <rect x="${x-42}" y="${labelY-10}" width="84" height="14" rx="5" fill="#0b0d14" fill-opacity="0.82"/>
-    <text x="${x}" y="${labelY}" text-anchor="middle" fill="#f3ece0" class="hs-label">${h.label.slice(0,18)}</text>
+function drawChibiSprite(x, y, bodyColor, hairColor, isPlayer = false) {
+  return `<g>
+    <ellipse cx="${x}" cy="${y+20}" rx="12" ry="4.5" fill="#000" fill-opacity="0.45"/>
+    <rect x="${x-8}" y="${y+11}" width="6" height="8" rx="2" fill="#232533" stroke="#12131c" stroke-width="1.5"/>
+    <rect x="${x+2}" y="${y+11}" width="6" height="8" rx="2" fill="#232533" stroke="#12131c" stroke-width="1.5"/>
+    <rect x="${x-10}" y="${y-2}" width="20" height="15" rx="4" fill="${bodyColor}" stroke="#12131c" stroke-width="2"/>
+    <rect x="${x-9}" y="${y-18}" width="18" height="17" rx="5" fill="#f3e1cc" stroke="#12131c" stroke-width="2"/>
+    <path d="M${x-10},${y-12} C${x-10},${y-22} ${x+10},${y-22} ${x+10},${y-12} C${x+6},${y-16} ${x-6},${y-16} ${x-10},${y-12} Z" fill="${hairColor}" stroke="#12131c" stroke-width="1.6"/>
+    <rect x="${x-5}" y="${y-11}" width="2.5" height="3.5" rx="1" fill="#12131c"/>
+    <rect x="${x+2.5}" y="${y-11}" width="2.5" height="3.5" rx="1" fill="#12131c"/>
+    ${isPlayer ? `<rect x="${x+9}" y="${y+2}" width="6" height="4" rx="1" fill="#ebb05b" stroke="#12131c" stroke-width="1.2"/>` : ''}
   </g>`;
 }
 
-function buildInteractiveRoomSvg(ex, room, me, flags) {
-  const A = ARCHETYPES[ex.arch] || ARCHETYPES.FOLKLORE;
-  const [c1, c2, acc] = A.pal;
-  const visibleHs = room.hotspots.filter(h => !h.reqFlag || flags[h.reqFlag]);
-  const npcsHere = Object.entries(ex.npcs).filter(([,n]) => n.room === me.room && !n.hidden);
-  const darkOpacity = room.dark ? (FL_ON && FL_BATT > 0 ? 0.90 : 0.84) : 0.0;
+function drawRpgFurniture(h, flags, T, acc) {
+  const locked = h.openFlag && !flags[h.openFlag];
+  const x = h.x, y = h.y;
+  let body = '';
 
-  return `<svg id="room-svg" viewBox="0 0 420 245" class="w-full h-auto block"
+  if (h.kind === 'lock_door' || h.kind === 'side_door' || h.kind === 'back_door') {
+    const doorFill = locked ? '#4a262c' : T.wood;
+    const doorIn = locked ? '#361a1f' : T.woodDk;
+    body = `
+      <rect x="${x-20}" y="${y-26}" width="40" height="54" rx="2" fill="${T.woodDk}" stroke="#12131c" stroke-width="2.2"/>
+      <rect x="${x-16}" y="${y-22}" width="32" height="48" fill="${doorFill}" stroke="#12131c" stroke-width="1.6"/>
+      <rect x="${x-12}" y="${y-17}" width="24" height="17" fill="${doorIn}" stroke="#12131c" stroke-width="1.2"/>
+      <rect x="${x-12}" y="${y+4}" width="24" height="16" fill="${doorIn}" stroke="#12131c" stroke-width="1.2"/>
+      <circle cx="${x+10}" cy="${y+3}" r="2.8" fill="#ebb05b" stroke="#12131c" stroke-width="1"/>
+      <rect x="${x-18}" y="${y+29}" width="36" height="10" rx="2" fill="${locked?'#3d1d22':T.rug1}" stroke="#12131c" stroke-width="1.4"/>
+      ${locked ? `<text x="${x}" y="${y-4}" text-anchor="middle" font-size="13">🔒</text>` : `<circle cx="${x}" cy="${y+34}" r="2.2" fill="#5ec9a7"/>`}`;
+  } else if (h.kind === 'hide') {
+    // Grounded RPG Maker double-door wooden wardrobe flush against upper-left wall!
+    body = `
+      <ellipse cx="${x}" cy="${y+24}" rx="25" ry="6" fill="#000" fill-opacity="0.4"/>
+      <rect x="${x-23}" y="${y-26}" width="46" height="48" rx="3" fill="${T.wood}" stroke="#12131c" stroke-width="2.2"/>
+      <rect x="${x-23}" y="${y-26}" width="46" height="9" fill="${T.woodDk}" stroke="#12131c" stroke-width="1.6"/>
+      <rect x="${x-19}" y="${y-14}" width="17" height="32" fill="${T.woodDk}" stroke="#12131c" stroke-width="1.4"/>
+      <rect x="${x+2}" y="${y-14}" width="17" height="32" fill="${T.woodDk}" stroke="#12131c" stroke-width="1.4"/>
+      <circle cx="${x-5}" cy="${y+2}" r="2" fill="#ebb05b"/><circle cx="${x+5}" cy="${y+2}" r="2" fill="#ebb05b"/>`;
+  } else if (h.kind === 'desk_doc') {
+    // Detailed wooden study desk with paper, inkwell & lamp neatly resting on top!
+    body = `
+      <ellipse cx="${x}" cy="${y+20}" rx="34" ry="7" fill="#000" fill-opacity="0.38"/>
+      <rect x="${x-32}" y="${y-14}" width="64" height="26" rx="2" fill="${T.wood}" stroke="#12131c" stroke-width="2.2"/>
+      <rect x="${x-30}" y="${y+12}" width="8" height="10" fill="${T.woodDk}" stroke="#12131c" stroke-width="1.5"/>
+      <rect x="${x+22}" y="${y+12}" width="8" height="10" fill="${T.woodDk}" stroke="#12131c" stroke-width="1.5"/>
+      <rect x="${x-20}" y="${y-10}" width="22" height="16" rx="1" fill="#f3e6cc" stroke="#12131c" stroke-width="1.4"/>
+      <line x1="${x-16}" y1="${y-5}" x2="${x-2}" y2="${y-5}" stroke="#8c6a3b" stroke-width="1.5"/>
+      <line x1="${x-16}" y1="${y-1}" x2="${x-5}" y2="${y-1}" stroke="#8c6a3b" stroke-width="1.5"/>
+      <rect x="${x+8}" y="${y-10}" width="14" height="12" rx="1" fill="#9e353e" stroke="#12131c" stroke-width="1.4"/>`;
+  } else if (h.kind === 'drawer') {
+    // Neat 2-drawer bedside cabinet / chest
+    body = `
+      <ellipse cx="${x}" cy="${y+20}" rx="22" ry="6" fill="#000" fill-opacity="0.38"/>
+      <rect x="${x-20}" y="${y-16}" width="40" height="34" rx="2" fill="${T.wood}" stroke="#12131c" stroke-width="2.2"/>
+      <rect x="${x-16}" y="${y-11}" width="32" height="11" fill="${T.woodDk}" stroke="#12131c" stroke-width="1.4"/>
+      <rect x="${x-16}" y="${y+3}" width="32" height="11" fill="${T.woodDk}" stroke="#12131c" stroke-width="1.4"/>
+      <line x1="${x-5}" y1="${y-5}" x2="${x+5}" y2="${y-5}" stroke="#ebb05b" stroke-width="2"/>
+      <line x1="${x-5}" y1="${y+8}" x2="${x+5}" y2="${y+8}" stroke="#ebb05b" stroke-width="2"/>`;
+  } else if (h.kind === 'exit_window') {
+    // Framed window with night sky & panes (on wall or floor-mat exit)
+    body = `
+      <rect x="${x-22}" y="${y-20}" width="44" height="38" rx="2" fill="${T.woodDk}" stroke="#12131c" stroke-width="2.2"/>
+      <rect x="${x-18}" y="${y-16}" width="36" height="30" fill="#162138" stroke="#12131c" stroke-width="1.5"/>
+      <line x1="${x}" y1="${y-16}" x2="${x}" y2="${y+14}" stroke="${T.wood}" stroke-width="3"/>
+      <line x1="${x-18}" y1="${y-1}" x2="${x+18}" y2="${y-1}" stroke="${T.wood}" stroke-width="3"/>
+      <rect x="${x-24}" y="${y+16}" width="48" height="5" fill="${T.wood}" stroke="#12131c" stroke-width="1.5"/>`;
+  } else if (h.kind === 'wall_map' || h.kind === 'wall_scratch') {
+    // Framed painting / hanging blueprint board on top wall (like image_3.png!)
+    body = `
+      <rect x="${x-28}" y="${y-18}" width="56" height="36" rx="2" fill="${T.wood}" stroke="#12131c" stroke-width="2.2"/>
+      <rect x="${x-23}" y="${y-13}" width="46" height="26" fill="#e8dcc4" stroke="#12131c" stroke-width="1.4"/>
+      <rect x="${x-18}" y="${y-8}" width="12" height="16" fill="#4f6d5a" stroke="#12131c" stroke-width="1"/>
+      <rect x="${x-3}" y="${y-8}" width="21" height="6" fill="#8c6a3b"/>
+      <rect x="${x-3}" y="${y+1}" width="15" height="6" fill="#b93845"/>`;
+  } else if (h.kind === 'breaker') {
+    const on = !!flags.z2BreakerOn || !!flags.z4MasterPower;
+    body = `
+      <rect x="${x-14}" y="${y-20}" width="28" height="38" rx="2" fill="#3a4354" stroke="#12131c" stroke-width="2.2"/>
+      <rect x="${x-10}" y="${y-15}" width="20" height="28" fill="#232836" stroke="#12131c" stroke-width="1.4"/>
+      <rect x="${x-4}" y="${on?y-11:y+1}" width="8" height="10" rx="1" fill="${on?'#5ec9a7':'#df5360'}" stroke="#12131c" stroke-width="1.2"/>
+      <circle cx="${x}" cy="${y-13}" r="2" fill="${on?'#5ec9a7':'#64748b'}"/>`;
+  } else if (h.kind === 'chute_box') {
+    // Iron drop-pipe & metal box flush against upper-right wall
+    body = `
+      <ellipse cx="${x}" cy="${y+20}" rx="20" ry="5" fill="#000" fill-opacity="0.38"/>
+      <rect x="${x-7}" y="${y-42}" width="14" height="32" fill="#475569" stroke="#12131c" stroke-width="2"/>
+      <rect x="${x-18}" y="${y-12}" width="36" height="28" rx="2" fill="#525c6e" stroke="#12131c" stroke-width="2.2"/>
+      <rect x="${x-13}" y="${y-6}" width="26" height="16" fill="#2d3442" stroke="#12131c" stroke-width="1.4"/>
+      <circle cx="${x}" cy="${y+2}" r="3" fill="#ebb05b"/>`;
+  } else if (h.kind === 'puzzle_table') {
+    // Centerpiece RPG table with chairs & interactive mechanism on top!
+    body = `
+      <ellipse cx="${x}" cy="${y+24}" rx="42" ry="9" fill="#000" fill-opacity="0.38"/>
+      <rect x="${x-46}" y="${y-6}" width="14" height="16" rx="2" fill="${T.woodDk}" stroke="#12131c" stroke-width="1.6"/>
+      <rect x="${x+32}" y="${y-6}" width="14" height="16" rx="2" fill="${T.woodDk}" stroke="#12131c" stroke-width="1.6"/>
+      <rect x="${x-32}" y="${y-18}" width="64" height="36" rx="3" fill="${T.wood}" stroke="#12131c" stroke-width="2.2"/>
+      <rect x="${x-24}" y="${y-12}" width="48" height="24" rx="2" fill="#262b3d" stroke="#12131c" stroke-width="1.5"/>
+      <g fill="#f3ece0" opacity="0.85"><rect x="${x-18}" y="${y-8}" width="8" height="8"/><rect x="${x-2}" y="${y-8}" width="8" height="8"/><rect x="${x-10}" y="${y}" width="8" height="8"/><rect x="${x+6}" y="${y}" width="8" height="8"/></g>
+      <circle cx="${x+16}" cy="${y-4}" r="3" fill="#df5360"/>`;
+  } else if (h.kind === 'radio_box') {
+    // Vintage radio on a small wooden side table
+    body = `
+      <ellipse cx="${x}" cy="${y+20}" rx="24" ry="6" fill="#000" fill-opacity="0.38"/>
+      <rect x="${x-22}" y="${y-8}" width="44" height="24" rx="2" fill="${T.wood}" stroke="#12131c" stroke-width="2"/>
+      <rect x="${x-16}" y="${y-18}" width="32" height="18" rx="3" fill="#2b383d" stroke="#12131c" stroke-width="2"/>
+      <rect x="${x-12}" y="${y-14}" width="16" height="8" fill="#10181c"/><line x1="${x-4}" y1="${y-14}" x2="${x-4}" y2="${y-6}" stroke="#df5360" stroke-width="2"/>
+      <circle cx="${x+10}" cy="${y-10}" r="3" fill="#ebb05b"/>`;
+  } else if (h.kind === 'floor_grid') {
+    // Stone trap-tile checkerboard embedded cleanly in center floor!
+    body = `
+      <rect x="${x-54}" y="${y-28}" width="108" height="56" rx="3" fill="#23283b" stroke="#12131c" stroke-width="2.4"/>
+      <g stroke="#12131c" stroke-width="1.2">
+        ${[0,1,2,3,4].map(c => [0,1,2].map(r => `<rect x="${x-50+c*20}" y="${y-24+r*16}" width="20" height="16" fill="${(r+c)%2?'#3b425c':'#2c3147'}"/>`).join('')).join('')}
+      </g>`;
+  } else if (h.kind === 'terminal') {
+    // Brass keypad terminal mounted cleanly on top-right wall
+    body = `
+      <rect x="${x-18}" y="${y-22}" width="36" height="42" rx="3" fill="#1e3832" stroke="#12131c" stroke-width="2.2"/>
+      <rect x="${x-13}" y="${y-16}" width="26" height="12" fill="#5ec9a7" stroke="#12131c" stroke-width="1.4"/>
+      <g fill="#f3ece0"><rect x="${x-10}" y="${y}" width="5" height="4"/><rect x="${x-2}" y="${y}" width="5" height="4"/><rect x="${x+6}" y="${y}" width="5" height="4"/><rect x="${x-10}" y="${y+7}" width="5" height="4"/><rect x="${x-2}" y="${y+7}" width="5" height="4"/><rect x="${x+6}" y="${y+7}" width="5" height="4"/></g>`;
+  } else if (h.kind === 'ritual_spot') {
+    // Small altar table / candle stand grounded cleanly on floor
+    body = `
+      <ellipse cx="${x}" cy="${y+18}" rx="20" ry="6" fill="#000" fill-opacity="0.38"/>
+      <rect x="${x-18}" y="${y-12}" width="36" height="28" rx="3" fill="${T.woodDk}" stroke="#12131c" stroke-width="2"/>
+      <rect x="${x-4}" y="${y-20}" width="8" height="12" fill="#f3ece0" stroke="#12131c" stroke-width="1.4"/>
+      <circle cx="${x}" cy="${y-23}" r="4.5" fill="#ebb05b" opacity="0.9"/>`;
+  } else {
+    // Eerie dark alcove / curtained chair / bare wire box grounded cleanly
+    body = `
+      <ellipse cx="${x}" cy="${y+18}" rx="18" ry="5" fill="#000" fill-opacity="0.4"/>
+      <rect x="${x-16}" y="${y-18}" width="32" height="34" rx="3" fill="#1a1218" stroke="#802f3b" stroke-width="2"/>
+      <circle cx="${x-5}" cy="${y-4}" r="2" fill="#df5360"/><circle cx="${x+5}" cy="${y-4}" r="2" fill="#df5360"/>`;
+  }
+
+  // Subtle golden sparkle dot for interactive objects (NO ugly overlapping text boxes!)
+  const glint = `<circle cx="${x+16}" cy="${y-18}" r="3" fill="${h.needLight?'#ebb05b':'#5ec9a7'}" stroke="#12131c" stroke-width="1.2" opacity="0.9"/>`;
+  const escLbl = h.label.replace(/'/g, "\\'");
+  return `<g class="hotspot" data-hid="${h.id}" onclick="Exam.tapHotspot('${h.id}')" onpointerenter="UI.setRoomCaption('${escLbl}')" onpointerleave="UI.setRoomCaption('')">
+    ${body}${glint}
+  </g>`;
+}
+
+function drawAmbientDecor(usedSlots, T) {
+  let out = '';
+  // Wall sconce lamp if W_MID1 is free
+  if (!usedSlots.has('W_MID1')) {
+    out += `<circle cx="164" cy="44" r="14" fill="#ebb05b" opacity="0.18"/>
+      <rect x="159" y="38" width="10" height="12" rx="3" fill="#f5deb3" stroke="#12131c" stroke-width="1.6"/>
+      <rect x="161" y="50" width="6" height="5" fill="${T.woodDk}" stroke="#12131c" stroke-width="1.2"/>`;
+  }
+  // Grandfather clock if W_MID2 is free
+  if (!usedSlots.has('W_MID2')) {
+    out += `<rect x="255" y="26" width="22" height="58" rx="2" fill="${T.wood}" stroke="#12131c" stroke-width="2"/>
+      <circle cx="266" cy="40" r="7" fill="#f3e6cc" stroke="#12131c" stroke-width="1.4"/>
+      <line x1="266" y1="40" x2="266" y2="35" stroke="#12131c" stroke-width="1.5"/>
+      <line x1="266" y1="40" x2="270" y2="41" stroke="#b93845" stroke-width="1.5"/>
+      <rect x="261" y="53" width="10" height="22" fill="${T.woodDk}" stroke="#12131c" stroke-width="1.2"/>`;
+  }
+  // Bookshelf with colorful spines if F_TOP_M is free
+  if (!usedSlots.has('F_TOP_M')) {
+    out += `<ellipse cx="170" cy="126" rx="24" ry="5" fill="#000" fill-opacity="0.32"/>
+      <rect x="148" y="84" width="44" height="40" rx="2" fill="${T.wood}" stroke="#12131c" stroke-width="2"/>
+      <rect x="152" y="89" width="36" height="13" fill="${T.woodDk}"/>
+      <rect x="152" y="106" width="36" height="13" fill="${T.woodDk}"/>
+      <rect x="154" y="91" width="5" height="11" fill="#b93845"/><rect x="160" y="92" width="5" height="10" fill="#4e8ef7"/><rect x="166" y="90" width="5" height="12" fill="#ebb05b"/><rect x="172" y="92" width="5" height="10" fill="#5ec9a7"/>
+      <rect x="155" y="108" width="6" height="11" fill="#8b5cf6"/><rect x="163" y="109" width="5" height="10" fill="#e08c54"/><rect x="170" y="108" width="6" height="11" fill="#64748b"/>`;
+  }
+  // Cozy potted plant in lower-right corner if F_BOT_R is free
+  if (!usedSlots.has('F_BOT_R')) {
+    out += `<ellipse cx="356" cy="222" rx="13" ry="4" fill="#000" fill-opacity="0.32"/>
+      <polygon points="348,208 364,208 361,222 351,222" fill="#8f4c36" stroke="#12131c" stroke-width="1.8"/>
+      <circle cx="356" cy="200" r="10" fill="#3b7a57" stroke="#12131c" stroke-width="1.8"/>
+      <circle cx="350" cy="196" r="6" fill="#4f996e" stroke="#12131c" stroke-width="1.5"/>
+      <circle cx="362" cy="196" r="6" fill="#4f996e" stroke="#12131c" stroke-width="1.5"/>`;
+  }
+  // Small armchair/stool in lower-left if F_BOT_L is free
+  if (!usedSlots.has('F_BOT_L')) {
+    out += `<ellipse cx="76" cy="222" rx="16" ry="5" fill="#000" fill-opacity="0.32"/>
+      <rect x="62" y="196" width="28" height="24" rx="4" fill="${T.rug1}" stroke="#12131c" stroke-width="2"/>
+      <rect x="66" y="200" width="20" height="14" rx="2" fill="${T.rug2}" stroke="#12131c" stroke-width="1.4"/>`;
+  }
+  // Center coffee table if F_CENTER is free
+  if (!usedSlots.has('F_CENTER')) {
+    out += `<ellipse cx="216" cy="192" rx="28" ry="7" fill="#000" fill-opacity="0.32"/>
+      <rect x="192" y="164" width="48" height="26" rx="4" fill="${T.wood}" stroke="#12131c" stroke-width="2"/>
+      <rect x="206" y="170" width="20" height="12" rx="2" fill="#f3e6cc" stroke="#12131c" stroke-width="1.2"/>`;
+  }
+  return out;
+}
+
+function renderRoomHotspotContents(ex, room, me, flags) {
+  const A = ARCHETYPES[ex.arch] || ARCHETYPES.FOLKLORE;
+  const T = ROOM_THEMES[ex.arch] || ROOM_THEMES.FOLKLORE;
+  const visibleHs = room.hotspots.filter(h => !h.reqFlag || flags[h.reqFlag]);
+  const usedSlots = new Set(visibleHs.map(h => h.slot));
+  const npcsHere = Object.entries(ex.npcs).filter(([,n]) => n.room === me.room && !n.hidden);
+
+  return drawAmbientDecor(usedSlots, T) +
+    visibleHs.map(h => drawRpgFurniture(h, flags, T, A.pal[2])).join('') +
+    npcsHere.map(([nid,n]) => {
+      const escN = n.name.replace(/'/g, "\\'");
+      return `<g class="hotspot" onclick="Exam.openNpc('${nid}')" onpointerenter="UI.setRoomCaption('💬 Trò chuyện với ${escN}')" onpointerleave="UI.setRoomCaption('')">
+        ${drawChibiSprite(n.x, n.y, n.color, '#1b1824', false)}
+      </g>`;
+    }).join('') +
+    (!IS_HIDING ? drawChibiSprite(216, 232, '#b93845', '#2a2230', true) : '');
+}
+
+function buildInteractiveRoomSvg(ex, room, me, flags) {
+  const T = ROOM_THEMES[ex.arch] || ROOM_THEMES.FOLKLORE;
+  const darkOpacity = room.dark ? (FL_ON && FL_BATT > 0 ? 0.62 : 0.78) : 0.0;
+
+  let floorPat = '';
+  if (T.pat === 'planks') {
+    floorPat = `<pattern id="fp_${ex.arch}" width="48" height="24" patternUnits="userSpaceOnUse">
+      <rect width="48" height="24" fill="${T.floorA}"/><rect y="12" width="48" height="12" fill="${T.floorB}"/>
+      <line x1="0" y1="12" x2="48" y2="12" stroke="${T.line}" stroke-width="1.5"/><line x1="0" y1="24" x2="48" y2="24" stroke="${T.line}" stroke-width="1.5"/>
+      <line x1="24" y1="0" x2="24" y2="12" stroke="${T.line}" stroke-width="1.5"/><line x1="8" y1="12" x2="8" y2="24" stroke="${T.line}" stroke-width="1.5"/>
+    </pattern>`;
+  } else if (T.pat === 'parquet') {
+    floorPat = `<pattern id="fp_${ex.arch}" width="32" height="32" patternUnits="userSpaceOnUse">
+      <rect width="32" height="32" fill="${T.floorA}"/><rect x="16" width="16" height="16" fill="${T.floorB}"/><rect y="16" width="16" height="16" fill="${T.floorB}"/>
+      <path d="M0,16 L32,16 M16,0 L16,32" stroke="${T.line}" stroke-width="1.2"/>
+    </pattern>`;
+  } else {
+    floorPat = `<pattern id="fp_${ex.arch}" width="36" height="36" patternUnits="userSpaceOnUse">
+      <rect width="36" height="36" fill="${T.floorA}"/><rect x="2" y="2" width="32" height="32" rx="3" fill="${T.floorB}" stroke="${T.line}" stroke-width="1.5"/>
+    </pattern>`;
+  }
+
+  return `<svg id="room-svg" viewBox="0 0 432 288" class="w-full h-auto block"
       onpointermove="Flashlight.move(event)" onpointerdown="Flashlight.move(event)">
     <defs>
-      <linearGradient id="rw_${ex.arch}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient>
+      ${floorPat}
+      <pattern id="wp_${ex.arch}" width="16" height="56" patternUnits="userSpaceOnUse">
+        <rect width="16" height="56" fill="${T.wall}"/><rect x="8" width="8" height="56" fill="${T.stripe}"/>
+      </pattern>
       <radialGradient id="fl_grad">
         <stop offset="0%" stop-color="black" stop-opacity="1"/>
         <stop offset="68%" stop-color="black" stop-opacity="0.92"/>
         <stop offset="100%" stop-color="black" stop-opacity="0"/>
       </radialGradient>
       <mask id="fl-mask">
-        <rect width="420" height="245" fill="white"/>
-        <circle id="fl-beam" cx="${FL_POS.x}" cy="${FL_POS.y}" r="${FL_ON && FL_BATT>0 ? 105 : 0}" fill="url(#fl_grad)"/>
+        <rect width="432" height="288" fill="white"/>
+        <circle id="fl-beam" cx="${FL_POS.x}" cy="${FL_POS.y}" r="${FL_ON && FL_BATT>0 ? 118 : 0}" fill="url(#fl_grad)"/>
       </mask>
     </defs>
 
-    <!-- Room Perspective Walls & Floor -->
-    <rect width="420" height="175" fill="url(#rw_${ex.arch})"/>
-    <polygon points="0,175 420,175 420,245 0,245" fill="#0d0f18"/>
-    <line x1="0" y1="175" x2="420" y2="175" stroke="#2d334c" stroke-width="2"/>
-    <line x1="65" y1="0" x2="65" y2="175" stroke="#0a0c14" stroke-width="2" opacity="0.5"/>
-    <line x1="355" y1="0" x2="355" y2="175" stroke="#0a0c14" stroke-width="2" opacity="0.5"/>
-    <line x1="65" y1="175" x2="0" y2="245" stroke="#1f2336" stroke-width="1.5"/>
-    <line x1="355" y1="175" x2="420" y2="245" stroke="#1f2336" stroke-width="1.5"/>
+    <!-- Outer Architectural Void Border -->
+    <rect width="432" height="288" fill="#0c0e16"/>
 
-    <!-- Interactive Object Hotspots (base layer) -->
+    <!-- Room Interior Frame (x=18..414, y=20..266) -->
+    <rect x="18" y="20" width="396" height="246" fill="url(#fp_${ex.arch})" stroke="${T.trim}" stroke-width="4"/>
+
+    <!-- Top Striped Wallpaper & Wood Wainscoting (y=20..76) -->
+    <rect x="18" y="20" width="396" height="44" fill="url(#wp_${ex.arch})"/>
+    <rect x="18" y="62" width="396" height="14" fill="${T.wain}" stroke="#12131c" stroke-width="1.5"/>
+    <rect x="18" y="76" width="396" height="7" fill="#000" fill-opacity="0.28"/>
+
+    <!-- Center Woven Carpet Rug -->
+    <rect x="134" y="140" width="164" height="76" rx="4" fill="${T.rug1}" stroke="#12131c" stroke-width="2"/>
+    <rect x="142" y="147" width="148" height="62" rx="2" fill="${T.rug2}" stroke="${T.trim}" stroke-width="1.2" stroke-dasharray="4,3"/>
+
+    <!-- Orderly Grid-Aligned Furniture, Doors, Ambient Decor & Characters -->
     <g id="room-hotspots-layer">
-      ${visibleHs.map(h => drawHotspotSvg(h, flags, acc)).join('')}
-      ${npcsHere.map(([nid,n]) => `
-        <g class="hotspot" onclick="Exam.openNpc('${nid}')">
-          <path d="M${n.x-16},${n.y+42} L${n.x-13},${n.y+8} C${n.x-13},${n.y-2} ${n.x+13},${n.y-2} ${n.x+13},${n.y+8} L${n.x+16},${n.y+42} Z" fill="${n.color}" stroke="#0b0c12" stroke-width="2"/>
-          <circle cx="${n.x}" cy="${n.y-10}" r="11" fill="#f3ece0" stroke="#0b0c12" stroke-width="2"/>
-          <circle cx="${n.x-4}" cy="${n.y-10}" r="1.8" fill="#0b0c12"/><circle cx="${n.x+4}" cy="${n.y-10}" r="1.8" fill="#0b0c12"/>
-          <rect x="${n.x-36}" y="${n.y+42}" width="72" height="14" rx="5" fill="#0b0d14" fill-opacity="0.86"/>
-          <text x="${n.x}" y="${n.y+52}" text-anchor="middle" fill="#ebb05b" class="hs-label">${n.name}</text>
-        </g>`).join('')}
+      ${renderRoomHotspotContents(ex, room, me, flags)}
     </g>
 
-    <!-- Darkness Veil with Dynamic Flashlight Beam Cutout (pointer-events:none so illuminated objects remain tappable!) -->
-    <rect id="fl-veil" width="420" height="245" fill="#05060c" fill-opacity="${darkOpacity}" mask="url(#fl-mask)" style="pointer-events:none"/>
+    <!-- Moody Twilight Darkness Veil with Dynamic Flashlight Cone -->
+    <rect id="fl-veil" width="432" height="288" fill="#060812" fill-opacity="${darkOpacity}" mask="url(#fl-mask)" style="pointer-events:none"/>
+    <circle id="fl-glow" cx="${FL_POS.x}" cy="${FL_POS.y}" r="${FL_ON && FL_BATT>0 ? 108 : 0}" fill="#ebb05b" fill-opacity="0.10" style="pointer-events:none"/>
 
-    <!-- Warm Rim Glow of Flashlight -->
-    <circle id="fl-glow" cx="${FL_POS.x}" cy="${FL_POS.y}" r="${FL_ON && FL_BATT>0 ? 96 : 0}" fill="#ebb05b" fill-opacity="0.09" style="pointer-events:none"/>
+    <!-- Clean Top Title Bar & Bottom Inspection Caption Strip (Zero Clutter Over Furniture!) -->
+    <rect x="0" y="0" width="432" height="20" fill="#0a0c14" fill-opacity="0.92" style="pointer-events:none"/>
+    <text x="14" y="14" fill="#f3ece0" font-size="10.5" font-weight="700" style="pointer-events:none">${zoneName(room.zone)} • ${room.name}</text>
+    <text id="svg-fl-hint" x="418" y="14" text-anchor="end" fill="#ebb05b" font-size="9.5" style="pointer-events:none">${FL_ON && FL_BATT>0 ? '🔦 Di để soi • Chạm đồ vật' : (room.dark ? 'Bật đèn pin để soi góc tối' : '')}</text>
 
-    <!-- Subtle Top Room Label -->
-    <rect x="0" y="0" width="420" height="24" fill="#080910" fill-opacity="0.72" style="pointer-events:none"/>
-    <text x="12" y="16" fill="#f3ece0" font-size="11" font-weight="700" style="pointer-events:none">${zoneName(room.zone)} • ${room.name}</text>
-    <text id="svg-fl-hint" x="408" y="16" text-anchor="end" fill="#ebb05b" font-size="10" style="pointer-events:none">${FL_ON && FL_BATT>0 ? '🔦 Chạm/di để soi' : (room.dark ? 'Bật đèn pin để soi góc tối' : '')}</text>
+    <rect x="0" y="268" width="432" height="20" fill="#0a0c14" fill-opacity="0.92" style="pointer-events:none"/>
+    <text id="svg-room-caption" x="216" y="282" text-anchor="middle" fill="#ebb05b" font-size="10.5" font-weight="700" style="pointer-events:none">Chạm vào cửa, đồ vật hoặc nhân vật trong phòng</text>
   </svg>`;
 }
 
@@ -1261,7 +1449,7 @@ let LAST_SHOWN_ENDING = null;
 // Local sensory state per player (zero network jitter!)
 let FL_ON = true;
 let FL_BATT = 100;
-let FL_POS = { x: 210, y: 125 };
+let FL_POS = { x: 216, y: 150 };
 let IS_HIDING = false;
 let ACTIVE_THREAT = false;
 let THREAT_TIMER = null;
@@ -1289,8 +1477,8 @@ const Flashlight = {
     if (!svg) return;
     const rect = svg.getBoundingClientRect();
     if (!rect.width || !rect.height) return;
-    FL_POS.x = Math.max(20, Math.min(400, ((ev.clientX - rect.left) / rect.width) * 420));
-    FL_POS.y = Math.max(24, Math.min(230, ((ev.clientY - rect.top) / rect.height) * 245));
+    FL_POS.x = Math.max(20, Math.min(412, ((ev.clientX - rect.left) / rect.width) * 432));
+    FL_POS.y = Math.max(22, Math.min(266, ((ev.clientY - rect.top) / rect.height) * 288));
     const beam = document.getElementById('fl-beam'), glow = document.getElementById('fl-glow');
     if (beam) { beam.setAttribute('cx', FL_POS.x); beam.setAttribute('cy', FL_POS.y); }
     if (glow) { glow.setAttribute('cx', FL_POS.x); glow.setAttribute('cy', FL_POS.y); }
@@ -1307,15 +1495,15 @@ const Flashlight = {
   },
   syncVisual() {
     const room = G?.exam?.rooms?.[G.players[MY_SEAT]?.room];
-    const r = (FL_ON && FL_BATT > 0) ? 105 : 0;
+    const r = (FL_ON && FL_BATT > 0) ? 118 : 0;
     const beam = document.getElementById('fl-beam'), glow = document.getElementById('fl-glow'), veil = document.getElementById('fl-veil');
     if (beam) beam.setAttribute('r', r);
-    if (glow) glow.setAttribute('r', r ? 96 : 0);
-    if (veil && room) veil.setAttribute('fill-opacity', room.dark ? (r ? 0.90 : 0.84) : 0);
+    if (glow) glow.setAttribute('r', r ? 108 : 0);
+    if (veil && room) veil.setAttribute('fill-opacity', room.dark ? (r ? 0.62 : 0.78) : 0);
     const btn = document.getElementById('btn-fl-toggle');
     if (btn) btn.innerHTML = `${FL_ON && FL_BATT>0 ? '🔦 Đèn: BẬT' : '🌑 Đèn: TẮT'} <span class="mono text-xs ml-1 opacity-80">${FL_BATT}%</span>`;
     const hint = document.getElementById('svg-fl-hint');
-    if (hint) hint.textContent = FL_ON && FL_BATT>0 ? '🔦 Chạm/di để soi' : (room?.dark ? 'Bật đèn pin để soi góc tối' : '');
+    if (hint) hint.textContent = FL_ON && FL_BATT>0 ? '🔦 Di để soi • Chạm đồ vật' : (room?.dark ? 'Bật đèn pin để soi góc tối' : '');
   },
   maybeSpawnThreat() {
     if (ACTIVE_THREAT || !G || G.layer !== 'EXAM' || !G.players[MY_SEAT].alive) return;
@@ -1598,6 +1786,7 @@ const Exam = {
     } else {
       UI.appendStoryItem(logMe('prose', `Bạn khẽ đẩy khe hở, bước trở lại ra giữa phòng.`));
     }
+    UI.refreshRoomHotspotsOnly();
     UI.updateExamHudOnly();
   },
 
@@ -1671,6 +1860,7 @@ const Exam = {
     const room = G.exam.rooms[me.room];
     const h = room.hotspots.find(x => x.id === hid);
     if (!h) return;
+    UI.setRoomCaption(h.label);
 
     if (hid === 'hide_spot') { this.toggleHide(); return; }
     if (h.moveTo) { this.moveTo(h.moveTo); return; }
@@ -2134,23 +2324,17 @@ const UI = {
     this.refreshMetaBarsOnly();
   },
 
+  setRoomCaption(txt) {
+    const el = document.getElementById('svg-room-caption');
+    if (el) el.textContent = txt || 'Chạm vào cửa, đồ vật hoặc nhân vật trong phòng';
+  },
+
   refreshRoomHotspotsOnly() {
     if (!G || G.layer !== 'EXAM') return;
     const layer = document.getElementById('room-hotspots-layer');
     if (!layer) return;
     const ex = G.exam, me = G.players[MY_SEAT], room = ex.rooms[me.room];
-    const A = ARCHETYPES[ex.arch] || ARCHETYPES.FOLKLORE;
-    const visibleHs = room.hotspots.filter(h => !h.reqFlag || G.flags[h.reqFlag]);
-    const npcsHere = Object.entries(ex.npcs).filter(([,n]) => n.room === me.room && !n.hidden);
-    layer.innerHTML = visibleHs.map(h => drawHotspotSvg(h, G.flags, A.pal[2])).join('') +
-      npcsHere.map(([nid,n]) => `
-        <g class="hotspot" onclick="Exam.openNpc('${nid}')">
-          <path d="M${n.x-16},${n.y+42} L${n.x-13},${n.y+8} C${n.x-13},${n.y-2} ${n.x+13},${n.y-2} ${n.x+13},${n.y+8} L${n.x+16},${n.y+42} Z" fill="${n.color}" stroke="#0b0c12" stroke-width="2"/>
-          <circle cx="${n.x}" cy="${n.y-10}" r="11" fill="#f3ece0" stroke="#0b0c12" stroke-width="2"/>
-          <circle cx="${n.x-4}" cy="${n.y-10}" r="1.8" fill="#0b0c12"/><circle cx="${n.x+4}" cy="${n.y-10}" r="1.8" fill="#0b0c12"/>
-          <rect x="${n.x-36}" y="${n.y+42}" width="72" height="14" rx="5" fill="#0b0d14" fill-opacity="0.86"/>
-          <text x="${n.x}" y="${n.y+52}" text-anchor="middle" fill="#ebb05b" class="hs-label">${n.name}</text>
-        </g>`).join('');
+    layer.innerHTML = renderRoomHotspotContents(ex, room, me, G.flags);
     this.renderMap();
   },
 
