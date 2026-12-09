@@ -1,350 +1,310 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>KTX Sinh Tồn — Underworld Co-op Edition</title>
-  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
-  <style>
-    :root {
-      --bg-deep: #11131d;
-      --bg-panel: #1a1d2b;
-      --bg-bubble: #23273a;
-      --border-ink: #323750;
-      --text-warm: #f3ece0;
-      --text-muted: #9fa6c2;
-      --amber: #ebb05b;
-      --crimson: #df5360;
-      --mint: #5ec9a7;
-    }
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    html, body {
-      margin: 0;
-      padding: 0;
-      background: #11131d;
-      color: #f3ece0;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", sans-serif;
-      font-size: 16px;
-      line-height: 1.65;
-    }
-    .mono {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-variant-numeric: tabular-nums;
-    }
-    .uo-card {
-      background: #1a1d2b;
-      border: 2px solid #2d3249;
-      border-radius: 20px;
-      box-shadow: 0 10px 28px rgba(5, 6, 12, 0.45);
-    }
-    .uo-bubble {
-      background: #23273a;
-      border: 2px solid #343a54;
-      border-radius: 18px;
-      padding: 13px 16px;
-      font-size: 16px;
-      line-height: 1.65;
-    }
-    .uo-doc {
-      background: #26221e;
-      border: 2px solid #594d3f;
-      border-left: 5px solid #ebb05b;
-      border-radius: 14px;
-      padding: 13px 16px;
-      color: #f5ebd6;
-      font-size: 15px;
-      line-height: 1.65;
-      white-space: pre-line;
-    }
-    .uo-btn {
-      background: #222638;
-      border: 2px solid #353b56;
-      border-radius: 16px;
-      padding: 14px 16px;
-      min-height: 52px;
-      font-size: 15px;
-      font-weight: 600;
-      color: #f3ece0;
-      text-align: left;
-      transition: transform 0.08s ease, border-color 0.15s ease, background-color 0.15s ease;
-      cursor: pointer;
-    }
-    .uo-btn:active { transform: scale(0.985); }
-    .uo-btn:hover { border-color: #ebb05b; background: #292e44; }
-    .uo-btn-primary {
-      background: #b93845;
-      border: 2px solid #df5360;
-      color: #fff;
-      text-align: center;
-    }
-    .uo-btn-primary:hover { background: #cb3f4d; border-color: #f47c87; }
-    .scene-frame {
-      background: #0d0f18;
-      border: 2px solid #2f344d;
-      border-radius: 18px;
-      overflow: hidden;
-    }
-    .b1-felt {
-      background: radial-gradient(circle at 50% 25%, #163b2d 0%, #0c231a 80%, #081711 100%);
-      border: 2px solid #245c46;
-      border-radius: 18px;
-    }
-    .playing-card {
-      width: 52px; height: 74px; border-radius: 8px;
-      display: inline-flex; align-items: center; justify-content: center;
-      font-weight: 700; font-size: 17px; box-shadow: 0 4px 10px rgba(0,0,0,0.45);
-    }
-    .card-face { background: #fafaf9; border: 2px solid #d6d3d1; }
-    .card-back { background: repeating-linear-gradient(45deg, #2d1219, #2d1219 5px, #471c27 5px, #471c27 10px); border: 2px solid #882534; color: #fda4af; }
-    @keyframes deathPulse { 0%,100%{opacity:.95} 50%{opacity:.72} }
-    @keyframes shake { 0%,100%{transform:translateX(0)} 20%{transform:translateX(-6px)} 40%{transform:translateX(6px)} 60%{transform:translateX(-4px)} 80%{transform:translateX(4px)} }
-    .death-title { animation: deathPulse 2.8s ease-in-out infinite; letter-spacing: 0.2em; }
-    .death-shake { animation: shake 0.45s ease-in-out; }
-    ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: rgba(159,166,194,0.3); border-radius: 999px; }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
+<title>KTX Sinh Tồn — Đồng Bộ Vô Hạn</title>
+<script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0; height: 100%;
+    background: #11131d; color: #f3ece0;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+    font-size: 16px; line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+
+  .uo-card {
+    background: #1a1d2b;
+    border: 2px solid #2c3147;
+    border-radius: 18px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+  }
+  .uo-bubble {
+    background: #23273a;
+    border: 2px solid #343a54;
+    border-radius: 16px;
+    padding: 13px 15px;
+    color: #f3ece0;
+    font-size: 15.5px;
+    line-height: 1.6;
+  }
+  .uo-doc {
+    background: #221d1a;
+    border: 2px solid #8c6a3b;
+    border-left: 5px solid #ebb05b;
+    border-radius: 14px;
+    padding: 13px 15px;
+    color: #f4e6cc;
+    font-size: 15px;
+    line-height: 1.6;
+    white-space: pre-line;
+  }
+  .uo-btn {
+    background: #23273a;
+    border: 2px solid #3a405e;
+    border-radius: 15px;
+    padding: 14px 16px;
+    min-height: 52px;
+    color: #f3ece0;
+    font-size: 15.5px;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    transition: transform 0.08s ease, background 0.12s ease, border-color 0.12s ease;
+  }
+  .uo-btn:active { transform: scale(0.98); background: #2e334d; }
+  .uo-btn:hover:not(:disabled) { border-color: #ebb05b; background: #2a2f46; }
+  .uo-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .uo-btn-primary {
+    background: linear-gradient(180deg, #c94452 0%, #9f2d3a 100%);
+    border-color: #df5360; color: #fff; text-align: center;
+  }
+  .uo-btn-primary:hover:not(:disabled) { background: linear-gradient(180deg, #d84c5b 0%, #ad3240 100%); border-color: #ff8a94; }
+
+  .scene-frame {
+    position: relative;
+    border-radius: 18px;
+    overflow: hidden;
+    border: 2px solid #353b56;
+    background: #141624;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.45);
+  }
+  .bottom-nav {
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 40;
+    background: #151826;
+    border-top: 2px solid #2b3048;
+    padding: 6px 6px calc(6px + env(safe-area-inset-bottom, 0px));
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px;
+  }
+  .nav-tab {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 7px 2px; border-radius: 12px; color: #8c93b2;
+    font-size: 11px; font-weight: 600; cursor: pointer; position: relative;
+    background: transparent; border: none;
+  }
+  .nav-tab.active { background: #252a40; color: #ebb05b; }
+  .nav-dot {
+    position: absolute; top: 5px; right: 20%;
+    width: 9px; height: 9px; border-radius: 99px;
+    background: #df5360; border: 2px solid #151826;
+  }
+
+  .death-overlay {
+    position: fixed; inset: 0; z-index: 90;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; padding: 2rem;
+  }
+  .death-title { font-size: clamp(2.2rem, 9vw, 4.5rem); font-weight: 900; letter-spacing: 0.14em; }
+
+  ::-webkit-scrollbar { width: 5px; height: 5px; }
+  ::-webkit-scrollbar-thumb { background: #363c58; border-radius: 9px; }
+
+  @media (min-width: 1024px) { .bottom-nav { display: none; } }
+</style>
 </head>
-<body class="min-h-screen flex flex-col pb-20 lg:pb-4">
+<body class="flex flex-col min-h-screen">
 
-  <!-- TOP COMPACT HEADER -->
-  <header class="sticky top-0 z-30 bg-[#141724]/95 backdrop-blur border-b-2 border-[#2a2f46] px-3 sm:px-5 py-2.5">
-    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
-      <div class="flex items-center gap-2.5 min-w-0">
-        <span id="hdr-dot" class="w-3 h-3 rounded-full bg-[#ebb05b] shrink-0"></span>
-        <div class="min-w-0">
-          <div id="hdr-title" class="text-sm sm:text-base font-bold truncate text-[#f3ece0]">21:59 • Khu Ký Túc Xá</div>
-          <div id="hdr-sub" class="text-xs sm:text-sm text-[#9fa6c2] truncate">Chờ mở phòng</div>
-        </div>
-      </div>
-
-      <div id="hdr-pov-bar" class="hidden flex items-center gap-1.5 flex-wrap"></div>
-
-      <div class="flex items-center gap-2">
-        <button id="hdr-room-code" onclick="Net.copyInvite()" class="hidden mono text-xs sm:text-sm font-bold px-2.5 py-1 rounded-xl bg-[#2a1c26] border border-[#df5360]/60 text-[#f59ea7] cursor-pointer" title="Bấm để copy link mời"></button>
-        <span id="hdr-net-badge" class="mono text-xs px-2 py-1 rounded-xl bg-[#1f2336] border border-[#323750] text-[#9fa6c2]">Local</span>
-        <button id="btn-sound" onclick="SFX.toggle()" class="px-2.5 py-1 rounded-xl bg-[#1f2336] border border-[#323750] text-sm cursor-pointer">🔊</button>
-        <button id="btn-reset" onclick="App.confirmReset()" class="hidden px-2.5 py-1 rounded-xl bg-[#1f2336] border border-[#323750] text-sm text-[#9fa6c2] cursor-pointer">↺</button>
-      </div>
+<!-- TOP HEADER -->
+<header class="sticky top-0 z-30 bg-[#141724]/95 backdrop-blur border-b-2 border-[#272c42] px-3 sm:px-5 py-2.5 flex items-center justify-between gap-2 flex-wrap">
+  <div class="flex items-center gap-2.5 min-w-0">
+    <div id="hdr-dot" class="w-3 h-3 rounded-full bg-[#ebb05b] shrink-0"></div>
+    <div class="min-w-0">
+      <div id="hdr-title" class="text-sm sm:text-base font-bold text-[#f3ece0] truncate">KTX Sinh Tồn</div>
+      <div id="hdr-sub" class="text-xs text-[#9fa6c2] truncate">Học Viện Chạng Vạng • 50 Quyển</div>
     </div>
-  </header>
+  </div>
+  <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+    <div id="hdr-pov-bar" class="hidden flex items-center gap-1 flex-wrap"></div>
+    <button id="hdr-room-code" onclick="Net.copyInvite()" class="hidden mono text-xs px-2.5 py-1.5 rounded-xl bg-[#2a1b22] border border-[#df5360]/60 text-[#fda4af] font-bold cursor-pointer"></button>
+    <button id="hdr-net-badge" onclick="Net.forceSync()" title="Bấm để đồng bộ lại" class="mono text-xs px-2.5 py-1.5 rounded-xl bg-[#1e2234] border border-[#353b56] text-[#9fa6c2] cursor-pointer">Local</button>
+    <button id="btn-sound" onclick="SFX.toggle()" class="px-2.5 py-1.5 rounded-xl bg-[#1e2234] border border-[#353b56] text-sm cursor-pointer">🔊</button>
+    <button id="btn-reset" onclick="App.reset()" class="hidden px-2.5 py-1.5 rounded-xl bg-[#1e2234] border border-[#353b56] text-xs text-[#9fa6c2] cursor-pointer">↺</button>
+  </div>
+</header>
 
-  <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-5 py-4">
+<!-- FULL-SCREEN DEATH OVERLAY -->
+<div id="death-overlay" class="death-overlay hidden"></div>
 
-    <!-- ==================== LAYER 0: INTRO / LOBBY ==================== -->
-    <section id="screen-intro" class="max-w-3xl mx-auto space-y-4">
-      <!-- Illustrated Twilight Dorm Banner (Underworld Office Vibe!) -->
-      <div class="scene-frame">
-        <svg viewBox="0 0 640 190" class="w-full h-auto block">
-          <defs>
-            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#14182b"/><stop offset="100%" stop-color="#221f35"/>
-            </linearGradient>
-            <radialGradient id="lampGlow" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stop-color="#ebb05b" stop-opacity="0.45"/><stop offset="100%" stop-color="#ebb05b" stop-opacity="0"/>
-            </radialGradient>
-          </defs>
-          <rect width="640" height="190" fill="url(#sky)"/>
-          <circle cx="520" cy="46" r="24" fill="#f3ece0" opacity="0.88"/>
-          <circle cx="512" cy="42" r="22" fill="#181c30"/>
-          <!-- Dorm silhouette -->
-          <rect x="40" y="70" width="210" height="120" fill="#0d0f18" stroke="#2c314a" stroke-width="3"/>
-          <rect x="70" y="95" width="34" height="44" rx="3" fill="#ebb05b" opacity="0.85"/>
-          <rect x="128" y="95" width="34" height="44" rx="3" fill="#181c2e" stroke="#303652" stroke-width="2"/>
-          <rect x="186" y="95" width="34" height="44" rx="3" fill="#181c2e" stroke="#303652" stroke-width="2"/>
-          <circle cx="87" cy="117" r="65" fill="url(#lampGlow)"/>
-          <!-- Indie stylized protagonist silhouette (Underworld Office hoodie vibe) -->
-          <g transform="translate(365,62)">
-            <ellipse cx="48" cy="115" rx="44" ry="12" fill="#08090f" opacity="0.6"/>
-            <path d="M22,115 L26,64 C26,44 70,44 70,64 L74,115 Z" fill="#462637" stroke="#090a10" stroke-width="4"/>
-            <circle cx="48" cy="42" r="26" fill="#f3ece0" stroke="#090a10" stroke-width="4"/>
-            <path d="M22,38 C24,14 72,14 74,38 C64,28 32,28 22,38 Z" fill="#3a2f3d" stroke="#090a10" stroke-width="3"/>
-            <circle cx="38" cy="44" r="7" fill="#fff" stroke="#090a10" stroke-width="3"/>
-            <circle cx="58" cy="44" r="7" fill="#fff" stroke="#090a10" stroke-width="3"/>
-            <circle cx="39" cy="44" r="2.5" fill="#090a10"/><circle cx="57" cy="44" r="2.5" fill="#090a10"/>
-            <line x1="45" y1="44" x2="51" y2="44" stroke="#090a10" stroke-width="2.5"/>
-          </g>
-          <text x="30" y="42" fill="#ebb05b" font-size="14" font-weight="700" letter-spacing="2">21:59 • TRƯỚC GIỜ GIỚI NGHIÊM</text>
-          <text x="30" y="60" fill="#9fa6c2" font-size="12">Trò Chơi Sinh Tồn Trong Phòng Ngủ</text>
-        </svg>
+<!-- MAIN CONTAINER -->
+<main class="flex-1 w-full max-w-[1380px] mx-auto px-3 sm:px-5 pt-3 pb-24 lg:pb-6">
+
+  <!-- ==================== SCREEN 1: INTRO / LOBBY ==================== -->
+  <section id="screen-intro" class="max-w-lg mx-auto py-2 sm:py-6 space-y-4">
+    <div class="scene-frame">
+      <svg viewBox="0 0 420 155" class="w-full h-auto block">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#17192d"/><stop offset="100%" stop-color="#2b2135"/>
+          </linearGradient>
+        </defs>
+        <rect width="420" height="155" fill="url(#sky)"/>
+        <circle cx="335" cy="42" r="24" fill="#f3ece0" opacity="0.9"/>
+        <circle cx="344" cy="38" r="21" fill="#1c1d31"/>
+        <rect x="28" y="45" width="115" height="110" rx="4" fill="#131624" stroke="#2c3148" stroke-width="2"/>
+        <rect x="155" y="30" width="130" height="125" rx="4" fill="#16192a" stroke="#313752" stroke-width="2"/>
+        <rect x="298" y="58" width="95" height="97" rx="4" fill="#121420" stroke="#292e45" stroke-width="2"/>
+        <rect x="46" y="65" width="22" height="28" rx="2" fill="#ebb05b" opacity="0.88"/>
+        <rect x="86" y="65" width="22" height="28" rx="2" fill="#23283d"/>
+        <rect x="46" y="106" width="22" height="28" rx="2" fill="#23283d"/>
+        <rect x="176" y="52" width="24" height="30" rx="2" fill="#df5360" opacity="0.85"/>
+        <rect x="212" y="52" width="24" height="30" rx="2" fill="#ebb05b" opacity="0.75"/>
+        <rect x="248" y="52" width="24" height="30" rx="2" fill="#23283d"/>
+        <rect x="212" y="96" width="24" height="30" rx="2" fill="#f3ece0" opacity="0.65"/>
+        <rect x="320" y="78" width="20" height="26" rx="2" fill="#ebb05b" opacity="0.6"/>
+        <path d="M0,150 Q210,136 420,150 L420,155 L0,155 Z" fill="#0d0f18"/>
+        <text x="18" y="28" fill="#ebb05b" font-size="11" font-weight="700" letter-spacing="2">22:00 • KÝ TÚC XÁ NỮ</text>
+      </svg>
+    </div>
+
+    <div class="uo-card p-4 sm:p-5 space-y-4">
+      <div class="space-y-1 text-center">
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-[#f3ece0] tracking-tight">KTX Sinh Tồn</h1>
+        <p class="text-sm text-[#9fa6c2]">50 Quyển Phó Bản Đa Dạng • 10 Chủ Đề Kinh Dị • 7 Nhánh Ending</p>
       </div>
 
-      <!-- Mode Tabs: Create vs Join (Huge mobile friendly!) -->
-      <div class="uo-card p-5 space-y-5">
-        <div class="grid grid-cols-2 gap-2">
-          <button id="tab-intro-create" onclick="Intro.setMode('create')" class="py-3 rounded-xl font-bold text-sm sm:text-base cursor-pointer bg-[#b93845] text-white border-2 border-[#df5360]">
-            Tạo phòng (Chủ phòng)
-          </button>
-          <button id="tab-intro-join" onclick="Intro.setMode('join')" class="py-3 rounded-xl font-bold text-sm sm:text-base cursor-pointer bg-[#222638] text-[#9fa6c2] border-2 border-[#353b56]">
-            Vào phòng bạn bè
-          </button>
-        </div>
+      <div class="grid grid-cols-2 gap-2">
+        <button id="tab-intro-create" onclick="Intro.setMode('create')" class="py-3 rounded-xl font-bold text-sm sm:text-base cursor-pointer bg-[#b93845] text-white border-2 border-[#df5360]">
+          👑 Tạo Phòng (Chủ)
+        </button>
+        <button id="tab-intro-join" onclick="Intro.setMode('join')" class="py-3 rounded-xl font-bold text-sm sm:text-base cursor-pointer bg-[#222638] text-[#9fa6c2] border-2 border-[#353b56]">
+          🔑 Vào Bằng Mã
+        </button>
+      </div>
 
-        <!-- CREATE PANEL -->
-        <div id="intro-panel-create" class="space-y-4">
-          <div class="space-y-2">
-            <label class="block text-sm text-[#9fa6c2]">Số người chơi cùng nhau</label>
-            <select id="sel-pcount" onchange="Intro.initSeats()" class="w-full px-4 py-3 rounded-xl bg-[#121420] border-2 border-[#323750] text-base text-[#f3ece0]">
-              <option value="2">2 người (Mỗi người 2 tầng riêng)</option>
-              <option value="3">3 người (Tầng 1 • Tầng 2 • Tầng 3+4)</option>
-              <option value="4" selected>4 người (Mỗi người 1 tầng độc lập)</option>
+      <div id="intro-panel-create" class="space-y-4">
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs text-[#9fa6c2] mb-1.5 font-semibold">Số thí sinh</label>
+            <select id="sel-pcount" class="w-full bg-[#121420] border-2 border-[#323750] rounded-xl px-3 py-3 text-base text-[#f3ece0] font-semibold">
+              <option value="2">2 người (2+2 tầng)</option>
+              <option value="3">3 người (1+1+2 tầng)</option>
+              <option value="4" selected>4 người (mỗi người 1 tầng)</option>
             </select>
           </div>
-
-          <div class="space-y-2">
-            <label class="block text-sm text-[#9fa6c2]">Tên của bạn (Chủ phòng — Thí sinh #1)</label>
-            <input id="inp-host-name" type="text" value="Lâm Thanh" maxlength="22" class="w-full px-4 py-3 rounded-xl bg-[#121420] border-2 border-[#323750] text-base text-[#f3ece0]" />
+          <div>
+            <label class="block text-xs text-[#9fa6c2] mb-1.5 font-semibold">Tên Chủ phòng (#1)</label>
+            <input id="inp-host-name" type="text" value="Lâm Thanh" maxlength="18" class="w-full bg-[#121420] border-2 border-[#323750] rounded-xl px-3 py-3 text-base text-[#f3ece0]"/>
           </div>
+        </div>
 
-          <div class="rounded-2xl bg-[#121420] border-2 border-[#2d3249] p-4 flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <div class="text-xs text-[#9fa6c2] uppercase tracking-wider">Vật phẩm trên tay lúc 22:00</div>
-              <div id="host-item-label" class="text-base font-bold text-[#ebb05b] mt-0.5">Chưa bốc</div>
-            </div>
-            <button id="btn-host-roll" type="button" onclick="Intro.rollHostItem()" class="px-4 py-2.5 rounded-xl bg-[#272c42] hover:bg-[#323854] border-2 border-[#464e73] text-sm font-bold text-[#f3ece0] cursor-pointer">
-              🎲 Tự bốc (1 lần)
-            </button>
+        <div class="rounded-2xl bg-[#121420] border-2 border-[#2d3249] p-3.5 flex items-center justify-between gap-3">
+          <div class="min-w-0">
+            <div class="text-xs text-[#9fa6c2]">Vật phẩm 22:00 của bạn (ẩn với người khác)</div>
+            <div id="host-item-label" class="text-base font-bold text-[#ebb05b] truncate">Chưa bốc</div>
           </div>
-
-          <button onclick="Intro.createRoom()" class="w-full uo-btn uo-btn-primary text-base">
-            Mở phòng & Bước vào Ký Túc Xá
+          <button id="btn-host-roll" onclick="Intro.rollHostItem()" class="shrink-0 px-4 py-2.5 rounded-xl bg-[#272c42] border-2 border-[#ebb05b]/60 text-[#ebb05b] font-bold text-sm cursor-pointer">
+            🎲 Bốc (1 lần)
           </button>
         </div>
 
-        <!-- JOIN PANEL -->
-        <div id="intro-panel-join" class="hidden space-y-4">
-          <div class="space-y-2">
-            <label class="block text-sm text-[#9fa6c2]">Mã phòng (từ Chủ phòng)</label>
-            <input id="inp-join-code" type="text" placeholder="VD: KTX-4091" class="w-full px-4 py-3 rounded-xl bg-[#121420] border-2 border-[#323750] mono uppercase text-lg text-[#f3ece0]" />
-          </div>
-          <div class="space-y-2">
-            <label class="block text-sm text-[#9fa6c2]">Tên của bạn</label>
-            <input id="inp-join-name" type="text" value="Trịnh Lam" maxlength="22" class="w-full px-4 py-3 rounded-xl bg-[#121420] border-2 border-[#323750] text-base text-[#f3ece0]" />
-          </div>
-          <div class="space-y-2">
-            <label class="block text-sm text-[#9fa6c2]">Chọn ghế thí sinh của bạn</label>
-            <select id="sel-join-seat" class="w-full px-4 py-3 rounded-xl bg-[#121420] border-2 border-[#323750] text-base text-[#f3ece0]">
-              <option value="1" selected>Thí sinh #2 (Tầng 2)</option>
-              <option value="2">Thí sinh #3 (Tầng 3)</option>
-              <option value="3">Thí sinh #4 (Tầng 4)</option>
+        <button onclick="Intro.createRoom()" class="w-full uo-btn uo-btn-primary text-base">
+          Mở Phòng & Nhận Phòng KTX
+        </button>
+      </div>
+
+      <div id="intro-panel-join" class="hidden space-y-4">
+        <div>
+          <label class="block text-xs text-[#9fa6c2] mb-1.5 font-semibold">Mã phòng (Chủ phòng gửi)</label>
+          <input id="inp-join-code" type="text" placeholder="VD: KTX-4821" class="w-full bg-[#121420] border-2 border-[#323750] rounded-xl px-3.5 py-3 text-base mono uppercase text-[#f3ece0]"/>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs text-[#9fa6c2] mb-1.5 font-semibold">Ghế của bạn</label>
+            <select id="inp-join-seat" class="w-full bg-[#121420] border-2 border-[#323750] rounded-xl px-3 py-3 text-base text-[#f3ece0]">
+              <option value="1">Thí sinh #2</option>
+              <option value="2">Thí sinh #3</option>
+              <option value="3">Thí sinh #4</option>
               <option value="0">Thí sinh #1 (Chủ phòng)</option>
             </select>
           </div>
-          <details class="text-xs text-[#9fa6c2]">
-            <summary class="cursor-pointer py-1">Tùy chọn nâng cao (Server WebSocket riêng)</summary>
-            <input id="inp-ws-url" type="text" placeholder="Để trống để tự động kết nối" class="w-full mt-2 px-3 py-2 rounded-xl bg-[#121420] border border-[#323750] mono text-xs text-[#f3ece0]" />
-          </details>
-          <button onclick="Intro.joinRoom()" class="w-full uo-btn uo-btn-primary text-base">
-            Tham gia phòng chơi
-          </button>
-          <div id="join-msg" class="text-sm text-[#ebb05b] min-h-[20px]"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== ACTIVE GAME WORKSPACE ==================== -->
-    <section id="screen-game" class="hidden grid-cols-1 lg:grid-cols-12 gap-4 items-start">
-      <!-- LEFT / MAIN MOBILE CONTENT (Switches cleanly via bottom bar on mobile) -->
-      <div class="lg:col-span-7 xl:col-span-8 space-y-3 min-w-0">
-        <!-- Mobile Tab View: ROOM / EXPLORE -->
-        <div id="view-explore" class="space-y-3"></div>
-        <!-- Mobile Tab View: MAP (Always visible on map tab on mobile, or compact on desktop) -->
-        <div id="view-map" class="hidden space-y-3"></div>
-      </div>
-
-      <!-- RIGHT SIDEBAR (Desktop always visible | Mobile switches via bottom bar!) -->
-      <aside id="side-column" class="hidden lg:block lg:col-span-5 xl:col-span-4 lg:sticky lg:top-16 space-y-3">
-        <div class="uo-card p-3.5 space-y-3">
-          <div class="hidden lg:grid grid-cols-4 gap-1.5 text-xs font-bold">
-            <button onclick="UI.setSideTab('chat')" id="dtab-chat" class="py-2 rounded-xl cursor-pointer">💬 Chat</button>
-            <button onclick="UI.setSideTab('bag')" id="dtab-bag" class="py-2 rounded-xl cursor-pointer">🎒 Túi</button>
-            <button onclick="UI.setSideTab('map')" id="dtab-map" class="py-2 rounded-xl cursor-pointer">🗺️ Map</button>
-            <button onclick="UI.setSideTab('more')" id="dtab-more" class="py-2 rounded-xl cursor-pointer">📊 KTX</button>
+          <div>
+            <label class="block text-xs text-[#9fa6c2] mb-1.5 font-semibold">Tên của bạn</label>
+            <input id="inp-join-name" type="text" value="Trịnh Lam" maxlength="18" class="w-full bg-[#121420] border-2 border-[#323750] rounded-xl px-3 py-3 text-base text-[#f3ece0]"/>
           </div>
+        </div>
+        <div id="join-msg" class="text-sm text-[#df5360] font-medium"></div>
+        <button onclick="Intro.joinRoom()" class="w-full uo-btn uo-btn-primary text-base">
+          Vào Phòng Online
+        </button>
+      </div>
 
-          <!-- PERSISTENT CHAT CONTAINER (Surgical append — NEVER flickers!) -->
-          <div id="pane-chat" class="space-y-2.5">
-            <div id="chat-messages" class="h-[360px] lg:h-[380px] overflow-y-auto space-y-2.5 pr-1"></div>
-            <div class="space-y-2 pt-2 border-t-2 border-[#2a2f46]">
-              <select id="chat-target-sel" onchange="UI.setWhisper(this.value)" class="w-full px-3 py-2 rounded-xl bg-[#121420] border-2 border-[#323750] text-sm text-[#f3ece0]"></select>
-              <div class="flex gap-2">
-                <input id="chat-input" type="text" placeholder="Nhắn tin cho đồng đội..." onkeydown="if(event.key==='Enter')App.sendChat()"
-                  class="flex-1 px-3.5 py-2.5 rounded-xl bg-[#121420] border-2 border-[#323750] text-base text-[#f3ece0] focus:outline-none focus:border-[#ebb05b]" />
-                <button onclick="App.sendChat()" class="px-4 py-2.5 rounded-xl bg-[#b93845] hover:bg-[#cb3f4d] text-white text-sm font-bold cursor-pointer">Gửi</button>
-              </div>
+      <details class="text-xs text-[#8c93b2]">
+        <summary class="cursor-pointer select-none">Tùy chỉnh máy chủ WebSocket (tự động nhận khi chạy web)</summary>
+        <input id="inp-ws-url" type="text" placeholder="Tự động (wss://...)" class="mt-2 w-full bg-[#121420] border border-[#323750] rounded-xl px-3 py-2 text-xs mono text-[#f3ece0]"/>
+      </details>
+    </div>
+  </section>
+
+  <!-- ==================== SCREEN 2: MAIN GAME WORKSPACE ==================== -->
+  <section id="screen-game" class="hidden lg:grid lg:grid-cols-12 lg:gap-5">
+    <div id="col-primary" class="lg:col-span-7 xl:col-span-8 space-y-4">
+      <div id="view-explore" class="space-y-4"></div>
+      <div id="view-map" class="hidden lg:hidden space-y-4"></div>
+    </div>
+
+    <div id="col-secondary" class="lg:col-span-5 xl:col-span-4 space-y-3">
+      <div class="uo-card p-3 sm:p-4 flex flex-col lg:sticky lg:top-20 lg:h-[calc(100vh-105px)]">
+        <div class="hidden lg:grid grid-cols-4 gap-1.5 mb-3 shrink-0">
+          <button id="dtab-chat" onclick="UI.setDesktopSide('chat')" class="py-2 rounded-xl text-xs font-bold cursor-pointer bg-[#b93845] text-white relative">💬 Chat<span id="dot-desk-chat" class="hidden nav-dot" style="top:3px;right:8px"></span></button>
+          <button id="dtab-bag" onclick="UI.setDesktopSide('bag')" class="py-2 rounded-xl text-xs font-bold cursor-pointer bg-[#222638] text-[#9fa6c2]">🎒 Túi</button>
+          <button id="dtab-map" onclick="UI.setDesktopSide('map')" class="py-2 rounded-xl text-xs font-bold cursor-pointer bg-[#222638] text-[#9fa6c2]">🗺 Map</button>
+          <button id="dtab-more" onclick="UI.setDesktopSide('more')" class="py-2 rounded-xl text-xs font-bold cursor-pointer bg-[#222638] text-[#9fa6c2]">📊 KTX</button>
+        </div>
+
+        <div id="pane-chat" class="flex-1 flex flex-col min-h-[60vh] lg:min-h-0">
+          <div id="chat-messages" class="flex-1 overflow-y-auto space-y-2.5 pr-1 pb-2"></div>
+          <div class="pt-2.5 border-t-2 border-[#2a2f46] space-y-2 shrink-0">
+            <select id="chat-target-sel" onchange="App.setWhisperTarget(this.value)" class="w-full bg-[#121420] border-2 border-[#323750] rounded-xl px-3 py-2 text-sm text-[#f3ece0]"></select>
+            <div class="flex gap-2">
+              <input id="chat-input" type="text" placeholder="Nhắn tin cho đồng đội..." onkeydown="if(event.key==='Enter')App.sendChat()" class="flex-1 bg-[#121420] border-2 border-[#323750] rounded-xl px-3.5 py-2.5 text-base text-[#f3ece0] focus:outline-none focus:border-[#ebb05b]"/>
+              <button onclick="App.sendChat()" class="px-4 py-2.5 rounded-xl bg-[#b93845] text-white font-bold text-sm cursor-pointer shrink-0">Gửi</button>
             </div>
           </div>
-
-          <!-- BAG & NOTES PANE -->
-          <div id="pane-bag" class="hidden space-y-3 max-h-[460px] overflow-y-auto pr-1"></div>
-
-          <!-- DESKTOP MAP PANE -->
-          <div id="pane-desk-map" class="hidden space-y-3"></div>
-
-          <!-- MORE PANE (SHOP / BXH / BODY / CSKH) -->
-          <div id="pane-more" class="hidden space-y-3 max-h-[460px] overflow-y-auto pr-1"></div>
         </div>
-      </aside>
-    </section>
-  </main>
 
-  <!-- MOBILE BOTTOM THUMB NAVIGATION BAR (Cube Escape / Mobile Indie Game Style!) -->
-  <nav id="mobile-nav" class="hidden fixed bottom-0 inset-x-0 z-30 lg:hidden bg-[#141724]/98 backdrop-blur border-t-2 border-[#2c314a] px-2 py-1.5">
-    <div class="grid grid-cols-5 gap-1 text-xs font-bold">
-      <button onclick="UI.setMobileTab('explore')" id="mtab-explore" class="py-2 rounded-xl flex flex-col items-center gap-0.5 cursor-pointer">
-        <span class="text-lg leading-none">🧭</span><span>Phòng</span>
-      </button>
-      <button onclick="UI.setMobileTab('map')" id="mtab-map" class="py-2 rounded-xl flex flex-col items-center gap-0.5 cursor-pointer">
-        <span class="text-lg leading-none">🗺️</span><span>Bản đồ</span>
-      </button>
-      <button onclick="UI.setMobileTab('chat')" id="mtab-chat" class="relative py-2 rounded-xl flex flex-col items-center gap-0.5 cursor-pointer">
-        <span class="text-lg leading-none">💬</span><span>Chat</span>
-        <span id="chat-unread-dot" class="hidden absolute top-1 right-3 w-2.5 h-2.5 rounded-full bg-[#df5360]"></span>
-      </button>
-      <button onclick="UI.setMobileTab('bag')" id="mtab-bag" class="py-2 rounded-xl flex flex-col items-center gap-0.5 cursor-pointer">
-        <span class="text-lg leading-none">🎒</span><span>Túi/Sổ</span>
-      </button>
-      <button onclick="UI.setMobileTab('more')" id="mtab-more" class="py-2 rounded-xl flex flex-col items-center gap-0.5 cursor-pointer">
-        <span class="text-lg leading-none">📊</span><span>KTX</span>
-      </button>
-    </div>
-  </nav>
-
-  <!-- FULL-SCREEN DEATH OVERLAYS -->
-  <div id="death-overlay" class="hidden fixed inset-0 z-50 flex items-center justify-center p-5 text-center">
-    <div class="max-w-lg w-full space-y-5 death-shake">
-      <div id="death-kicker" class="mono text-xs uppercase tracking-[0.35em] opacity-75"></div>
-      <h2 id="death-headline" class="death-title text-4xl sm:text-5xl font-black uppercase"></h2>
-      <p id="death-prose" class="text-base opacity-90 max-w-md mx-auto leading-relaxed"></p>
-      <div id="death-meta" class="mono text-xs opacity-65"></div>
-      <div class="pt-3">
-        <button onclick="App.closeDeath()" class="px-6 py-3 rounded-2xl border-2 border-white/30 bg-black/50 text-white text-sm font-bold uppercase tracking-wider cursor-pointer">Tiếp tục</button>
+        <div id="pane-bag" class="hidden flex-1 overflow-y-auto space-y-3 pr-1"></div>
+        <div id="pane-desk-map" class="hidden flex-1 overflow-y-auto space-y-3 pr-1"></div>
+        <div id="pane-more" class="hidden flex-1 overflow-y-auto space-y-3 pr-1"></div>
       </div>
     </div>
-  </div>
+  </section>
+</main>
+
+<!-- MOBILE BOTTOM THUMB BAR -->
+<nav id="mobile-nav" class="bottom-nav hidden">
+  <button id="mtab-explore" onclick="UI.setMobileTab('explore')" class="nav-tab active"><span class="text-lg">🧭</span><span>Phòng</span></button>
+  <button id="mtab-map" onclick="UI.setMobileTab('map')" class="nav-tab"><span class="text-lg">🗺</span><span>Bản đồ</span></button>
+  <button id="mtab-chat" onclick="UI.setMobileTab('chat')" class="nav-tab"><span class="text-lg">💬</span><span>Chat</span><span id="dot-mob-chat" class="hidden nav-dot"></span></button>
+  <button id="mtab-bag" onclick="UI.setMobileTab('bag')" class="nav-tab"><span class="text-lg">🎒</span><span>Túi/Sổ</span></button>
+  <button id="mtab-more" onclick="UI.setMobileTab('more')" class="nav-tab"><span class="text-lg">📊</span><span>KTX</span></button>
+</nav>
 
 <script>
 /* ============================================================================
-   1. AUDIO ENGINE
+   1. SOUND ENGINE (Web Audio API)
 ============================================================================ */
 const SFX = {
   ctx:null, on:true,
-  init(){ if(!this.ctx&&typeof AudioContext!=='undefined') this.ctx=new(window.AudioContext||window.webkitAudioContext)(); if(this.ctx&&this.ctx.state==='suspended') this.ctx.resume(); },
+  init(){ if(!this.ctx) this.ctx = new (window.AudioContext||window.webkitAudioContext)(); if(this.ctx.state==='suspended') this.ctx.resume(); },
   toggle(){ this.on=!this.on; document.getElementById('btn-sound').textContent=this.on?'🔊':'🔇'; },
   tone(f,d,t='sine',v=0.045,dl=0){ if(!this.on)return; try{this.init();const now=this.ctx.currentTime+dl,o=this.ctx.createOscillator(),g=this.ctx.createGain();o.type=t;o.frequency.setValueAtTime(f,now);g.gain.setValueAtTime(0.001,now);g.gain.exponentialRampToValueAtTime(v,now+0.02);g.gain.exponentialRampToValueAtTime(0.0005,now+d);o.connect(g);g.connect(this.ctx.destination);o.start(now);o.stop(now+d+0.02);}catch(e){} },
-  bell(){ [880,1046,830,659].forEach((n,i)=>this.tone(n,0.35,'sine',0.04,i*0.16)); },
-  notify(){ this.tone(720,0.1,'triangle',0.04,0); this.tone(940,0.16,'triangle',0.035,0.08); },
-  hurt(){ this.tone(130,0.22,'sawtooth',0.07,0); this.tone(66,0.4,'sawtooth',0.09,0.09); },
-  death(){ this.tone(90,0.85,'sawtooth',0.11,0); this.tone(44,1.3,'triangle',0.13,0.14); },
-  click(){ this.tone(380,0.04,'triangle',0.025,0); },
-  unlock(){ [440,554,659].forEach((n,i)=>this.tone(n,0.2,'triangle',0.045,i*0.08)); }
+  click(){ this.tone(420,0.05,'triangle',0.04); },
+  unlock(){ this.tone(520,0.08,'sine',0.05,0); this.tone(740,0.12,'sine',0.05,0.08); },
+  hurt(){ this.tone(130,0.16,'sawtooth',0.06,0); this.tone(85,0.2,'sawtooth',0.05,0.08); },
+  death(){ this.tone(95,0.45,'sawtooth',0.08,0); this.tone(52,0.85,'sawtooth',0.09,0.2); },
+  bell(){ this.tone(523,0.28,'sine',0.05,0); this.tone(659,0.34,'sine',0.04,0.18); },
+  notify(){ this.tone(680,0.07,'sine',0.035,0); }
 };
 
 /* ============================================================================
-   2. FLICKER-FREE NETWORK LAYER (ONLINE WS v2 + LOCAL BROADCASTCHANNEL)
+   2. BULLETPROOF NETWORK ENGINE v2.1 (Auto-Reconnect + SYNC_CHECK + Zero Flicker)
 ============================================================================ */
 const Net = {
   mode:'local', ws:null, ch:null, code:null, onlineSeats:[0],
+  _session:null, _reconnTimer:null, _pollTimer:null, _manualClose:false,
 
   detectWsUrl() {
     const m = document.getElementById('inp-ws-url')?.value?.trim();
@@ -355,19 +315,69 @@ const Net = {
     return null;
   },
 
+  _openWs(url, onOpenPayload) {
+    this._manualClose = false;
+    const ws = new WebSocket(url);
+    this.ws = ws;
+    ws.onopen = () => {
+      this.mode = 'ws';
+      this.setBadge('Online 🔄');
+      ws.send(JSON.stringify(onOpenPayload));
+      this._startSafetyPoll();
+    };
+    ws.onmessage = (ev) => this._handleWsMsg(ev.data);
+    ws.onerror = () => {};
+    ws.onclose = () => {
+      if (this._manualClose || !this._session) return;
+      this.setBadge('Nối lại...');
+      clearTimeout(this._reconnTimer);
+      this._reconnTimer = setTimeout(() => {
+        if (!this._session || this._manualClose) return;
+        const u = this.detectWsUrl();
+        if (u) this._openWs(u, { type:'REJOIN_ROOM', code:this._session.code, seat:this._session.seat });
+      }, 1600);
+    };
+  },
+
+  _startSafetyPoll() {
+    clearInterval(this._pollTimer);
+    this._pollTimer = setInterval(() => {
+      // Lightweight 90-byte sync check while waiting in KTX lobby (zero flicker when already in sync!)
+      if (!G || this.mode !== 'ws' || !this.ws || this.ws.readyState !== 1) return;
+      if (G.layer === 'KTX' && MY_SEAT !== G.hostSeat) this.syncCheck(false);
+    }, 5500);
+  },
+
+  syncCheck(force = false) {
+    if (!G || this.mode !== 'ws' || !this.ws) return;
+    if (this.ws.readyState === 1) {
+      this.ws.send(JSON.stringify({
+        type:'SYNC_CHECK', code:G.roomCode, force,
+        layer:G.layer, day:G.day,
+        bookId: G.exam?.book?.id || null,
+        offered: (G.offeredBooks || []).join(',')
+      }));
+    } else if (this._session) {
+      const u = this.detectWsUrl();
+      if (u) this._openWs(u, { type:'REJOIN_ROOM', code:this._session.code, seat:this._session.seat });
+    }
+  },
+
+  forceSync() {
+    if (!G) return;
+    if (this.mode === 'ws') {
+      this.syncCheck(true);
+      this.setBadge('Đã đồng bộ ✓');
+      setTimeout(() => this.setBadge('Online 🔄'), 1200);
+    }
+  },
+
   connectCreate(code, initialState) {
     this.disconnect(); this.code = code;
+    this._session = { code, seat:0, name:initialState.players[0]?.realName || '' };
     const url = this.detectWsUrl();
     if (url && typeof WebSocket!=='undefined') {
-      try {
-        const ws = new WebSocket(url); this.ws = ws;
-        ws.onopen = () => {
-          this.mode = 'ws'; this.setBadge('Online');
-          ws.send(JSON.stringify({ type:'CREATE_ROOM', code, state:initialState }));
-        };
-        ws.onmessage = (ev) => this._handleWsMsg(ev.data);
-        ws.onerror = () => { this.mode='local'; this.setBadge('Local'); };
-      } catch(e){}
+      try { this._openWs(url, { type:'CREATE_ROOM', code, state:initialState }); } catch(e){}
     }
     this._bindLocal(code);
     this._saveLocal(initialState);
@@ -375,16 +385,11 @@ const Net = {
 
   connectJoin(code, seat, name) {
     this.disconnect(); this.code = code;
+    this._session = { code, seat, name };
     const url = this.detectWsUrl();
     if (url && typeof WebSocket!=='undefined') {
       try {
-        const ws = new WebSocket(url); this.ws = ws;
-        ws.onopen = () => {
-          this.mode = 'ws'; this.setBadge('Online');
-          ws.send(JSON.stringify({ type:'JOIN_ROOM', code, seat, name }));
-        };
-        ws.onmessage = (ev) => this._handleWsMsg(ev.data);
-        ws.onerror = () => { this.mode='local'; this.setBadge('Local'); this._tryLocalJoin(code, seat, name); };
+        this._openWs(url, { type:'JOIN_ROOM', code, seat, name });
         return;
       } catch(e){}
     }
@@ -406,23 +411,18 @@ const Net = {
         ACTIVE_STAGE = null;
         UI.renderAll();
       } else if (m.type === 'PATCH' && G) {
-        // SURGICAL PATCH — NEVER destroys open puzzles or input focus!
         if (m.flags) {
           const changed = JSON.stringify(G.flags || {}) !== JSON.stringify(m.flags);
           G.flags = m.flags;
-          if (changed && G.layer === 'EXAM') {
-            UI.refreshFlagsWithoutFlicker();
-          }
+          if (changed && G.layer === 'EXAM') UI.refreshFlagsWithoutFlicker();
         }
-        if (m.playerMeta && G.players[m.senderSeat]) {
-          // Keep our own player untouched, only update other player's public metadata!
-          if (m.senderSeat !== MY_SEAT) G.players[m.senderSeat] = m.playerMeta;
+        if (m.playerMeta && G.players[m.senderSeat] && m.senderSeat !== MY_SEAT) {
+          G.players[m.senderSeat] = m.playerMeta;
         }
         if (m.shopStock) G.shopStock = m.shopStock;
         if (m.ktxLogAppend) G.ktxLog.push(m.ktxLogAppend);
         UI.refreshMetaBarsOnly();
       } else if (m.type === 'CHAT_EVENT' && m.msg && G) {
-        // ZERO-FLICKER CHAT APPEND!
         G.chat.push(m.msg);
         UI.appendChatBubble(m.msg);
         if (m.msg.fromIdx !== MY_SEAT) {
@@ -464,19 +464,12 @@ const Net = {
   sendPlayerUpdate(flagPatch = null, ktxLogAppend = null) {
     if (!G) return;
     const payload = {
-      type: 'PLAYER_UPDATE',
-      code: G.roomCode,
-      senderSeat: MY_SEAT,
-      playerData: G.players[MY_SEAT],
-      playerMeta: G.players[MY_SEAT],
-      flagPatch,
-      flags: G.flags,
-      shopStock: G.shopStock,
-      ktxLogAppend
+      type: 'PLAYER_UPDATE', code: G.roomCode, senderSeat: MY_SEAT,
+      playerData: G.players[MY_SEAT], playerMeta: G.players[MY_SEAT],
+      flagPatch, flags: flagPatch ? G.flags : null, shopStock: G.shopStock, ktxLogAppend
     };
-    if (this.ws && this.ws.readyState === 1) {
-      this.ws.send(JSON.stringify(payload));
-    } else {
+    if (this.ws && this.ws.readyState === 1) this.ws.send(JSON.stringify(payload));
+    else {
       this._saveLocal(G);
       if (this.ch) try { this.ch.postMessage({ type:'PATCH', ...payload }); } catch(e){}
     }
@@ -513,77 +506,87 @@ const Net = {
 
   setBadge(t){ const b=document.getElementById('hdr-net-badge'); if(b) b.textContent=t; },
   disconnect() {
+    this._manualClose = true;
+    clearTimeout(this._reconnTimer); clearInterval(this._pollTimer);
     if (this.ws) { try { this.ws.close(); } catch(e){} this.ws=null; }
     if (this.ch) { try { this.ch.close(); } catch(e){} this.ch=null; }
-    this.mode='local'; this.code=null;
+    this.mode='local'; this.code=null; this._session=null;
   }
 };
 
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible' && G && Net.mode === 'ws') Net.syncCheck(false);
+});
+window.addEventListener('focus', () => {
+  if (G && Net.mode === 'ws') Net.syncCheck(false);
+});
+
 /* ============================================================================
-   3. UNDERWORLD OFFICE-STYLE ILLUSTRATED SVG SCENES & CHARACTER BUSTS
+   3. ARCHETYPE-AWARE ILLUSTRATED SVG SCENES & COMIC NPC PORTRAITS
 ============================================================================ */
-function svgNpcBust(color = '#4a3548', hasGlasses = false) {
+function svgNpcBust(color = '#4a3548', hasGlasses = false, style = 0) {
+  const hair = style % 3 === 1
+    ? '<path d="M12,24 C12,7 36,7 36,24 L35,31 L13,31 Z" fill="#1b1824" stroke="#0c0d14" stroke-width="2"/>'
+    : (style % 3 === 2 ? '<path d="M14,16 C18,6 34,8 35,19 C30,12 18,12 14,16 Z" fill="#2d2638" stroke="#0c0d14" stroke-width="2"/>'
+      : '<path d="M13,18 C15,7 33,7 35,18 C30,13 18,13 13,18 Z" fill="#1e1b26" stroke="#0c0d14" stroke-width="2"/>');
   return `<svg viewBox="0 0 48 48" class="w-11 h-11 shrink-0 rounded-2xl border-2 border-[#0c0d14]" style="background:${color}">
     <path d="M10,48 L12,33 C12,26 36,26 36,33 L38,48 Z" fill="#232638" stroke="#0c0d14" stroke-width="2.5"/>
     <circle cx="24" cy="20" r="11" fill="#f3ece0" stroke="#0c0d14" stroke-width="2.5"/>
-    <path d="M13,18 C15,7 33,7 35,18 C30,13 18,13 13,18 Z" fill="#1e1b26" stroke="#0c0d14" stroke-width="2"/>
+    ${hair}
     <circle cx="20" cy="21" r="2.2" fill="#0c0d14"/><circle cx="28" cy="21" r="2.2" fill="#0c0d14"/>
-    ${hasGlasses ? '<circle cx="20" cy="21" r="4" fill="none" stroke="#0c0d14" stroke-width="1.5"/><circle cx="28" cy="21" r="4" fill="none" stroke="#0c0d14" stroke-width="1.5"/><line x1="24" y1="21" x2="24" y2="21" stroke="#0c0d14" stroke-width="1.5"/>' : ''}
+    ${hasGlasses ? '<circle cx="20" cy="21" r="4" fill="none" stroke="#0c0d14" stroke-width="1.5"/><circle cx="28" cy="21" r="4" fill="none" stroke="#0c0d14" stroke-width="1.5"/>' : ''}
   </svg>`;
 }
 
-function svgRoomIllustration(zoneOrView, title) {
+function svgRoomIllustration(zoneOrView, title, arch = 'KTX') {
   const palettes = {
-    KTX: ['#171a2c','#25243b','#ebb05b'],
-    Z1:  ['#1d171c','#2d2224','#ebb05b'],
-    Z2:  ['#151a24','#222a36','#8da9c4'],
-    Z3:  ['#171526','#25203b','#c4a4e0'],
-    Z4:  ['#121d1f','#1c2c2e','#5ec9a7']
+    KTX:       ['#171a2c','#25243b','#ebb05b'],
+    FOLKLORE:  ['#221318','#331c21','#ebb05b'],
+    MEDICAL:   ['#0f1e24','#172f36','#5ec9a7'],
+    MARITIME:  ['#0f1928','#182b3f','#7dd3fc'],
+    CLOCKWORK: ['#1c1914','#2e271c','#ebb05b'],
+    CINEMA:    ['#1d1324','#2f1d38','#df5360'],
+    MUSEUM:    ['#1d1820','#2d2433','#d6a56e'],
+    WEDDING:   ['#26141e','#3a1d2a','#f79eb0'],
+    ARCHIVE:   ['#1a1714','#2a231c','#d4a86a'],
+    ARCHITECT: ['#141824','#21273b','#a5b4fc'],
+    CAMPUS:    ['#121d1a','#1d2e28','#6ee7b7']
   };
-  const [c1, c2, acc] = palettes[zoneOrView] || palettes.KTX;
+  const [c1, c2, acc] = palettes[arch] || palettes.KTX;
   let props = '';
-  if (zoneOrView === 'KTX') {
-    props = `<rect x="42" y="26" width="96" height="72" rx="4" fill="#0f1322" stroke="#363c5a" stroke-width="3"/>
-      <circle cx="110" cy="48" r="12" fill="#f3ece0" opacity="0.85"/>
-      <rect x="200" y="76" width="120" height="44" fill="#2c2427" stroke="#0b0c12" stroke-width="3"/>
-      <circle cx="260" cy="58" r="28" fill="${acc}" opacity="0.22"/>
-      <path d="M250,76 L270,76 L266,54 L254,54 Z" fill="${acc}" stroke="#0b0c12" stroke-width="2.5"/>`;
-  } else if (zoneOrView === 'Z1') {
-    props = `<rect x="48" y="22" width="76" height="98" rx="3" fill="#271d1a" stroke="#0b0c12" stroke-width="3"/>
-      <circle cx="86" cy="70" r="14" fill="none" stroke="${acc}" stroke-width="2.5"/>
-      <rect x="190" y="74" width="130" height="46" fill="#2b211f" stroke="#0b0c12" stroke-width="3"/>
-      <rect x="215" y="68" width="38" height="6" fill="#f3ece0"/>
-      <circle cx="290" cy="54" r="32" fill="${acc}" opacity="0.2"/>`;
-  } else if (zoneOrView === 'Z2') {
-    props = `<path d="M40,26 L120,26 L108,82 L52,90 Z" fill="#12161f" stroke="#475569" stroke-width="2" stroke-dasharray="4,3"/>
-      <text x="64" y="62" fill="#ebb05b" font-size="16">☽ ❖ ☩</text>
-      <rect x="240" y="18" width="16" height="62" fill="#2d3748" stroke="#0b0c12" stroke-width="2.5"/>
-      <rect x="226" y="88" width="44" height="30" rx="4" fill="#3a2824" stroke="#0b0c12" stroke-width="3"/>`;
-  } else if (zoneOrView === 'Z3') {
-    props = `<rect x="70" y="64" width="110" height="54" fill="#2a233d" stroke="#0b0c12" stroke-width="3"/>
-      <g fill="#f3ece0" opacity="0.85"><rect x="85" y="72" width="12" height="12"/><rect x="109" y="72" width="12" height="12"/><rect x="97" y="84" width="12" height="12"/><rect x="121" y="84" width="12" height="12"/></g>
-      <rect x="235" y="22" width="65" height="98" rx="4" fill="#12101e" stroke="#4c436b" stroke-width="3"/>`;
+  if (arch === 'KTX') {
+    props = `<rect x="42" y="26" width="96" height="72" rx="4" fill="#0f1322" stroke="#363c5a" stroke-width="3"/><circle cx="110" cy="48" r="12" fill="#f3ece0" opacity="0.85"/><rect x="200" y="76" width="120" height="44" fill="#2c2427" stroke="#0b0c12" stroke-width="3"/><circle cx="260" cy="58" r="28" fill="${acc}" opacity="0.22"/><path d="M250,76 L270,76 L266,54 L254,54 Z" fill="${acc}" stroke="#0b0c12" stroke-width="2.5"/>`;
+  } else if (arch === 'WEDDING') {
+    props = `<ellipse cx="105" cy="70" rx="34" ry="44" fill="#160f16" stroke="${acc}" stroke-width="3"/><line x1="90" y1="45" x2="120" y2="95" stroke="#ffffff" opacity="0.25" stroke-width="2"/><rect x="205" y="74" width="120" height="42" fill="#3a1d2a" stroke="#0b0c12" stroke-width="3"/><rect x="240" y="54" width="6" height="20" fill="#f3ece0"/><circle cx="243" cy="48" r="8" fill="#ebb05b" opacity="0.55"/><rect x="275" y="54" width="6" height="20" fill="#f3ece0"/><circle cx="278" cy="48" r="8" fill="#ebb05b" opacity="0.55"/>`;
+  } else if (arch === 'MEDICAL') {
+    props = `<rect x="40" y="34" width="110" height="58" rx="6" fill="#0a161a" stroke="${acc}" stroke-width="2.5"/><polyline points="48,64 72,64 80,44 88,80 96,64 142,64" fill="none" stroke="${acc}" stroke-width="2.5"/><rect x="210" y="42" width="16" height="48" rx="4" fill="#1a343b" stroke="${acc}" stroke-width="2"/><rect x="240" y="42" width="16" height="48" rx="4" fill="#1a343b" stroke="#df5360" stroke-width="2"/><rect x="270" y="42" width="16" height="48" rx="4" fill="#1a343b" stroke="#ebb05b" stroke-width="2"/>`;
+  } else if (arch === 'CINEMA') {
+    props = `<circle cx="72" cy="58" r="22" fill="#140d1a" stroke="${acc}" stroke-width="3"/><circle cx="122" cy="58" r="22" fill="#140d1a" stroke="${acc}" stroke-width="3"/><polygon points="145,58 345,28 345,96" fill="#f3ece0" opacity="0.14"/><rect x="235" y="36" width="95" height="60" rx="3" fill="#110b17" stroke="#523766" stroke-width="2.5"/>`;
+  } else if (arch === 'MARITIME') {
+    props = `<circle cx="95" cy="68" r="32" fill="none" stroke="${acc}" stroke-width="3"/><line x1="95" y1="30" x2="95" y2="106" stroke="${acc}" stroke-width="2.5"/><line x1="57" y1="68" x2="133" y2="68" stroke="${acc}" stroke-width="2.5"/><path d="M185,95 Q215,82 245,95 T305,95 T355,95" fill="none" stroke="${acc}" stroke-width="2.5"/><circle cx="285" cy="50" r="14" fill="#ebb05b" opacity="0.7"/>`;
+  } else if (arch === 'CLOCKWORK') {
+    props = `<circle cx="98" cy="68" r="30" fill="#17140f" stroke="${acc}" stroke-width="3" stroke-dasharray="8,4"/><line x1="98" y1="68" x2="98" y2="48" stroke="#f3ece0" stroke-width="3"/><line x1="98" y1="68" x2="115" y2="74" stroke="#df5360" stroke-width="2.5"/><circle cx="255" cy="66" r="24" fill="none" stroke="${acc}" stroke-width="3" stroke-dasharray="6,4"/><circle cx="295" cy="84" r="16" fill="none" stroke="#8da9c4" stroke-width="2.5" stroke-dasharray="5,3"/>`;
+  } else if (arch === 'FOLKLORE') {
+    props = `<rect x="65" y="34" width="38" height="46" rx="14" fill="#b93845" stroke="#0b0c12" stroke-width="2.5"/><line x1="84" y1="24" x2="84" y2="34" stroke="${acc}" stroke-width="2"/><rect x="195" y="70" width="125" height="40" fill="#2d1a1c" stroke="#0b0c12" stroke-width="3"/><rect x="242" y="52" width="30" height="18" rx="3" fill="#4f3928" stroke="${acc}" stroke-width="2"/><line x1="252" y1="36" x2="252" y2="52" stroke="#df5360" stroke-width="2"/><line x1="262" y1="34" x2="262" y2="52" stroke="#df5360" stroke-width="2"/>`;
+  } else if (arch === 'MUSEUM' || arch === 'ARCHIVE') {
+    props = `<rect x="44" y="32" width="70" height="72" rx="3" fill="#141018" stroke="${acc}" stroke-width="3"/><circle cx="79" cy="62" r="12" fill="#f3ece0" opacity="0.22"/><rect x="150" y="32" width="70" height="72" rx="3" fill="#141018" stroke="${acc}" stroke-width="3"/><rect x="255" y="32" width="70" height="72" rx="3" fill="#141018" stroke="#5b4d6e" stroke-width="3"/>`;
   } else {
-    props = `<rect x="44" y="34" width="108" height="70" rx="6" fill="#141e21" stroke="#334c52" stroke-width="3"/>
-      <rect x="58" y="48" width="80" height="16" rx="3" fill="#091012"/><line x1="92" y1="48" x2="92" y2="64" stroke="#df5360" stroke-width="3"/>
-      <path d="M210,30 Q240,60 220,108" stroke="#df5360" stroke-width="3.5" fill="none"/>
-      <path d="M230,30 Q260,70 250,108" stroke="#ebb05b" stroke-width="3.5" fill="none"/>
-      <path d="M255,30 Q235,75 275,108" stroke="#5ec9a7" stroke-width="3.5" fill="none"/>`;
+    props = `<path d="M50,104 L50,82 L84,82 L84,60 L118,60 L118,38 L160,38" fill="none" stroke="${acc}" stroke-width="3"/><rect x="215" y="34" width="105" height="68" rx="4" fill="#0c101b" stroke="${acc}" stroke-width="2.5"/><g fill="${acc}" opacity="0.35"><rect x="228" y="46" width="18" height="18"/><rect x="258" y="46" width="18" height="18"/><rect x="288" y="46" width="18" height="18"/><rect x="228" y="72" width="18" height="18"/><rect x="258" y="72" width="18" height="18"/></g>`;
   }
   return `<div class="scene-frame">
     <svg viewBox="0 0 360 128" class="w-full h-auto block">
-      <defs><linearGradient id="g_${zoneOrView}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs>
-      <rect width="360" height="128" fill="url(#g_${zoneOrView})"/>
+      <defs><linearGradient id="g_${arch}_${zoneOrView}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs>
+      <rect width="360" height="128" fill="url(#g_${arch}_${zoneOrView})"/>
       <rect x="0" y="108" width="360" height="20" fill="#0b0c13"/>
       ${props}
-      <rect x="0" y="0" width="360" height="24" fill="#0a0b12" opacity="0.65"/>
+      <rect x="0" y="0" width="360" height="24" fill="#0a0b12" opacity="0.72"/>
       <text x="12" y="16" fill="#f3ece0" font-size="11" font-weight="700">${title}</text>
     </svg>
   </div>`;
 }
 
 /* ============================================================================
-   4. ITEMS, SHOP, DEATH SCREENS, 50 BOOKS & 4-FLOOR CO-OP ENGINE
+   4. ITEMS, SHOP, DEATH SCREENS, 10 ARCHETYPES, 50 BOOKS & TIER SCALING ENGINE
 ============================================================================ */
 const BLIND_ITEMS = [
   { id:'mirror', name:'Gương bỏ túi nhựa', eff:'gaze' },
@@ -616,174 +619,480 @@ const DEATH_VARIANTS = {
   ERASED:   { bg:'radial-gradient(circle, #1c1917 0%, #050505 80%)', color:'#f87171', kicker:'XÓA KHỎI DANH SÁCH', headline:'ERASED FROM THE ROSTER' }
 };
 
-const DIAL_GLYPHS = ['☀','☽','✦','❖','☩','◈','△','◉'];
-const TRAP_FLOOR_MAPS = [
+/* --- 10 DISTINCT HORROR ARCHETYPES (Unique Motifs, Glyphs, Poems, Puzzles, Rooms, Lore) --- */
+const ARCHETYPES = {
+  FOLKLORE: {
+    label:'Tín Ngưỡng & Cổ Trấn',
+    glyphs:['☯','🏮','🕯','🔔','🎋','🪭','📿','◈'],
+    z1Puzzle:'dial', z3Main:'chess_mate2', z4Main:'alchemy_mix',
+    reagents:['Chu sa','Tro hương','Muối hột','Nước giếng','Rượu trắng'],
+    keyword:'MASK',
+    poem:['Midnight incense burns too slow,','Ancestors watch from rows below.','Silent lanterns hide the gate,','Kneel thrice before the paper fate.'],
+    morse:'MASK',
+    roomNames:['Tiền Đường Hương Án','Từ Đường Kín','Hành Lang Đèn Lồng','Gian Mặt Nạ Gỗ','Gác Chuông Đá','Sân Đá Bát Quái','Hầm Giếng Khô','Bệ Thờ Âm Khí'],
+    extraRooms:['Hầm Bài Vị Cũ','Gian Khâu Áo Giấy','Lối Hẹp Sau Miếu','Phòng Tế Cấm'],
+    docTitle:'Sổ cúng tế chép tay',
+    docBody:(b,n1,fMaj)=>`Sổ cúng tế năm ${b.pastYear} (${b.place}):\n“Đêm 15 tháng Bảy, ${n1} tự tay chôn một mặt nạ gỗ chưa sơn mắt dưới thềm đá. Kênh chuông vọng thật là ${fMaj}, tuyệt đối không mở cửa khi tiếng kèn gọi tên.”`,
+    ritualLabel:'Thắp một nén hương rồi vái trước góc hương án',
+    ritualSteps:['Khói hương bay thẳng lên trần rồi đột ngột bẻ ngang.','Ngọn nến chớp xanh; sau rèm vải có tiếng guốc gỗ rất khẽ.','Đến lần vái thứ ba, bóng dáng {NPC} lặng lẽ hiện ra cạnh hương án.'],
+    corruptOffer:'Ký tên vào Sổ Gia Phả Đỏ để đổi lấy đường rời khỏi cổ trấn',
+    secretAct:'Đốt tấm vải liệm cũ và đọc ngược danh sách bài vị trong Phòng Tế Cấm',
+    sacrificeAct:'Tự đứng giữ dây chuông đá ở Tầng 4 để cửa miếu mở cho đồng đội'
+  },
+  MEDICAL: {
+    label:'Y Khoa & Giải Phẫu',
+    glyphs:['💉','🧪','🧬','🫀','☠','🔬','💊','🩸'],
+    z1Puzzle:'dial', z3Main:'lights_3x3', z4Main:'alchemy_mix',
+    reagents:['Huyết thanh A','Dung dịch muối','Cồn 90°','Mẫu mô B0','Thuốc an thần'],
+    keyword:'VEIN',
+    poem:['Vials lined beneath the neon hum,','Empty beds where footsteps come.','Injections marked with zero name,','Night shift nurses play no game.'],
+    morse:'VEIN',
+    roomNames:['Quầy Trực Ca Đêm','Kho Bệnh Án Số 0','Hành Lang Cách Ly','Phòng Xét Nghiệm','Phòng Phẫu Thuật','Sàn Cách Điện','Tầng Hầm Xử Lý','Buồng Đông Lạnh'],
+    extraRooms:['Phòng Tủ Mẫu','Kho Khử Trùng','Hành Lang Ống Khí','Buồng Phẫu Thuật Số 0'],
+    docTitle:'Hồ sơ bệnh án đóng dấu ĐỎ',
+    docBody:(b,n1,fMaj)=>`Bệnh án #000 — ngày 03/11/${b.pastYear} (${b.place}):\n“Bác sĩ trực ${n1} ký lệnh cách ly bệnh nhân không có mạch đập. Tần số máy gọi y tá nội bộ: ${fMaj}. Không được bước vào phòng không đèn xanh.”`,
+    ritualLabel:'Gõ nhẹ lên ống nghiệm rỗng số 0 trên khay inox',
+    ritualSteps:['Âm thanh thủy tinh ngân dài bất thường trong phòng kín.','Máy đo nhịp tim ở góc phòng bỗng kêu một tiếng bíp đơn lẻ.','Đến lần gõ thứ ba, {NPC} xuất hiện trong chiếc áo blouse lạnh buốt.'],
+    corruptOffer:'Tiêm liều thuốc gây mê của bệnh viện để chấp nhận xuất viện sớm',
+    secretAct:'Tiêu hủy mẫu mô gốc số 0 trong Buồng Phẫu Thuật Số 0',
+    sacrificeAct:'Tự khóa mình trong buồng cách ly để tắt còi báo động cho cả đội'
+  },
+  MARITIME: {
+    label:'Hàng Hải & Hải Đăng',
+    glyphs:['⚓','🧭','🌊','🐚','🔔','🕯','🗺','◈'],
+    z1Puzzle:'dial', z3Main:'balance_valves', z4Main:'zebra_wires',
+    reagents:['Dầu hải đăng','Nước biển sâu','Muối thô','Bột lưu huỳnh','Cồn tàu'],
+    keyword:'TIDE',
+    poem:['Tidal bells ring through the gray,','Iron hulls drift far away.','Depths below forget the light,','Every compass spins at night.'],
+    morse:'TIDE',
+    roomNames:['Khoang Lái Sương Mù','Phòng Hải Đồ Kín','Boong Mạn Trái','Cabin Thuyền Trưởng','Khoang Bánh Lái','Sàn Đá Ngầm','Hầm Máy Chính','Đỉnh Tháp Đèn'],
+    extraRooms:['Kho Phao Cũ','Buồng Vô Tuyến Phụ','Hành Lang Vỏ Thép','Khoang Đáy Nước'],
+    docTitle:'Nhật ký hải trình thấm nước mặn',
+    docBody:(b,n1,fMaj)=>`Nhật ký tàu — tọa độ 14°N (${b.pastYear}, ${b.place}):\n“Thuyền phó ${n1} ghi nhận kim la bàn quay ngược 180°. Tần số cứu hộ thật bắt đầu bằng ${fMaj}. Không đáp lại tiếng gõ ngoài mạn tàu.”`,
+    ritualLabel:'Kéo nhẹ dây chuông đồng hàng hải một nhịp',
+    ritualSteps:['Tiếng chuông đồng vọng xa rồi dội ngược lại từ màn sương.','Một vệt nước mặn lạnh chảy ra từ khe cửa đóng kín.','Sau ba nhịp chuông, {NPC} bước ra với chiếc áo mưa ướt sũng.'],
+    corruptOffer:'Ném chiếc la bàn xuống biển để đổi lấy chuyến phà rời màn sương',
+    secretAct:'Xoay ngược thấu kính hải đăng trong Khoang Đáy Nước để phá sương mù',
+    sacrificeAct:'Ở lại giữ bánh lái ngược dòng cho đồng đội hạ xuồng cứu sinh'
+  },
+  CLOCKWORK: {
+    label:'Cơ Khí & Đồng Hồ',
+    glyphs:['⚙','⏳','⏱','🔧','⚡','❖','△','◉'],
+    z1Puzzle:'balance_valves', z3Main:'chess_mate2', z4Main:'zebra_wires',
+    reagents:['Dầu bôi trơn','Axit nhẹ','Nước làm mát','Bột chì','Cồn công nghiệp'],
+    keyword:'GEAR',
+    poem:['Gears have stopped at half past three,','Every pendulum swings free.','All the springs are wound too tight,','Rust devours the clock by night.'],
+    morse:'GEAR',
+    roomNames:['Sảnh Đồng Hồ Chết','Phòng Bản Vẽ Trục','Hành Lang Ống Hơi','Kho Bánh Răng','Tháp Quả Lắc','Sàn Thép Đục Lỗ','Hầm Cầu Dao','Trạm Nguồn Áp Suất'],
+    extraRooms:['Kho Lò Xo','Phòng Đo Áp','Đường Hầm Dây Cáp','Buồng Trục Chính'],
+    docTitle:'Phiếu bảo trì cơ khí ố dầu',
+    docBody:(b,n1,fMaj)=>`Biên bản sửa chữa — ${b.pastYear} (${b.place}):\n“Kỹ sư ${n1} khóa chốt đồng hồ trung tâm sau sự cố kẹt trục. Đầu kênh nội đàm kỹ thuật là ${fMaj}. Cấm đóng cầu dao tổng khi áp suất chưa cân bằng.”`,
+    ritualLabel:'Vặn nhẹ chốt lên dây cót ở góc tường một vòng',
+    ritualSteps:['Bánh răng bên trong tường kêu cạch một tiếng khô khốc.','Kim giây đồng hồ treo tường giật lùi hai nấc.','Sau vòng vặn thứ ba, {NPC} đứng lặng bên trục đồng hồ.'],
+    corruptOffer:'Khóa chết đồng hồ tại 03:17 theo yêu cầu của thợ máy để mở cửa hông',
+    secretAct:'Rút chốt hãm trục chính trong Buồng Trục Chính để phá vòng lặp thời gian',
+    sacrificeAct:'Tự giữ tay gạt áp suất cao cho đồng đội vượt qua cửa xả'
+  },
+  CINEMA: {
+    label:'Điện Ảnh & Sân Khấu',
+    glyphs:['🎬','🎭','🎞','🕯','🎵','✦','◈','◉'],
+    z1Puzzle:'dial', z3Main:'lights_3x3', z4Main:'zebra_wires',
+    reagents:['Thuốc hiện phim','Nước hãm','Chất định hình','Cồn lau kính','Mực đen'],
+    keyword:'FILM',
+    poem:['Frames repeat without a sound,','In the dark where reels are wound.','Lights go red behind the screen,','Masks remember what they’ve seen.'],
+    morse:'FILM',
+    roomNames:['Sảnh Bán Vé Cũ','Buồng Chiếu Số 0','Hành Lang Hậu Trường','Phòng Hóa Trang','Sân Khấu Tối','Sàn Gỗ Rỗng','Phòng Thu Âm','Bảng Đèn Tổng'],
+    extraRooms:['Kho Cuộn Phim','Phòng Rối Dây','Cánh Gà Bị Khóa','Phòng Đạo Diễn'],
+    docTitle:'Kịch bản phân cảnh cháy xém mép',
+    docBody:(b,n1,fMaj)=>`Phân cảnh 09 — ${b.pastYear} (${b.place}):\n“Đạo diễn ${n1} cắt bỏ cảnh cuối vì trên phim hiện thêm một khán giả ở hàng ghế 0. Kênh micro hậu trường: ${fMaj}. Đừng nhìn thẳng vào ống kính máy quay.”`,
+    ritualLabel:'Bấm nút tua lùi cuộn phim 35mm một nấc',
+    ritualSteps:['Cuộn phim lạch cạch xoay ngược ba khung hình trắng đen.','Màn chiếu loé sáng dù máy chiếu không cắm điện.','Lần bấm thứ ba, {NPC} bước ra từ sau tấm màn nhung đỏ.'],
+    corruptOffer:'Ký hợp đồng diễn vai thế thân để hạ màn vở diễn ngay lập tức',
+    secretAct:'Đốt cháy cuộn phim gốc số 0 trong Phòng Đạo Diễn',
+    sacrificeAct:'Ở lại điều khiển dàn đèn sân khấu giữ đường sáng cho đồng đội thoát'
+  },
+  MUSEUM: {
+    label:'Mỹ Thuật & Bảo Tàng',
+    glyphs:['🖼','🗿','🎨','👁','✦','❖','☩','◈'],
+    z1Puzzle:'dial', z3Main:'chess_mate2', z4Main:'alchemy_mix',
+    reagents:['Dầu lanh','Nhựa thông','Bột chu sa','Dung môi tẩy','Sáp ong'],
+    keyword:'EYES',
+    poem:['Every portrait starts to blink,','Yellow varnish turns to ink.','Empty plinths await their guest,','Statues never truly rest.'],
+    morse:'EYES',
+    roomNames:['Sảnh Triển Lãm','Kho Phục Chế Kín','Hành Lang Tượng Sáp','Phòng Khung Nứt','Xưởng Vẽ Cũ','Sàn Đá Cẩm Thạch','Hầm Bảo Quản','Phòng Giám Định'],
+    extraRooms:['Kho Sơn Dầu','Hành Lang Gương Cổ','Phòng Điêu Khắc','Kho Hiện Vật Cấm'],
+    docTitle:'Phiếu kiểm kê cổ vật',
+    docBody:(b,n1,fMaj)=>`Biên bản giám định — ${b.pastYear} (${b.place}):\n“Giám tuyển ${n1} niêm phong bức chân dung không chữ ký vì lớp sơn không bao giờ khô. Đầu tần số bảo vệ: ${fMaj}. Không đếm số tượng trong bóng tối.”`,
+    ritualLabel:'Chạm nhẹ vào góc khung tranh không tên',
+    ritualSteps:['Lớp sơn dầu lạnh như đá ướt dính nhẹ lên đầu ngón tay.','Ánh mắt trong bức tranh đối diện khẽ dịch sang phía bạn.','Đến lần chạm thứ ba, {NPC} lặng lẽ đứng ngay sau giá vẽ.'],
+    corruptOffer:'Để lại chữ ký của mình lên khung tranh trống để đổi lấy chìa khóa ra',
+    secretAct:'Rửa sạch lớp sơn giả trên kiệt tác gốc trong Kho Hiện Vật Cấm',
+    sacrificeAct:'Đứng thế chỗ vào bệ tượng trống để cổng bảo tàng mở cho đồng đội'
+  },
+  WEDDING: {
+    label:'Hôn Lễ & Tiệc Đêm',
+    glyphs:['💍','🕯','🥂','🔔','🌹','🎭','🗝','⏳'],
+    z1Puzzle:'dial', z3Main:'lights_3x3', z4Main:'alchemy_mix',
+    reagents:['Rượu vang đỏ','Nước hoa hồng','Giấm trắng','Tro nến','Mật ong'],
+    keyword:'VEIL',
+    poem:['Vows were whispered in the hall,','Empty chairs against the wall.','Ivory silk has turned to red,','Lamps still burn for guests long dead.'],
+    morse:'VEIL',
+    roomNames:['Sảnh Đón Khách','Phòng Lễ Tân Kín','Hành Lang Khăn Voan','Phòng Cô Dâu','Sảnh Tiệc 12 Ghế','Sàn Gương Vỡ','Phòng Nhạc Hôn Lễ','Phòng Tổng Hợp Ánh Sáng'],
+    extraRooms:['Kho Hoa Khô','Phòng Thử Áo Cưới','Hành Lang Đèn Chùm','Phòng Ký Hôn Thư'],
+    docTitle:'Thiệp mời viền đen viết tay',
+    docBody:(b,n1,fMaj)=>`Danh sách bàn tiệc — ngày 14/08/${b.pastYear} (${b.place}):\n“Người chủ trì ${n1} đặt thừa một bộ bát đũa ở ghế số 13. Đầu kênh bộ đàm lễ tân là ${fMaj}. Không nâng ly khi đèn chùm vụt tắt.”`,
+    ritualLabel:'Gõ nhẹ một nhịp vào chiếc ly pha lê trống trên bàn',
+    ritualSteps:['Tiếng pha lê ngân trong vắt kéo dài mãi không dứt.','Tấm khăn voan trắng khẽ lay dù mọi cửa sổ đều đóng kín.','Sau tiếng gõ thứ ba, {NPC} hiện ra bên tấm gương lớn.'],
+    corruptOffer:'Ký tên làm nhân chứng hôn lễ vào Sổ Khách Mời để rời sảnh',
+    secretAct:'Xé bỏ bản hôn thư giả trong Phòng Ký Hôn Thư trước khi chuông điểm',
+    sacrificeAct:'Ngồi vào ghế số 13 thay chỗ để cánh cửa sảnh gương mở cho đồng đội'
+  },
+  ARCHIVE: {
+    label:'Kỳ Thư & Lưu Trữ',
+    glyphs:['📜','🕯','⚖','🗝','☽','❖','☩','◉'],
+    z1Puzzle:'dial', z3Main:'chess_mate2', z4Main:'balance_valves',
+    reagents:['Mực sắt','Sáp niêm phong','Bột phấn','Keo da','Cồn bảo quản'],
+    keyword:'BOOK',
+    poem:['Bound in ash and faded thread,','Only silence may be read.','Open pages call your name,','Keep the lantern from the flame.'],
+    morse:'BOOK',
+    roomNames:['Sảnh Mục Lục','Kho Bản Thảo Kín','Hành Lang Kệ Cao','Phòng Đọc Cấm','Phòng Phiên Âm','Sàn Gỗ Thư Viện','Hầm Lưu Trữ','Trạm Đèn Đọc'],
+    extraRooms:['Kho Hồ Sơ Mật','Phòng Đóng Sách','Gác Xép Bụi','Phòng Ấn Ký'],
+    docTitle:'Phiếu mượn sách quá hạn',
+    docBody:(b,n1,fMaj)=>`Sổ mượn thư viện — ${b.pastYear} (${b.place}):\n“Thủ thư ${n1} khóa cuốn sổ mục lục số 0 vì tên người mượn tự xuất hiện thêm mỗi đêm. Đầu tần số gọi kho: ${fMaj}. Tuyệt đối không đọc thành tiếng.”`,
+    ritualLabel:'Đặt tay lên gáy cuốn sách bìa đen không tiêu đề',
+    ritualSteps:['Bìa sách ấm lên bất thường dưới lòng bàn tay.','Mấy trang giấy tự lật phành phạch dù không có gió.','Lần chạm thứ ba, {NPC} lặng lẽ đứng sau dãy kệ gỗ.'],
+    corruptOffer:'Ghi tên mình vào phiếu mượn vĩnh viễn để mở cổng thư viện',
+    secretAct:'Đóng dấu HỦY BỎ lên cuốn sổ gốc trong Phòng Ấn Ký',
+    sacrificeAct:'Ở lại giữ kệ sách đang đổ sập để đồng đội thoát ra cửa chính'
+  },
+  ARCHITECT: {
+    label:'Kiến Trúc & Mê Cung',
+    glyphs:['△','◇','⊞','☩','🧭','🗝','◈','◉'],
+    z1Puzzle:'balance_valves', z3Main:'lights_3x3', z4Main:'zebra_wires',
+    reagents:['Vữa trắng','Bột thạch cao','Nước cất','Sơn đánh dấu','Dầu đá'],
+    keyword:'ARCH',
+    poem:['Angles twist where stairs descend,','Rooms begin where hallways end.','Count the doors upon the wall,','Half the floors are not there at all.'],
+    morse:'ARCH',
+    roomNames:['Sảnh Thang Máy Kẹt','Phòng Bản Vẽ Tầng 4.5','Hành Lang Đối Xứng','Phòng Gương Lệch','Cầu Thang Xoắn','Sàn Ô Trống','Hầm Đối Trọng','Phòng Điều Khiển Tầng'],
+    extraRooms:['Hốc Tường Xây Kín','Giếng Thang Phụ','Hành Lang Vô Tận','Phòng Điểm Gốc'],
+    docTitle:'Bản vẽ kiến trúc bị gạch xóa',
+    docBody:(b,n1,fMaj)=>`Bản vẽ hoàn công — ${b.pastYear} (${b.place}):\n“Kiến trúc sư ${n1} phát hiện diện tích thực lớn hơn bản thiết kế đúng một căn phòng kín. Đầu tần số liên lạc thang máy: ${fMaj}.”`,
+    ritualLabel:'Gõ nhẹ lên viên gạch lệch màu trên vách tường',
+    ritualSteps:['Sau lớp vữa có tiếng rỗng sâu như cả một hành lang.','Bóng đèn hành lang chớp nháy theo nhịp tim.','Lần gõ thứ ba, {NPC} bước ra từ khe tường tưởng như đặc kín.'],
+    corruptOffer:'Chấp nhận đánh đổi một ký ức để thang máy đưa thẳng về KTX',
+    secretAct:'Phá bỏ điểm neo không gian trong Phòng Điểm Gốc',
+    sacrificeAct:'Ở lại giữ phanh đối trọng thang máy cho đồng đội lên mặt đất'
+  },
+  CAMPUS: {
+    label:'Học Đường & Phòng Lab',
+    glyphs:['⚛','💻','🔭','⚡','✦','◈','△','◉'],
+    z1Puzzle:'balance_valves', z3Main:'lights_3x3', z4Main:'alchemy_mix',
+    reagents:['Dung dịch HCl','Natri lỏng','Chất chỉ thị','Nước cất','Cồn thí nghiệm'],
+    keyword:'VOID',
+    poem:['Variables refuse to clear,','Out of bounds the names appear.','In the lab the chalk moves fast,','Door stays locked till midnight’s past.'],
+    morse:'VOID',
+    roomNames:['Hành Lang Bảng Đen','Phòng Máy Chủ Kín','Phòng Thực Hành','Kho Thiết Bị','Giảng Đường Khuya','Sàn Cách Điện Lab','Hầm Cáp Mạng','Trạm Nguồn Phòng Lab'],
+    extraRooms:['Kho Hóa Chất','Phòng Điểm Danh','Hành Lang Tủ Đồ','Phòng Dữ Liệu Gốc'],
+    docTitle:'Sổ điểm danh viết bằng phấn đỏ',
+    docBody:(b,n1,fMaj)=>`Sổ trực thí nghiệm — ${b.pastYear} (${b.place}):\n“Giảng viên ${n1} ghi chú danh sách lớp dư ra một mã sinh viên đã xóa từ khóa trước. Đầu kênh liên lạc phòng lab: ${fMaj}.”`,
+    ritualLabel:'Gõ nhẹ ba phím trắng trên bảng điều khiển cũ',
+    ritualSteps:['Màn hình CRT xanh lè chớp lên một dòng mã lỗi.','Tiếng phấn cào trên bảng đen vang khẽ từ góc khuất.','Lần gõ thứ ba, {NPC} đứng lặng bên bục giảng.'],
+    corruptOffer:'Nộp bài thi trắng có chữ ký máu để kết thúc tiết thực hành sớm',
+    secretAct:'Xóa mã sinh viên ma khỏi máy chủ trong Phòng Dữ Liệu Gốc',
+    sacrificeAct:'Ở lại giữ mạch ngắt khẩn cấp để mở khóa từ cửa giảng đường'
+  }
+};
+
+const MORSE_TABLE = {
+  A:'.-', B:'-...', C:'-.-.', D:'-..', E:'.', F:'..-.', G:'--.', H:'....',
+  I:'..', K:'-.-', L:'.-..', M:'--', N:'-.', O:'---', R:'.-.', S:'...',
+  T:'-', U:'..-', V:'...-', W:'.--', Y:'-.--'
+};
+
+const TRAP_FLOOR_5 = [
   [ [1,1,0,0,0], [0,0,0,1,1], [0,1,1,1,0], [0,0,0,0,0], [0,1,1,1,1] ],
   [ [0,0,0,0,0], [0,1,1,1,0], [0,0,1,0,0], [1,0,1,1,1], [0,0,0,1,1] ],
-  [ [1,0,0,0,0], [1,0,1,1,0], [0,0,0,1,1], [0,1,0,0,0], [0,1,1,1,0] ]
+  [ [1,0,0,0,0], [1,0,1,1,0], [0,0,0,1,1], [0,1,0,0,0], [0,1,1,1,0] ],
+  [ [0,0,1,0,0], [0,1,1,0,1], [0,0,0,0,1], [1,1,0,1,1], [0,0,0,1,1] ]
+];
+const TRAP_FLOOR_6 = [
+  [ [1,1,0,0,0,0], [0,0,0,1,1,0], [0,1,1,1,0,0], [0,0,0,1,0,1], [1,1,0,0,0,1], [0,0,0,1,1,1] ],
+  [ [0,0,0,1,0,0], [0,1,0,1,0,1], [0,1,0,0,0,1], [0,0,0,1,1,1], [1,1,0,0,0,0], [0,0,0,1,1,0] ],
+  [ [1,0,0,0,0,0], [1,0,1,1,1,0], [0,0,0,0,1,0], [0,1,1,0,0,0], [0,0,1,1,1,0], [0,0,0,0,0,1] ]
 ];
 
-const FIFTY_BOOKS = [
-  { id:'B01', fw:'F1', grade:'C', cr:2, title:'Tham quan đời sống văn hóa thôn quê', intro:'Ngôi làng tường trình chìm trong sương núi đêm trăng tròn.', pastYear:'1982', place:'Thôn Bạch Môn', npcs:['Tống Trường Sinh','Chu Quế Lan','Lý Kiến Quốc','Thẩm Yến'], death:'BELONG', chessKind:'A', dial:[1,3,4], trapSeed:0, freq:'96.4' },
-  { id:'B02', fw:'F4', grade:'D', cr:1, title:'Thực tập Lâm sàng Nội trú', intro:'Khu điều trị tầng 4B đóng kín thang máy, đồng hồ chết ở 21:00.', pastYear:'2019', place:'Bệnh Viện Tầng 4B', npcs:['Lưu Minh Viễn','Trần Tú Mai','Tạ Văn Hào','Đinh Lam'], death:'CAPTURED', chessKind:'B', dial:[2,5,7], trapSeed:1, freq:'94.2' },
-  { id:'B03', fw:'F2', grade:'C', cr:2, title:'Thực tập Quản trị Khách sạn Viễn dương', intro:'Con tàu cổ mất tín hiệu giữa vùng biển sương dày.', pastYear:'1928', place:'Du Thuyền Bạch Hải', npcs:['Hứa Chính Kiên','Bạch Nhược Yến','Trịnh Mạnh Quân','Đỗ Thành'], death:'DROWNED', chessKind:'A', dial:[0,4,6], trapSeed:2, freq:'92.8' },
-  { id:'B04', fw:'F3', grade:'B', cr:3, title:'Địa chất & Khí tượng cực đoan', intro:'Trạm đỉnh băng đóng cứng dưới -30°C phát ra tín hiệu lạ.', pastYear:'2008', place:'Trạm Đỉnh Băng', npcs:['Phó Khải Minh','Giọng 108.4','Nghiêm Quốc Bảo','Kỷ Trạch'], death:'FROZEN', chessKind:'B', dial:[3,6,1], trapSeed:0, freq:'96.4', isCold:true },
-  { id:'B05', fw:'F6', grade:'B', cr:3, title:'Cảm thụ Điện ảnh kinh điển', intro:'Phòng chiếu số 0 lặp vô tận cuộn phim trắng đen không phụ đề.', pastYear:'1994', place:'Phòng Chiếu Số 0', npcs:['Ngô Minh Triết','Lâm Sở Nhiên','Trương Căn','Thẩm Hạc'], death:'BELONG', chessKind:'A', dial:[4,2,5], trapSeed:1, freq:'98.6' }
+const LIGHT_PATTERNS = [
+  [1,0,1, 0,1,0, 1,0,1],
+  [0,1,0, 1,1,1, 0,1,0],
+  [1,1,0, 0,1,0, 0,1,1],
+  [1,0,0, 1,1,1, 0,0,1],
+  [0,1,1, 1,0,1, 1,1,0]
 ];
-const EXTRA_45 = [
-  ['B06','F1','C',2,'Phong tục cưới hỏi vùng núi','1978','Bản Sương Bắc',['Hà Vạn Sơn','Ma Thị Lệ','Lục Văn Khải','Tô Linh'],'BELONG'],
-  ['B07','F1','B',2,'Khảo sát kiến trúc Từ đường cổ','1958','Từ Đường Họ Thẩm',['Thẩm Đức An','Hứa Mỹ Liên','Đinh Phẩm','Thẩm Thanh'],'BELONG'],
-  ['B08','F1','D',1,'Nghiên cứu Tín ngưỡng Miếu hoang','1966','Miếu Cầu Mưa',['Phan Hổ','Lý Thúy','Cao Dật','Hoa Nhi'],'DEAD'],
-  ['B09','F1','A',3,'Văn hóa Lễ hội Rằm tháng Bảy','1988','Bến Sông Không Đèn',['Đặng Hữu Tài','Tạ Lan','Mạnh Cương','Kiều Oanh'],'DROWNED'],
-  ['B10','F1','C',2,'Bảo tồn Nghề làm Giấy dó cổ','1973','Xưởng Giấy Suối Đỏ',['Khổng Minh Đạt','Trương Nhã','Bùi Khang','Diệp Vy'],'BELONG'],
-  ['B11','F1','B',2,'Khảo cổ Làng gốm Bỏ hoang','1955','Thung Lũng Lò Gốm',['Đào Vĩnh Phúc','Ngô Hoa','Tôn Hạo','Vương Tĩnh'],'DEAD'],
-  ['B12','F1','D',1,'Điền dã Làng chài Đêm trăng non','1976','Xóm Chài Bến Cạn',['Trần Hải','Quách Xuân','Lê Phong','Hạ Yên'],'DROWNED'],
-  ['B13','F1','C',2,'Nghiên cứu Hát bội & Mặt nạ gỗ','1949','Đình Làng Cổ',['Triệu Kính','Lệ Quyên','Chu Bân','Tiêu Hàn'],'BELONG'],
-  ['B14','F2','C',2,'Lịch sử Hội họa & Điêu khắc Châu Âu','1912','Dinh Thự Đá Vách Biển',['Arthur Lâm','Helena Cố','Mã Kiệt','Clara'],'BELONG'],
-  ['B15','F2','B',2,'Trại sáng tác mùa đông trên núi','1999','Biệt Thự Gỗ Trắng',['Tần Khải','Dương Mịch','Hà Lỗi','Tô Dao'],'FROZEN'],
-  ['B16','F2','B',2,'Chuyến tàu xuyên lục địa','1962','Đoàn Tàu Đêm Số 9',['Lý Quốc Vỹ','Tống Ngân','Khương Bắc','Tạ Thâm'],'CAPTURED'],
-  ['B17','F2','A',3,'Kiến trúc Tu viện Trung Cổ','1897','Tháp Chuông Đá Sương',['Phó An','Thẩm Dao','Ngô Khắc','Bùi Duật'],'CAPTURED'],
-  ['B18','F2','C',2,'Bảo tàng Tượng sáp Thế kỷ 19','1934','Viện Sáp Cũ',['Lương Trạch','Tôn Miên','Trịnh Hạo','Lục Viễn'],'BELONG'],
-  ['B19','F2','D',1,'Phục dựng Thư viện Hoàng gia','1921','Phòng Gương Bốn Mặt',['Cố Nghiêm','Lưu Ly','Phan Kỷ','Hứa Tịnh'],'BELONG'],
-  ['B20','F2','S',4,'Triển lãm Họa phẩm Không khung','1986','Phòng Tranh Kín',['Diệp Tấn','Đường Hân','Vệ Minh','Kỷ Vân'],'BELONG'],
-  ['B21','F2','C',2,'Khách sạn Nghỉ dưỡng Đồi Thông','2003','Tầng 13 Đồi Thông',['Kiều Phong','Lâm Nhã','Chu Vũ','Văn Sơ'],'CAPTURED'],
-  ['B22','F3','B',2,'Thực tập Sinh học phân tử','2014','Buồng Nuôi Cấy B3',['Tề Chấn','Hứa Lâm','Đổng Kỳ','Bạch Dương'],'CAPTURED'],
-  ['B23','F3','A',3,'Lý thuyết Không-Thời gian','2017','Hành Lang Möbius',['Lục Hằng','Tống Kỳ','Ngụy Duệ','Hạ Nam'],'ERASED'],
-  ['B24','F3','C',2,'Kỹ năng sinh tồn thực địa','2005','Trạm Cát Nhiễm Từ',['Lý Dã','Khương Nghi','Phạm Tùng','Tạ Mộc'],'DEAD'],
-  ['B25','F3','B',2,'Hải dương học Tầng sâu','2011','Trạm Đáy Biển 7',['Cố Hải','Tôn Diệu','Tô Mạn','Vương Lực'],'DROWNED'],
-  ['B26','F3','D',1,'Khí tượng Thủy văn Hồ băng','2001','Trạm Nổi Hồ Băng',['Trần Vĩ','Đinh Nhược','Lê Quân','Chu Mậu'],'FROZEN'],
-  ['B27','F3','A',3,'Hệ thống Điều khiển Hầm trú ẩn','1989','Hầm Trú Ẩn Số 7',['Tạ Chấn','Lâm Khê','Ngô Kiên','Đặng Chi'],'CAPTURED'],
-  ['B28','F3','C',2,'Thực hành Viễn thông Vô tuyến','1996','Tháp Sóng Đồi Mù',['Trương Dật','Bùi Thanh','Hà Sơn','Kỷ Lam'],'ERASED'],
-  ['B29','F3','S',4,'Nghịch lý Hạt & Buồng chân không','2021','Cơ Sở Gia Tốc Ngầm',['Thẩm Bách','Lục Tĩnh','Tống Dã','Cố Ngôn'],'ERASED'],
-  ['B30','F4','C',2,'Tâm lý học Hành vi','2016','Phòng Gương Một Chiều',['Đỗ Khang','Hứa San','Tạ Lâm','Nghiêm Vy'],'CAPTURED'],
-  ['B31','F4','D',1,'An toàn Giao thông đêm','2012','Tuyến Buýt 404',['Mã Cường','Bùi Hạnh','Trịnh Tú','Lưu Kiệt'],'BELONG'],
-  ['B32','F4','C',2,'Trực thư viện khuya','2009','Kho Sách Tầng Hầm',['Lý Tĩnh','Đặng Nam','Ngô Phúc','Chu Oanh'],'CAPTURED'],
-  ['B33','F4','B',2,'Quản lý Chung cư Đô thị','2004','Khu Tập Thể 6 Tầng',['Phan Cương','Tôn Mai','Lê Bình','Diệp Thanh'],'DEAD'],
-  ['B34','F4','B',2,'Y học Pháp y Cơ bản','2018','Kho Lạnh Tầng B2',['Tề Minh','Kiều Hân','Đinh Vũ','Tống Lệ'],'FROZEN'],
-  ['B35','F4','A',3,'Kiểm định An toàn Trường học','2007','Giảng Đường Niêm Phong',['Chu Kỷ','Phạm Hoa','Lâm Dực','Hứa Miên'],'CAPTURED'],
-  ['B36','F4','D',1,'Vận hành Hệ thống Tàu điện ngầm','2015','Nhà Ga Giữa Đường',['Bạch Kiên','Đường Yến','Khương Hạo','Tô Kiệt'],'BELONG'],
-  ['B37','F4','C',2,'Thực tập Hành chính Lưu trữ','2020','Tầng 9 Văn Phòng',['Cố Đạt','Văn Lan','Tạ Minh','Lý Dao'],'CAPTURED'],
-  ['B38','F5','B',2,'Nghệ thuật Diễn xuất & Kịch nói','1991','Nhà Hát Tổng Duyệt',['Tần Vỹ','Diệp Sương','Hà Lực','Lục Chi'],'BELONG'],
-  ['B39','F5','A',3,'Lý thuyết Trò chơi & Kinh tế học','2010','Phòng Đấu Giá Kín',['Kỷ Tấn','Đỗ Lan','Bùi Khải','Tống Hà'],'DEAD'],
-  ['B40','F5','C',2,'Tổ chức Sự kiện & Tiệc cưới','2002','Sảnh Gương Kỷ Niệm',['Lưu Hạo','Trương Nhã','Ngô Cương','Lâm Vi'],'BELONG'],
-  ['B41','F5','B',2,'Pháp luật & Phiên tòa giả định','1998','Phòng Xử Án Đêm',['Thẩm Nghiêm','Tạ Minh','Hứa Bân','Đinh Khê'],'CAPTURED'],
-  ['B42','F5','A',3,'Truyền thông & Phát sóng trực tiếp','2022','Trường Quay Đóng Kín',['Cố Lăng','Đường Hân','Phan Vũ','Lê Dương'],'ERASED'],
-  ['B43','F5','C',2,'Đàm phán Thương mại Quốc tế','2013','Phòng Họp Tầng 20',['Mã Hiên','Chu Ý','Bạch Sơn','Đặng Hạo'],'CAPTURED'],
-  ['B44','F5','S',4,'Xã hội học Nhóm & Bỏ phiếu kín','2019','Hội Trường 12 Ghế',['Nghiêm Kỷ','Tôn Nghi','Vương Dật','Lục Yến'],'DEAD'],
-  ['B45','F6','C',2,'Phân tích Truyện cổ tích','1975','Phòng Đọc Sách Cổ',['Bà Lục','Tạ An','Đỗ Miên','Bạch Tuyết'],'BELONG'],
-  ['B46','F6','B',2,'Lịch sử Nhiếp ảnh phim trắng đen','1984','Phòng Rửa Ảnh Đèn Đỏ',['Trần Mặc','Tô Linh','Khổng Kiên','Hà Nam'],'BELONG'],
-  ['B47','F6','C',2,'Phòng thi Tổng hợp Nửa đêm','2006','Giảng Đường Bút Đỏ',['Tề Cương','Lý Mai','Chu Diệu','Kỷ Hằng'],'CAPTURED'],
-  ['B48','F6','B',2,'Âm nhạc Thính phòng & Đĩa than','1969','Phòng Nhạc Nốt Thứ 9',['Phó Lâm','Hứa Yên','Ngô Đạt','Tống Dao'],'BELONG'],
-  ['B49','F6','A',3,'Kịch Rối Bóng Cổ điển','1952','Màn Rối Trắng',['Trương Hạc','Bùi Dã','Lâm Khê','Diệp Nghi'],'BELONG'],
-  ['B50','F6','S',4,'Lưu trữ Băng ghi hình Ký túc xá','2019','Phòng Máy CCTV Cũ',['Trần Liên','Lý Minh','Tạ Hằng','Cố Thanh'],'ERASED']
+
+/* --- ALL 50 UNIQUE BOOKS WITH EXPLICIT ARCHETYPE MAPPING --- */
+const RAW_50 = [
+  ['B01','F1','FOLKLORE','C',2,'Tham quan đời sống văn hóa thôn quê','1982','Thôn Bạch Môn',['Tống Trường Sinh','Chu Quế Lan','Lý Kiến Quốc','Thẩm Yến'],'BELONG'],
+  ['B02','F4','MEDICAL','D',1,'Thực tập Lâm sàng Nội trú','2019','Bệnh Viện Tầng 4B',['Lưu Minh Viễn','Trần Tú Mai','Tạ Văn Hào','Đinh Lam'],'CAPTURED'],
+  ['B03','F2','MARITIME','C',2,'Thực tập Quản trị Khách sạn Viễn dương','1928','Du Thuyền Bạch Hải',['Hứa Chính Kiên','Bạch Nhược Yến','Trịnh Mạnh Quân','Đỗ Thành'],'DROWNED'],
+  ['B04','F3','CLOCKWORK','B',3,'Địa chất & Khí tượng cực đoan','2008','Trạm Đỉnh Băng',['Phó Khải Minh','Giọng 108.4','Nghiêm Quốc Bảo','Kỷ Trạch'],'FROZEN'],
+  ['B05','F6','CINEMA','B',3,'Cảm thụ Điện ảnh kinh điển','1994','Phòng Chiếu Số 0',['Ngô Minh Triết','Lâm Sở Nhiên','Trương Căn','Thẩm Hạc'],'BELONG'],
+  ['B06','F1','FOLKLORE','C',2,'Phong tục cưới hỏi vùng núi','1978','Bản Sương Bắc',['Hà Vạn Sơn','Ma Thị Lệ','Lục Văn Khải','Tô Linh'],'BELONG'],
+  ['B07','F1','FOLKLORE','B',2,'Khảo sát kiến trúc Từ đường cổ','1958','Từ Đường Họ Thẩm',['Thẩm Đức An','Hứa Mỹ Liên','Đinh Phẩm','Thẩm Thanh'],'BELONG'],
+  ['B08','F1','FOLKLORE','D',1,'Nghiên cứu Tín ngưỡng Miếu hoang','1966','Miếu Cầu Mưa',['Phan Hổ','Lý Thúy','Cao Dật','Hoa Nhi'],'DEAD'],
+  ['B09','F1','FOLKLORE','A',3,'Văn hóa Lễ hội Rằm tháng Bảy','1988','Bến Sông Không Đèn',['Đặng Hữu Tài','Tạ Lan','Mạnh Cương','Kiều Oanh'],'DROWNED'],
+  ['B10','F1','MUSEUM','C',2,'Bảo tồn Nghề làm Giấy dó cổ','1973','Xưởng Giấy Suối Đỏ',['Khổng Minh Đạt','Trương Nhã','Bùi Khang','Diệp Vy'],'BELONG'],
+  ['B11','F1','MUSEUM','B',2,'Khảo cổ Làng gốm Bỏ hoang','1955','Thung Lũng Lò Gốm',['Đào Vĩnh Phúc','Ngô Hoa','Tôn Hạo','Vương Tĩnh'],'DEAD'],
+  ['B12','F1','MARITIME','D',1,'Điền dã Làng chài Đêm trăng non','1976','Xóm Chài Bến Cạn',['Trần Hải','Quách Xuân','Lê Phong','Hạ Yên'],'DROWNED'],
+  ['B13','F1','FOLKLORE','C',2,'Nghiên cứu Hát bội & Mặt nạ gỗ','1949','Đình Làng Cổ',['Triệu Kính','Lệ Quyên','Chu Bân','Tiêu Hàn'],'BELONG'],
+  ['B14','F2','MUSEUM','C',2,'Lịch sử Hội họa & Điêu khắc Châu Âu','1912','Dinh Thự Đá Vách Biển',['Arthur Lâm','Helena Cố','Mã Kiệt','Clara'],'BELONG'],
+  ['B15','F2','ARCHITECT','B',2,'Trại sáng tác mùa đông trên núi','1999','Biệt Thự Gỗ Trắng',['Tần Khải','Dương Mịch','Hà Lỗi','Tô Dao'],'FROZEN'],
+  ['B16','F2','CLOCKWORK','B',2,'Chuyến tàu xuyên lục địa','1962','Đoàn Tàu Đêm Số 9',['Lý Quốc Vỹ','Tống Ngân','Khương Bắc','Tạ Thâm'],'CAPTURED'],
+  ['B17','F2','ARCHIVE','A',3,'Kiến trúc Tu viện Trung Cổ','1897','Tháp Chuông Đá Sương',['Phó An','Thẩm Dao','Ngô Khắc','Bùi Duật'],'CAPTURED'],
+  ['B18','F2','MUSEUM','C',2,'Bảo tàng Tượng sáp Thế kỷ 19','1934','Viện Sáp Cũ',['Lương Trạch','Tôn Miên','Trịnh Hạo','Lục Viễn'],'BELONG'],
+  ['B19','F2','ARCHIVE','D',1,'Phục dựng Thư viện Hoàng gia','1921','Phòng Gương Bốn Mặt',['Cố Nghiêm','Lưu Ly','Phan Kỷ','Hứa Tịnh'],'BELONG'],
+  ['B20','F2','MUSEUM','S',4,'Triển lãm Họa phẩm Không khung','1986','Phòng Tranh Kín',['Diệp Tấn','Đường Hân','Vệ Minh','Kỷ Vân'],'BELONG'],
+  ['B21','F2','WEDDING','C',2,'Khách sạn Nghỉ dưỡng Đồi Thông','2003','Tầng 13 Đồi Thông',['Kiều Phong','Lâm Nhã','Chu Vũ','Văn Sơ'],'CAPTURED'],
+  ['B22','F3','MEDICAL','B',2,'Thực tập Sinh học phân tử','2014','Buồng Nuôi Cấy B3',['Tề Chấn','Hứa Lâm','Đổng Kỳ','Bạch Dương'],'CAPTURED'],
+  ['B23','F3','ARCHITECT','A',3,'Lý thuyết Không-Thời gian','2017','Hành Lang Möbius',['Lục Hằng','Tống Kỳ','Ngụy Duệ','Hạ Nam'],'ERASED'],
+  ['B24','F3','CLOCKWORK','C',2,'Kỹ năng sinh tồn thực địa','2005','Trạm Cát Nhiễm Từ',['Lý Dã','Khương Nghi','Phạm Tùng','Tạ Mộc'],'DEAD'],
+  ['B25','F3','MARITIME','B',2,'Hải dương học Tầng sâu','2011','Trạm Đáy Biển 7',['Cố Hải','Tôn Diệu','Tô Mạn','Vương Lực'],'DROWNED'],
+  ['B26','F3','MARITIME','D',1,'Khí tượng Thủy văn Hồ băng','2001','Trạm Nổi Hồ Băng',['Trần Vĩ','Đinh Nhược','Lê Quân','Chu Mậu'],'FROZEN'],
+  ['B27','F3','CLOCKWORK','A',3,'Hệ thống Điều khiển Hầm trú ẩn','1989','Hầm Trú Ẩn Số 7',['Tạ Chấn','Lâm Khê','Ngô Kiên','Đặng Chi'],'CAPTURED'],
+  ['B28','F3','CLOCKWORK','C',2,'Thực hành Viễn thông Vô tuyến','1996','Tháp Sóng Đồi Mù',['Trương Dật','Bùi Thanh','Hà Sơn','Kỷ Lam'],'ERASED'],
+  ['B29','F3','CAMPUS','S',4,'Nghịch lý Hạt & Buồng chân không','2021','Cơ Sở Gia Tốc Ngầm',['Thẩm Bách','Lục Tĩnh','Tống Dã','Cố Ngôn'],'ERASED'],
+  ['B30','F4','MEDICAL','C',2,'Tâm lý học Hành vi','2016','Phòng Gương Một Chiều',['Đỗ Khang','Hứa San','Tạ Lâm','Nghiêm Vy'],'CAPTURED'],
+  ['B31','F4','ARCHITECT','D',1,'An toàn Giao thông đêm','2012','Tuyến Buýt 404',['Mã Cường','Bùi Hạnh','Trịnh Tú','Lưu Kiệt'],'BELONG'],
+  ['B32','F4','ARCHIVE','C',2,'Trực thư viện khuya','2009','Kho Sách Tầng Hầm',['Lý Tĩnh','Đặng Nam','Ngô Phúc','Chu Oanh'],'CAPTURED'],
+  ['B33','F4','ARCHITECT','B',2,'Quản lý Chung cư Đô thị','2004','Khu Tập Thể 6 Tầng',['Phan Cương','Tôn Mai','Lê Bình','Diệp Thanh'],'DEAD'],
+  ['B34','F4','MEDICAL','B',2,'Y học Pháp y Cơ bản','2018','Kho Lạnh Tầng B2',['Tề Minh','Kiều Hân','Đinh Vũ','Tống Lệ'],'FROZEN'],
+  ['B35','F4','CAMPUS','A',3,'Kiểm định An toàn Trường học','2007','Giảng Đường Niêm Phong',['Chu Kỷ','Phạm Hoa','Lâm Dực','Hứa Miên'],'CAPTURED'],
+  ['B36','F4','CLOCKWORK','D',1,'Vận hành Hệ thống Tàu điện ngầm','2015','Nhà Ga Giữa Đường',['Bạch Kiên','Đường Yến','Khương Hạo','Tô Kiệt'],'BELONG'],
+  ['B37','F4','ARCHIVE','C',2,'Thực tập Hành chính Lưu trữ','2020','Tầng 9 Văn Phòng',['Cố Đạt','Văn Lan','Tạ Minh','Lý Dao'],'CAPTURED'],
+  ['B38','F5','CINEMA','B',2,'Nghệ thuật Diễn xuất & Kịch nói','1991','Nhà Hát Tổng Duyệt',['Tần Vỹ','Diệp Sương','Hà Lực','Lục Chi'],'BELONG'],
+  ['B39','F5','WEDDING','A',3,'Lý thuyết Trò chơi & Kinh tế học','2010','Phòng Đấu Giá Kín',['Kỷ Tấn','Đỗ Lan','Bùi Khải','Tống Hà'],'DEAD'],
+  ['B40','F5','WEDDING','C',2,'Tổ chức Sự kiện & Tiệc cưới','2002','Sảnh Gương Kỷ Niệm',['Lưu Hạo','Trương Nhã','Ngô Cương','Lâm Vi'],'BELONG'],
+  ['B41','F5','ARCHIVE','B',2,'Pháp luật & Phiên tòa giả định','1998','Phòng Xử Án Đêm',['Thẩm Nghiêm','Tạ Minh','Hứa Bân','Đinh Khê'],'CAPTURED'],
+  ['B42','F5','CINEMA','A',3,'Truyền thông & Phát sóng trực tiếp','2022','Trường Quay Đóng Kín',['Cố Lăng','Đường Hân','Phan Vũ','Lê Dương'],'ERASED'],
+  ['B43','F5','WEDDING','C',2,'Đàm phán Thương mại Quốc tế','2013','Phòng Họp Tầng 20',['Mã Hiên','Chu Ý','Bạch Sơn','Đặng Hạo'],'CAPTURED'],
+  ['B44','F5','WEDDING','S',4,'Xã hội học Nhóm & Bỏ phiếu kín','2019','Hội Trường 12 Ghế',['Nghiêm Kỷ','Tôn Nghi','Vương Dật','Lục Yến'],'DEAD'],
+  ['B45','F6','ARCHIVE','C',2,'Phân tích Truyện cổ tích','1975','Phòng Đọc Sách Cổ',['Bà Lục','Tạ An','Đỗ Miên','Bạch Tuyết'],'BELONG'],
+  ['B46','F6','CINEMA','B',2,'Lịch sử Nhiếp ảnh phim trắng đen','1984','Phòng Rửa Ảnh Đèn Đỏ',['Trần Mặc','Tô Linh','Khổng Kiên','Hà Nam'],'BELONG'],
+  ['B47','F6','CAMPUS','C',2,'Phòng thi Tổng hợp Nửa đêm','2006','Giảng Đường Bút Đỏ',['Tề Cương','Lý Mai','Chu Diệu','Kỷ Hằng'],'CAPTURED'],
+  ['B48','F6','CINEMA','B',2,'Âm nhạc Thính phòng & Đĩa than','1969','Phòng Nhạc Nốt Thứ 9',['Phó Lâm','Hứa Yên','Ngô Đạt','Tống Dao'],'BELONG'],
+  ['B49','F6','CINEMA','A',3,'Kịch Rối Bóng Cổ điển','1952','Màn Rối Trắng',['Trương Hạc','Bùi Dã','Lâm Khê','Diệp Nghi'],'BELONG'],
+  ['B50','F6','ARCHITECT','S',4,'Lưu trữ Băng ghi hình Ký túc xá','2019','Phòng Máy CCTV Cũ',['Trần Liên','Lý Minh','Tạ Hằng','Cố Thanh'],'ERASED']
 ];
-EXTRA_45.forEach((e, i) => {
-  FIFTY_BOOKS.push({
-    id:e[0], fw:e[1], grade:e[2], cr:e[3], title:e[4],
-    intro:`Học phần chuyên đề thực địa tại ${e[6]}.`,
-    pastYear:e[5], place:e[6], npcs:e[7], death:e[8],
-    chessKind: i%2===0 ? 'A' : 'B',
-    dial: [(i*3+1)%8, (i*5+2)%8, (i*7+4)%8],
-    trapSeed: i%3, freq: `${91+(i%8)}.${2+(i%4)*2}`,
-    isCold: e[1]==='F3' && e[8]==='FROZEN'
-  });
-});
+
+const FIFTY_BOOKS = RAW_50.map((e, i) => ({
+  id:e[0], fw:e[1], arch:e[2], grade:e[3], cr:e[4], title:e[5],
+  intro:`${ARCHETYPES[e[2]].label} • Thực địa tại ${e[7]} (${e[6]}).`,
+  pastYear:e[6], place:e[7], npcs:e[8], death:e[9],
+  seed: i,
+  chessKind: ['A','B','C','D'][i % 4],
+  dial: [(i*3+1)%8, (i*5+2)%8, (i*7+4)%8],
+  lightSeed: i % LIGHT_PATTERNS.length,
+  alchemySol: [i%5, (i+2)%5, (i+4)%5],
+  valveSol: [2+(i%6), 3+((i*2)%5), 1+((i*3)%6)],
+  trapSeed: i,
+  freq: `${91+(i%8)}.${2+(i%4)*2}`,
+  isCold: e[9]==='FROZEN'
+}));
 
 function assignZones(cnt){ if(cnt===4) return [['Z1'],['Z2'],['Z3'],['Z4']]; if(cnt===3) return [['Z1'],['Z2'],['Z3','Z4']]; return [['Z1','Z3'],['Z2','Z4']]; }
 function zoneName(z){ return {Z1:'Tầng 1',Z2:'Tầng 2',Z3:'Tầng 3',Z4:'Tầng 4'}[z]||z; }
 
-function build4ZoneExam(book) {
-  const [n1,n2,n3,nHidden] = book.npcs;
-  const g0=DIAL_GLYPHS[book.dial[0]], g1=DIAL_GLYPHS[book.dial[1]], g2=DIAL_GLYPHS[book.dial[2]];
-  const [fMaj,fMin] = (book.freq||'96.4').split('.');
+function computeTier(elapsedExams, grade) {
+  let t = elapsedExams <= 2 ? 1 : (elapsedExams <= 4 ? 2 : (elapsedExams <= 6 ? 3 : 4));
+  if (grade === 'S') t = Math.max(t, 3);
+  else if (grade === 'A') t = Math.max(t, 2);
+  return Math.min(4, t);
+}
+
+/* --- DYNAMIC 10-ARCHETYPE × 4-TIER EXAM GENERATOR --- */
+function build4ZoneExam(book, elapsedExams = 1) {
+  const A = ARCHETYPES[book.arch] || ARCHETYPES.FOLKLORE;
+  const tier = computeTier(elapsedExams, book.grade);
+  const dmgScale = [1.0, 1.0, 1.15, 1.30, 1.45][tier];
+  const gridSize = tier >= 3 ? 6 : 5;
+  const trapGrid = gridSize === 6 ? TRAP_FLOOR_6[book.trapSeed % TRAP_FLOOR_6.length] : TRAP_FLOOR_5[book.trapSeed % TRAP_FLOOR_5.length];
+  const [n1, n2, n3, nHidden] = book.npcs;
+  const [fMaj, fMin] = (book.freq || '96.4').split('.');
+  const g0 = A.glyphs[book.dial[0]], g1 = A.glyphs[book.dial[1]], g2 = A.glyphs[book.dial[2]];
+  const [vA, vB, vC] = book.valveSol;
+  const [r0, r1, r2] = book.alchemySol.map(idx => A.reagents[idx]);
+  const lightTarget = LIGHT_PATTERNS[book.lightSeed];
+  const morseStr = A.morse.split('').map(ch => MORSE_TABLE[ch] || '.-').join(' / ');
+  const useMorse = (book.seed % 2 === 1); // Half of books use Morse cipher on Z2, half use Archetype Acrostic Poem!
+
+  // Archetype-customized Z1 puzzle (dial vs balance_valves)
+  const z1Puz = A.z1Puzzle;
+  const z3Puz = A.z3Main; // chess_mate2 | lights_3x3 | balance_valves
+  const z4Puz = A.z4Main; // zebra_wires | alchemy_mix | balance_valves
+
+  const z2ClueDoc = z1Puz === 'dial'
+    ? `Vết khắc cạn tại ${A.roomNames[2]}:\n“Vòng ngoài: ${g0}  |  Vòng giữa: ${g1}  |  Vòng trong: ${g2}”\nGhi chú bên dưới: “Hộc nhận vật ở ô số 4 thông ống thả từ Tầng 3.”`
+    : `Bản ghi áp suất tại ${A.roomNames[2]}:\n“Tổng Van A + Van B = ${vA + vB}.\nTổng Van B + Van C = ${vB + vC}.\nHiệu (2 × Van A) − Van C = ${2*vA - vC}.”\nGhi chú dưới mép: “Hộc nhận vật ở ô số 4 thông ống thả từ Tầng 3.”`;
+
+  const z4RulesDoc = z4Puz === 'alchemy_mix'
+    ? `Công thức pha chế gốc (${book.pastYear}):\n• Bước 1: ${r0}\n• Bước 2: ${r1}\n• Bước 3: ${r2}\n• Lưu ý: Cầu dao phụ Tầng 2 phải đang BẬT mới giữ ổn định phản ứng (nếu TẮT sẽ phát nổ ngược).`
+    : (z4Puz === 'balance_valves'
+      ? `Sổ cân bằng áp suất (${book.pastYear}):\n• Van A + Van B = ${vA + vB}\n• Van B + Van C = ${vB + vC}\n• Nếu cầu dao phụ Tầng 2 đang TẮT: giữ nguyên Van C = ${vC}; nếu đang BẬT: tăng Van C thêm +1 (tối đa 9).`
+      : `Trang 14 Sổ kỹ thuật (${book.pastYear}):\n• Dây ĐỎ nối cực ngay trên dây TRẮNG.\n• Dây XANH không nằm ở cực #1 và không nối cực #2.\n• Nếu cầu dao phụ Tầng 2 đang TẮT, dây VÀNG nối cực #4; nếu đang BẬT, dây VÀNG nối cực #1.`);
+
+  const z2LightHint = z3Puz === 'lights_3x3'
+    ? `Sơ đồ đèn/ô sáng 3×3 chuẩn cho Tầng 3 (■ sáng, □ tắt):\n${[0,1,2].map(r => lightTarget.slice(r*3,r*3+3).map(v=>v?'■':'□').join(' ')).join('\n')}`
+    : (z3Puz === 'balance_valves'
+      ? `Thông số hiệu chuẩn Tầng 3: Van A + Van B = ${vA+vB}, Van B + Van C = ${vB+vC}, 2×A − C = ${2*vA-vC}.`
+      : `Ghi chú bàn cờ Tầng 3: Thế cờ 6×6 buộc chiếu hết Vua Đen trong đúng 2 nước đi liên tiếp.`);
+
   const docs = {
-    z1_receipt:`Hóa đơn viết tay — ngày 14/08/${book.pastYear}:\n“Giao 1 hộp sắt kín, 3 thước vải đỏ cho ${n1} tại ${book.place} sau 22:00. Không ghi tên người nhận. Mã trạm thu: ${fMaj}.”`,
-    z2_wall:`Vết khắc cạn sau lớp vữa tróc:\n“Vòng ngoài: ${g0}  |  Vòng giữa: ${g1}  |  Vòng trong: ${g2}”\nGóc dưới khắc: “Hộp sắt đặt dưới viên gạch số 4 thông ống thả từ tầng trên.”`,
-    z2_tail:`Mẩu giấy kẹp khung tranh:\n“Kênh liên lạc thật kết thúc bằng .${fMin} MHz — không phải 108.4.”`,
-    z4_wireRules:`Trang 14 Sổ kỹ thuật (${book.pastYear}):\n• Dây ĐỎ nối cực ngay trên dây TRẮNG.\n• Dây XANH không nằm ở cực #1 và không nối đối diện (#2).\n• Nếu cầu dao phụ ở Tầng 2 đang TẮT, dây VÀNG nối cực #4; nếu đang BẬT, dây VÀNG nối cực #1.`
+    z1_doc: A.docBody(book, n1, fMaj),
+    z2_wall: z2ClueDoc,
+    z2_tail: `Mẩu giấy kẹp sau vật dụng cũ:\n“Kênh liên lạc thật kết thúc bằng .${fMin} MHz — bỏ qua tín hiệu giả 108.4.”`,
+    z2_z3help: z2LightHint,
+    z4_rules: z4RulesDoc,
+    morse_ref: `Bảng tín hiệu Morse ngắn:\n${Object.entries(MORSE_TABLE).map(([k,v])=>`${k}:${v}`).join('  ')}`
   };
-  return {
-    book, place:book.place, pastYear:book.pastYear, deathKind:book.death, isCold:!!book.isCold,
-    dialSol:book.dial, chessKind:book.chessKind, trapGrid:TRAP_FLOOR_MAPS[book.trapSeed%3], freq:book.freq||'96.4', docs,
-    npcs: {
-      npc_z1:{ zone:'Z1', room:'z1_a', name:n1, color:'#4c2e3b', glasses:true, hidden:false,
-        greet:`“Trời tối rồi, tầng này sắp đóng cửa. Cậu còn đứng đây làm gì?”`,
-        qa:[
-          { q:`Hỏi về mã trạm thu và năm ${book.pastYear}`, r:[`“Sổ sách cũ cả rồi.”`,`“Tờ hóa đơn cũ vẫn kẹt dưới mặt kính bàn kia.”`,`“Đừng nghe tiếng gọi ở tầng 4 kênh 108.4 — đầu kênh thật là ${fMaj}.”`] },
-          { q:'Hỏi thứ tự 3 vòng ký hiệu ổ đồng', r:[`“Không nhớ rõ.”`,`“Hình như là ${DIAL_GLYPHS[(book.dial[0]+2)%8]} — ${DIAL_GLYPHS[(book.dial[1]+3)%8]} — ${DIAL_GLYPHS[(book.dial[2]+1)%8]}.”`,`${n1} khép sổ lại, không đáp thêm.`] }
-        ] },
-      npc_z2:{ zone:'Z2', room:'z2_a', name:n2, color:'#2d3e4f', glasses:false, hidden:false,
-        greet:`“Lúc nào tôi mở chiếc hộp sắt kia ra cũng trống không...”`,
-        qa:[{ q:'Hỏi về chiếc hộp sắt và cầu dao phụ trên vách', r:[`“Ống sắt trên trần thông thẳng lên Tầng 3.”`,`“Cầu dao phụ trên vách nối xuống hộp dây ở Tầng 4.”`,`“Bật hay tắt cầu dao này sẽ đổi vị trí dây Vàng dưới Tầng 4.”`] }] },
-      npc_z3:{ zone:'Z3', room:'z3_a', name:n3, color:'#3b3154', glasses:false, hidden:false,
-        greet:`“Đừng tự bước lên sàn đá phía trong nếu không có bản vẽ chịu lực.”`,
-        qa:[{ q:'Hỏi về bản vẽ sàn đá 5×5 và bàn cờ', r:[`“Một nửa số phiến đá bên dưới rỗng toang.”`,`“Bản vẽ 5×5 bị khóa trong Phòng Lưu Trữ ở Tầng 1.”`,`“Giải xong bàn cờ 6×6 ở đây sẽ có chìa khóa thả qua ống sắt xuống Tầng 2.”`] }] },
-      npc_hidden:{ zone:'Z1', room:'z1_b', name:nHidden, color:'#26332f', glasses:true, hidden:true,
-        greet:`“Chữ cái đầu 4 dòng thơ trên khung tranh ở Tầng 2 ghép cùng năm ${book.pastYear} là mật mã khép kín 4 tầng.”`,
-        qa:[{ q:'Nhận tờ giấy từ tay họ', r:[`“Mật mã đầy đủ: FOUR${book.pastYear}.”`] }] }
-    },
-    rooms: {
-      z1_a:{ zone:'Z1', name:`Tầng 1 • Tiền Sảnh (${book.pastYear})`, links:['z1_b'],
-        desc:`Ánh đèn vàng rọi bàn gỗ có tờ hóa đơn kẹt dưới mặt kính, lịch tường năm ${book.pastYear} và cửa phòng lưu trữ khóa bằng ổ đồng 3 vòng ký hiệu.`,
+
+  const rooms = {
+    z1_a:{ zone:'Z1', name:`Tầng 1 • ${A.roomNames[0]} (${book.pastYear})`, links: tier>=2 ? ['z1_b','z1_c'] : ['z1_b'],
+      desc:`Không khí tại ${book.place} tĩnh lặng đến rợn người. Trên bàn còn lưu ${A.docTitle.toLowerCase()} và cánh cửa vào ${A.roomNames[1]} đang khóa chặt.`,
+      actions:[
+        { id:'z1_doc', label:`Đọc ${A.docTitle.toLowerCase()}` },
+        { id:'z1_lock', label: z1Puz==='dial' ? `Xoay khóa 3 vòng ký hiệu (${A.roomNames[1]})` : `Cân 3 van khóa cửa (${A.roomNames[1]})`, puzzle:{ type:z1Puz, target:'z1VaultOpen' } },
+        { id:'z1_search', label:'Lục soát kỹ ngăn kéo khu vực này' },
+        { id:'end_bail', label:'Phá lối phụ thoát sớm khỏi khu vực' }
+      ] },
+    z1_b:{ zone:'Z1', name:`Tầng 1 • ${A.roomNames[1]}`, links:['z1_a'], lockedBy:'z1VaultOpen', lockHint:`Cửa vào ${A.roomNames[1]} đang khóa từ ${A.roomNames[0]}.`,
+      desc:`Trên vách treo sơ đồ chịu lực ${gridSize}×${gridSize} của mặt sàn Tầng 3. Góc phòng có một điểm bất thường khẽ rung.`,
+      actions:[
+        { id:'z1_blueprint', label:`Xem sơ đồ mặt sàn ${gridSize}×${gridSize} (Tầng 3)`, puzzle:{ type:'trap_blueprint' } },
+        { id:'z1_ritual', label: A.ritualLabel },
+        { id:'final_code_act', label:'Nhập mật mã đồng bộ 4 tầng', puzzle:{ type:'final_code' }, reqFlag:'readyFinal' }
+      ] },
+    z2_a:{ zone:'Z2', name:`Tầng 2 • ${A.roomNames[2]}`, links: tier>=2 ? ['z2_b','z2_c'] : ['z2_b'],
+      desc:`Dọc ${A.roomNames[2]} có vết khắc mờ trên vách, một cầu dao phụ gỉ sét và hộc sắt nhỏ nằm ngay dưới miệng ống thông từ Tầng 3.`,
+      actions:[
+        { id:'z2_wall', label:'Soi vết khắc trên vách tường' },
+        { id:'z2_z3help', label:'Kiểm tra mảnh sơ đồ kẹp cạnh ống thông' },
+        { id:'z2_breaker', label:'Gạt cầu dao phụ trên vách' },
+        { id:'z2_ironbox', label:'Mở hộc sắt dưới miệng ống thông' },
+        { id:'z2_trap', label:'Mở cánh cửa hẹp không biển số ở góc khuất' },
+        { id:'end_bail', label:'Cạy cửa thoát hiểm bên hông rời khu vực' }
+      ] },
+    z2_b:{ zone:'Z2', name:`Tầng 2 • ${A.roomNames[3]}`, links:['z2_a'], lockedBy:'z2RoomOpen', lockHint:`Cần chìa khóa đồng thả từ Tầng 3 xuống hộc sắt.`,
+      desc: useMorse
+        ? `Bên trong ${A.roomNames[3]}, một thiết bị gõ nhịp tự phát tín hiệu chấm-gạch lặp lại đều đặn kèm bảng tra ký hiệu cũ.`
+        : `Giữa ${A.roomNames[3]} có tấm bảng khắc 4 dòng chữ tiếng Anh cổ cùng một khung khóa chữ cái.`,
+      actions:[
+        useMorse
+          ? { id:'z2_cipher', label:'Giải mã tín hiệu chấm-gạch Morse', puzzle:{ type:'morse_decode' } }
+          : { id:'z2_cipher', label:'Đọc 4 dòng chữ khắc và giải mật tự', puzzle:{ type:'acrostic' } },
+        { id:'z2_search', label:'Lục hộc tủ cũ trong phòng' },
+        { id:'final_code_act', label:'Nhập mật mã đồng bộ 4 tầng', puzzle:{ type:'final_code' }, reqFlag:'readyFinal' }
+      ] },
+    z3_a:{ zone:'Z3', name:`Tầng 3 • ${A.roomNames[4]}`, links: tier>=2 ? ['z3_b','z3_c'] : ['z3_b'],
+      desc:`Giữa ${A.roomNames[4]} đặt một cơ quan chính bị niêm phong. Góc tường có miệng ống sắt tròn thông thẳng xuống Tầng 2.`,
+      actions:[
+        { id:'z3_main', label: z3Puz==='chess_mate2' ? 'Giải thế cờ vua 6×6 trên bàn gỗ' : (z3Puz==='lights_3x3' ? 'Chỉnh ma trận đèn 3×3 trên bảng điều khiển' : 'Cân 3 van áp suất mở ngăn bí mật'), puzzle:{ type:z3Puz, target:'hasZ3Key' } },
+        { id:'z3_dropkey', label:'Thả chìa khóa đồng xuống ống sắt sang Tầng 2', reqFlag:'hasZ3Key' },
+        { id:'z3_trap', label:'Nhìn sát vào khe kính mờ góc phòng' },
+        { id:'z3_search', label:'Kiểm tra kệ gỗ mục sát tường' }
+      ] },
+    z3_b:{ zone:'Z3', name:`Tầng 3 • ${A.roomNames[5]} (${gridSize}×${gridSize})`, links:['z3_a'],
+      desc:`Mặt sàn lát ${gridSize*gridSize} ô vuông (${gridSize}×${gridSize}) giống hệt nhau. Đầu bên kia là bệ công tắc đồng bộ.`,
+      actions:[
+        { id:'z3_floor', label:`Bước qua mặt sàn ${gridSize}×${gridSize} sang bờ bên kia`, puzzle:{ type:'blind_floor' } },
+        { id:'final_code_act', label:'Nhập mật mã đồng bộ 4 tầng', puzzle:{ type:'final_code' }, reqFlag:'readyFinal' }
+      ] },
+    z4_a:{ zone:'Z4', name:`Tầng 4 • ${A.roomNames[6]}`, links: tier>=2 ? ['z4_b','z4_c'] : ['z4_b'],
+      desc:`Trong ${A.roomNames[6]} có bảng hướng dẫn kỹ thuật, cơ quan mở cửa ${A.roomNames[7]} và máy thu phát Radio MHz đang rè nhiễu.`,
+      actions:[
+        { id:'z4_rules', label:'Đọc tài liệu kỹ thuật trong hộc tủ' },
+        { id:'z4_main', label: z4Puz==='alchemy_mix' ? 'Pha chế đúng trình tự 3 thành phần' : (z4Puz==='balance_valves' ? 'Cân 3 van tổng mở cửa thép' : 'Đấu nối hộp 4 dây màu trên vách'), puzzle:{ type:z4Puz, target:'z4PowerRoomOpen' } },
+        { id:'z4_radio', label:'Xoay núm dò tần số Radio MHz', puzzle:{ type:'radio' } },
+        { id:'z4_search', label:'Lục tủ dụng cụ dưới chân bàn' }
+      ] },
+    z4_b:{ zone:'Z4', name:`Tầng 4 • ${A.roomNames[7]}`, links:['z4_a'], lockedBy:'z4PowerRoomOpen', lockHint:`Cửa thép vào ${A.roomNames[7]} chỉ mở sau khi giải cơ quan ở ${A.roomNames[6]}.`,
+      desc:`Bảng nguồn tổng nối thẳng lên cả 4 tầng, kế bên là chốt cưỡng chế khẩn cấp và thanh cao áp bị hở.`,
+      actions:[
+        { id:'z4_master_on', label:'Đóng mạch tổng đồng bộ 4 tầng' },
+        { id:'z4_trap', label:'Chạm thử thanh kim loại hở điện' },
+        { id:'final_code_act', label:'Nhập mật mã đồng bộ 4 tầng', puzzle:{ type:'final_code' }, reqFlag:'readyFinal' }
+      ] }
+  };
+
+  /* --- TIER 2+ EXPANSION: +4 EXTRA BRANCHING ROOMS (12 ROOMS TOTAL!) --- */
+  if (tier >= 2) {
+    rooms.z1_c = { zone:'Z1', name:`Tầng 1 • ${A.extraRooms[0]}`, links:['z1_a'],
+      desc:`Căn phòng phụ ít người lui tới thuộc ${book.place}. Không khí nặng mùi ẩm mốc, trên bàn có một bản cam kết cũ và chốt mở ngầm.`,
+      actions:[
+        { id:'ex_corrupt_read', label:'Xem bản thỏa hiệp đặt trên bàn gỗ' },
+        { id:'end_corrupt', label: A.corruptOffer },
+        { id:'z1_c_search', label:'Tìm dấu vết dưới chân bàn' }
+      ] };
+    rooms.z2_c = { zone:'Z2', name:`Tầng 2 • ${A.extraRooms[1]}`, links:['z2_a'],
+      desc:`Khu phụ phía cuối hành lang Tầng 2. Giữa phòng có công tắc phụ nối tới khu vực cấm của tầng khác.`,
+      actions:[
+        { id:'ex_unlock_secret', label:'Kéo chốt bí mật ẩn sau khung tường' },
+        { id:'z2_c_search', label:'Lục hòm gỗ cũ trong góc' }
+      ] };
+    rooms.z3_c = { zone:'Z3', name:`Tầng 3 • ${A.extraRooms[2]}`, links:['z3_a'],
+      desc:`Lối phụ hẹp sâu trong Tầng 3, nơi lưu lại dấu tích của thí sinh khóa trước chưa từng quay về.`,
+      actions:[
+        { id:'z3_c_relic', label:'Thu thập vật chứng sót lại trên sàn' },
+        { id:'z3_c_trap', label:'Kéo tấm vải phủ trên chiếc ghế giữa phòng' }
+      ] };
+    rooms.z4_c = { zone:'Z4', name:`Tầng 4 • ${A.extraRooms[3]}`, links:['z4_a'], lockedBy:'secretDoorOpen', lockHint:'Cửa này bị khóa ngầm — cần kéo chốt bí mật từ một tầng khác.',
+      desc:`${A.extraRooms[3]} — lõi dị tượng thực sự của ${book.place}. Bạn cảm nhận rõ nguồn áp lực đè nặng quanh đây.`,
+      actions:[
+        { id:'end_secret', label: A.secretAct, reqFlag:'hasRelic' },
+        { id:'end_sacrifice', label: A.sacrificeAct }
+      ] };
+    // Add Tier 3+ extra forbidden shortcut room on Z1 & Z4
+    if (tier >= 3) {
+      rooms.z1_b.links.push('z1_d');
+      rooms.z1_d = { zone:'Z1', name:`Tầng 1 • Ngách Cấm (${book.pastYear})`, links:['z1_b'],
+        desc:`Một ngách đá lạnh sâu sau Phòng Lưu Trữ. Trên tường khắc những con số trùng khớp kỳ lạ với mã phòng KTX.`,
         actions:[
-          { id:'z1_receipt', label:'Nhặt tờ hóa đơn dưới mặt kính bàn' },
-          { id:'z1_dial', label:'Xoay ổ đồng 3 vòng ký hiệu', puzzle:{ type:'dial' } },
-          { id:'z1_search', label:'Lục ngăn tủ dưới chân lịch tường' },
-          { id:'end_bail', label:'Đập cửa sổ sảnh thoát sớm ra ngoài' }
-        ] },
-      z1_b:{ zone:'Z1', name:'Tầng 1 • Phòng Lưu Trữ Kín', links:['z1_a'], lockedBy:'z1VaultOpen', lockHint:'Khóa bằng ổ đồng 3 vòng ký hiệu ở Tiền Sảnh.',
-        desc:`Trên tường treo bản vẽ sơ đồ chịu lực 5×5 của sàn đá Tầng 3. Góc phòng có một viên gạch lát bị lỏng mép.`,
+          { id:'ex_lore_deep', label:'Chép lại dãy ký hiệu khắc sâu trên đá' },
+          { id:'ex_taboo_trap', label:'Đọc to dòng chữ đỏ khắc trên trần ngách đá' }
+        ] };
+      rooms.z4_b.links.push('z4_d');
+      rooms.z4_d = { zone:'Z4', name:`Tầng 4 • Lối Thoát Ngầm`, links:['z4_b'],
+        desc:`Đường ống thoát nước tối om dẫn sâu xuống nền móng ${book.place}, phía cuối có chốt cưỡng chế.`,
         actions:[
-          { id:'z1_blueprint', label:'Xem bản vẽ sàn chịu lực 5×5', puzzle:{ type:'trap_blueprint' } },
-          { id:'z1_ritual', label:'Gõ nhẹ một nhịp vào viên gạch lỏng' },
-          { id:'final_code_act', label:'Nhập mật mã đồng bộ 4 tầng', puzzle:{ type:'final_code' }, reqFlag:'readyFinal' }
-        ] },
-      z2_a:{ zone:'Z2', name:'Tầng 2 • Hành Lang Vữa Tróc', links:['z2_b'],
-        desc:`Vách phải bong vữa lộ vết khắc chìm. Vách trái có cầu dao phụ gỉ sét; dưới gạch số 4 có hộp sắt nằm ngay dưới miệng ống thông từ Tầng 3.`,
-        actions:[
-          { id:'z2_wall', label:'Soi vết khắc sau lớp vữa tróc' },
-          { id:'z2_breaker', label:'Gạt cầu dao phụ trên vách trái' },
-          { id:'z2_ironbox', label:'Mở chiếc hộp sắt dưới gạch số 4' },
-          { id:'z2_trap', label:'Mở cánh cửa hẹp không biển số ở góc tối' },
-          { id:'end_bail', label:'Cạy cửa thoát hiểm bên hông rời khu vực' }
-        ] },
-      z2_b:{ zone:'Z2', name:'Tầng 2 • Phòng Tranh Kín', links:['z2_a'], lockedBy:'z2RoomOpen', lockHint:'Ổ khóa đồng gỉ chặt — cần đúng chiếc chìa khóa.',
-        desc:`Giữa phòng treo bức họa đóng khung nứt khắc 4 dòng thơ tiếng Anh, phía dưới có hộc bàn cũ.`,
-        actions:[
-          { id:'z2_ib', label:'Đọc 4 dòng thơ trên khung tranh nứt', puzzle:{ type:'ib_acrostic' } },
-          { id:'z2_search', label:'Lục hộc bàn gỗ dưới khung tranh' },
-          { id:'final_code_act', label:'Nhập mật mã đồng bộ 4 tầng', puzzle:{ type:'final_code' }, reqFlag:'readyFinal' }
-        ] },
-      z3_a:{ zone:'Z3', name:'Tầng 3 • Phòng Cờ & Ống Thả', links:['z3_b'],
-        desc:`Giữa phòng đặt bàn cờ vua 6×6 bày sẵn thế cờ dở dang. Góc tường có miệng ống sắt tròn dẫn thẳng xuống Tầng 2.`,
-        actions:[
-          { id:'z3_chess', label:'Giải thế cờ vua 6×6 trên bàn gỗ', puzzle:{ type:'chess_mate2' } },
-          { id:'z3_dropkey', label:'Thả chìa khóa đồng xuống ống sắt sang Tầng 2', reqFlag:'hasChessKey' },
-          { id:'z3_trap', label:'Soi sát mặt vào tấm gương đồng góc phòng' },
-          { id:'z3_search', label:'Kiểm tra kệ gỗ mục sát cửa sổ' }
-        ] },
-      z3_b:{ zone:'Z3', name:'Tầng 3 • Sàn Đá 5×5', links:['z3_a'],
-        desc:`Hành lang lát 25 phiến đá vuông (5×5) giống hệt nhau. Phía đầu bên kia là bệ công tắc đá.`,
-        actions:[
-          { id:'z3_floor', label:'Bước lên sàn đá 5×5 sang bờ bên kia', puzzle:{ type:'blind_floor' } },
-          { id:'final_code_act', label:'Nhập mật mã đồng bộ 4 tầng', puzzle:{ type:'final_code' }, reqFlag:'readyFinal' }
-        ] },
-      z4_a:{ zone:'Z4', name:'Tầng 4 • Hầm Kỹ Thuật & Radio', links:['z4_b'],
-        desc:`Trên vách có hộp nối 4 dây màu kèm trang sổ kỹ thuật và máy thu phát Radio MHz đang rè nhiễu.`,
-        actions:[
-          { id:'z4_rules', label:'Đọc trang 14 sổ kỹ thuật trong nắp hộp dây' },
-          { id:'z4_wires', label:'Mở hộp nối 4 dây màu trên vách', puzzle:{ type:'zebra_wires' } },
-          { id:'z4_radio', label:'Xoay núm dò tần số Radio MHz', puzzle:{ type:'radio' } },
-          { id:'z4_search', label:'Lục tủ đồ nghề gỉ sét dưới bàn' }
-        ] },
-      z4_b:{ zone:'Z4', name:'Tầng 4 • Trạm Nguồn Chính', links:['z4_a'], lockedBy:'z4PowerRoomOpen', lockHint:'Cửa thép chỉ mở sau khi đấu đúng 4 dây màu.',
-        desc:`Bảng nguồn tổng nối thẳng lên cả 4 tầng, cạnh thanh đồng cao áp bị hở.`,
-        actions:[
-          { id:'z4_master_on', label:'Gạt cầu dao tổng cấp điện 4 tầng' },
-          { id:'z4_trap', label:'Chạm thử thanh đồng cao áp bị hở' },
-          { id:'final_code_act', label:'Nhập mật mã đồng bộ 4 tầng', puzzle:{ type:'final_code' }, reqFlag:'readyFinal' }
-        ] }
+          { id:'end_sacrifice', label: A.sacrificeAct },
+          { id:'z4_d_search', label:'Soi đèn kiểm tra vách ống' }
+        ] };
     }
+  }
+
+  return {
+    book, arch:book.arch, tier, dmgScale, gridSize, useMorse,
+    place:book.place, pastYear:book.pastYear, deathKind:book.death, isCold:!!book.isCold,
+    glyphs:A.glyphs, reagents:A.reagents, keyword:A.keyword, poem:A.poem, morseStr,
+    dialSol:book.dial, chessKind:book.chessKind, trapGrid, lightTarget,
+    alchemySol:book.alchemySol, valveSol:book.valveSol, freq:book.freq||'96.4',
+    ritualSteps:A.ritualSteps, docs,
+    npcs: {
+      npc_z1:{ zone:'Z1', room:'z1_a', name:n1, color:'#4c2e3b', glasses:true, style:0, hidden:false,
+        greet:`“Trời sắp khuya rồi, ${book.place} không tiếp người lạ giờ này.”`,
+        qa:[
+          { q:`Hỏi về sự cố năm ${book.pastYear} và đầu tần số`, r:[`“Chuyện cũ rồi, đừng nhắc lại.”`,`“Giấy tờ gốc vẫn nằm ngay trong phòng này.”`,`“Nhớ kỹ đầu tần số thật là ${fMaj}. Đừng đụng tới 108.4.”`] },
+          { q:'Hỏi cách mở khóa phòng trong', r:[`“Tôi không giữ chìa.”`,`“Thử ${A.glyphs[(book.dial[0]+2)%8]} — ${A.glyphs[(book.dial[1]+3)%8]} — ${A.glyphs[(book.dial[2]+1)%8]} xem... chắc thế.”`,`${n1} ngoảnh mặt đi, không đáp thêm.`] }
+        ] },
+      npc_z2:{ zone:'Z2', room:'z2_a', name:n2, color:'#2d3e4f', glasses:false, style:1, hidden:false,
+        greet:`“Tôi nghe thấy tiếng động trên trần, nhưng mở hộc sắt ra lúc nào cũng trống không.”`,
+        qa:[{ q:'Hỏi về hộc sắt và cầu dao phụ', r:[`“Miệng ống trên trần thông thẳng lên Tầng 3.”`,`“Cầu dao phụ trên vách ảnh hưởng trực tiếp tới cơ quan ở Tầng 4.”`,`“Nếu có mảnh sơ đồ cạnh ống, hãy báo ngay cho người ở Tầng 3.”`] }] },
+      npc_z3:{ zone:'Z3', room:'z3_a', name:n3, color:'#3b3154', glasses:false, style:2, hidden:false,
+        greet:`“Đừng bước bừa lên mặt sàn ${gridSize}×${gridSize} phía trong nếu chưa có sơ đồ chịu lực.”`,
+        qa:[{ q:`Hỏi về mặt sàn ${gridSize}×${gridSize} và cơ quan chính`, r:[`“Hơn một nửa số ô bên dưới là bẫy rỗng.”`,`“Sơ đồ mặt sàn bị khóa trong phòng trong của Tầng 1.”`,`“Giải xong cơ quan ở đây sẽ có chìa khóa thả qua ống sắt xuống Tầng 2.”`] }] },
+      npc_hidden:{ zone:'Z1', room:'z1_b', name:nHidden, color:'#26332f', glasses:true, style:1, hidden:true,
+        greet:`“Từ khóa ẩn của Tầng 2 ghép cùng năm ${book.pastYear} mới mở được lối ra trọn vẹn.”`,
+        qa:[{ q:'Nhận mẩu giấy ghi mật mã từ tay họ', r:[`“Mật mã đầy đủ: ${A.keyword}${book.pastYear}.”`] }] }
+    },
+    rooms
   };
 }
 
@@ -816,7 +1125,6 @@ const Intro = {
     document.getElementById('tab-intro-create').className = 'py-3 rounded-xl font-bold text-sm sm:text-base cursor-pointer ' + (isC ? 'bg-[#b93845] text-white border-2 border-[#df5360]' : 'bg-[#222638] text-[#9fa6c2] border-2 border-[#353b56]');
     document.getElementById('tab-intro-join').className = 'py-3 rounded-xl font-bold text-sm sm:text-base cursor-pointer ' + (!isC ? 'bg-[#b93845] text-white border-2 border-[#df5360]' : 'bg-[#222638] text-[#9fa6c2] border-2 border-[#353b56]');
   },
-  initSeats() {},
   rollHostItem() {
     if (HOST_ROLLED) return;
     SFX.click();
@@ -839,7 +1147,7 @@ const Intro = {
       let rid; do { rid = `P.${randInt(1,5)}${String(randInt(1,20)).padStart(2,'0')}`; } while (used.has(rid));
       used.add(rid);
       const isHost = i === 0;
-      const item = isHost ? HOST_ITEM : null; // Guests roll their OWN item once they join!
+      const item = isHost ? HOST_ITEM : null;
       const maxHp = item && item.eff==='none' ? 110 : 100;
       return {
         idx:i, zones:zAssign[i], alias:`Thí sinh #${i+1}`, realName:defs[i], roomId:rid,
@@ -853,7 +1161,7 @@ const Intro = {
 
     G = {
       roomCode:code, hostSeat:0, layer:'KTX', day:1, weekdayIdx:0, timeStr:'20:00',
-      elapsedExams:1, recentFws:[], completedBooks:[], offeredBooks:[],
+      elapsedExams:1, recentArchs:[], completedBooks:[], offeredBooks:[],
       players, shopStock:Object.fromEntries(SHOP_ITEMS.map(x=>[x.id,x.stock])),
       exam:null, flags:{}, lastEnding:null, b1:null,
       ktxLog:['20:00. Hành lang ký túc xá sáng đèn vàng dịu. Chủ phòng (#1) sẽ quyết định thời điểm mở 3 Quyển học phần lúc 08:00.'],
@@ -867,18 +1175,17 @@ const Intro = {
   },
   joinRoom() {
     const code = document.getElementById('inp-join-code').value.trim().toUpperCase();
-    const seat = parseInt(document.getElementById('sel-join-seat').value);
-    const name = document.getElementById('inp-join-name').value.trim() || `Thí sinh #${seat+1}`;
-    const msg = document.getElementById('join-msg');
-    if (!code) { msg.textContent = 'Hãy nhập mã phòng (VD: KTX-4091).'; return; }
-    MY_SEAT = seat;
-    msg.textContent = `Đang kết nối vào ${code}...`;
+    const seat = parseInt(document.getElementById('inp-join-seat').value);
+    const name = document.getElementById('inp-join-name').value.trim() || `Tân Sinh #${seat+1}`;
+    if (!code) { document.getElementById('join-msg').textContent = 'Hãy nhập mã phòng.'; return; }
+    document.getElementById('join-msg').textContent = 'Đang kết nối tới phòng...';
+    MY_SEAT = seat; KTX_VIEW = 'room';
     Net.connectJoin(code, seat, name);
   }
 };
 
 /* ============================================================================
-   6. KTX LAYER ACTIONS (STRICT HOST LOCK FOR 08:00 & ENTERING BOOK!)
+   6. KTX LAYER & B1 LOCAL ENTERTAINMENT (STRICT HOST LOCK)
 ============================================================================ */
 const KTX = {
   rollMyOwnItem() {
@@ -893,39 +1200,40 @@ const KTX = {
   },
   openView(v){ if(G.layer!=='KTX') return; KTX_VIEW = v; UI.renderExplore(); },
   sleepTo0800() {
-    if (G.layer!=='KTX' || MY_SEAT !== G.hostSeat) return; // HOST LOCK!
+    if (G.layer!=='KTX' || MY_SEAT !== G.hostSeat) return;
     G.day += 1; G.weekdayIdx = (G.weekdayIdx+1)%7; G.timeStr = '08:00';
     G.players.forEach(p => { p.alive=true; p.hp=Math.min(p.maxHp, p.hp+15); });
     const pool = FIFTY_BOOKS.filter(b => !G.completedBooks.includes(b.id));
-    const fresh = pool.filter(b => !G.recentFws.includes(b.fw));
+    const fresh = pool.filter(b => !(G.recentArchs||[]).includes(b.arch));
     const src = fresh.length >= 3 ? fresh : pool;
-    const picked = [], usedFw = new Set();
+    const picked = [], usedArch = new Set();
     for (const b of shuffle(src)) {
       if (picked.length >= 3) break;
-      if (!usedFw.has(b.fw) || picked.length === 2) { picked.push(b.id); usedFw.add(b.fw); }
+      if (!usedArch.has(b.arch) || picked.length === 2) { picked.push(b.id); usedArch.add(b.arch); }
     }
     G.offeredBooks = picked;
-    G.ktxLog.push(`08:00 Ngày ${G.day} (${WEEKDAYS[G.weekdayIdx]}). Chủ phòng đang xem 3 Quyển học phần.`);
+    G.ktxLog.push(`08:00 Ngày ${G.day} (${WEEKDAYS[G.weekdayIdx]}). Chủ phòng đang xem 3 Quyển học phần (Độ khó Bậc ${computeTier(G.elapsedExams, 'C')}).`);
     SFX.notify();
     Net.sendHostSync(false, true);
     UI.renderAll();
   },
   enterBook(bookId) {
-    if (G.layer!=='KTX' || MY_SEAT !== G.hostSeat) return; // HOST LOCK!
+    if (G.layer!=='KTX' || MY_SEAT !== G.hostSeat) return;
     const book = FIFTY_BOOKS.find(b => b.id===bookId); if (!book) return;
-    const ex = build4ZoneExam(book);
+    const ex = build4ZoneExam(book, G.elapsedExams);
     G.layer = 'EXAM'; G.exam = ex; G.flags = {}; G.lastEnding = null; G.b1 = null;
     ACTIVE_STAGE = null; KTX_VIEW = 'room';
 
+    const maxTurns = ex.tier === 1 ? 40 : (ex.tier === 2 ? 42 : (ex.tier === 3 ? 45 : 42));
     const startMap = { Z1:'z1_a', Z2:'z2_a', Z3:'z3_a', Z4:'z4_a' };
     G.players.forEach(p => {
       if (!p.itemRolled) { p.item = rollBlindItem(); p.itemRolled = true; }
-      p.alive=true; p.itemUsed=false; p.turnsUsed=0;
+      p.alive=true; p.itemUsed=false; p.turnsUsed=0; p.maxTurns=maxTurns;
       p.room = startMap[p.zones[0]]; p.visited = [p.room];
       p.clues=[]; p.penalties=0; p.feats=0; p.secretHits=0; p.repeats={};
-      p.logs = [{ type:'prose', text:`Cánh cửa khép lại sau lưng. Bạn đứng một mình tại ${ex.rooms[p.room].name} thuộc ${ex.place}.`, t:'0/40' }];
+      p.logs = [{ type:'prose', text:`Cánh cửa khép lại sau lưng. Bạn đứng một mình tại ${ex.rooms[p.room].name} — ${ex.place}.`, t:`0/${maxTurns}` }];
     });
-    G.chat.push({ time:nowClock(), fromIdx:-1, to:'all', text:`🔒 Chủ phòng đã chọn [${book.id}] <${book.title}>.` });
+    G.chat.push({ time:nowClock(), fromIdx:-1, to:'all', text:`🔒 Chủ phòng đã chọn [${book.id}] <${book.title}> (Bậc ${ex.tier} • ${Object.keys(ex.rooms).length} phòng).` });
     SFX.bell();
     Net.sendHostSync(false, true);
     UI.renderAll();
@@ -938,90 +1246,89 @@ const KTX = {
     if (id==='appraise') me.hasAppraise = true;
     else if (id==='regen') { me.injured=false; me.limbs='Lành lặn 100%'; me.hp=me.maxHp; }
     else me.inventory[id] = (me.inventory[id]||0) + 1;
-    SFX.unlock();
-    const note = `${me.alias} đã mua [${it.name}] (-${it.price}đ).`;
-    G.ktxLog.push(note);
+    const note = `${me.alias} mua [${it.name}] (-${it.price} ĐTL).`;
+    G.ktxLog.push(note); SFX.unlock();
     Net.sendPlayerUpdate(null, note);
-    UI.renderMore(); UI.renderBag();
+    UI.renderExplore(); UI.renderBag(); UI.renderMore();
   },
   askCS() {
     if (G.layer !== 'KTX') return;
-    const me = G.players[MY_SEAT], inp = document.getElementById('cs-inp'), q = inp?.value?.trim();
-    if (!q || me.credits < 1) return alert('Cần 1 Học phần.');
+    const inp = document.getElementById('cs-inp'), q = inp?.value.trim(), me = G.players[MY_SEAT];
+    if (!q || me.credits < 1) return;
     me.credits -= 1; inp.value = '';
-    const line = `[CSKH -1 HP]: “Mỗi tầng giữ mảnh chìa khóa của tầng khác. Hãy trao đổi chính xác những gì bạn thấy.”`;
+    const line = `[CSKH → ${me.alias} (-1 HP)] “Mỗi kỳ thi càng về sau càng mở thêm phòng phụ và lối rẽ ẩn. Hầu hết cơ quan đều cần dữ kiện từ tầng khác.”`;
     G.ktxLog.push(line); SFX.notify();
     Net.sendPlayerUpdate(null, line);
     UI.renderExplore(); UI.renderMore();
   }
 };
 
-/* --- B1 ARCADE --- */
-const SUITS=['♠️','♥️','♦️','♣️'], RANKS=['2','3','4','5','6','7','8','9','10','J','Q','K','A'];
-function makeDeck(){ const d=[]; for(const s of SUITS) for(const r of RANKS) d.push({r,s,lbl:r+s,red:s==='♥️'||s==='♦️'}); return shuffle(d); }
-function bjVal(cs){ let t=0,a=0; for(const c of cs){ if(c.r==='A'){t+=11;a++;} else if('KQJ'.includes(c.r)) t+=10; else t+=parseInt(c.r); } while(t>21&&a>0){t-=10;a--;} return t; }
 const B1 = {
-  localGame: null, // Kept per-player local so B1 playing NEVER conflicts with other players!
-  startBJ(cur, st) {
-    const me = G.players[MY_SEAT];
-    if (cur==='points' && me.points<st) return alert('Không đủ Điểm.');
-    if (cur==='credits' && me.credits<st) return alert('Không đủ Học phần.');
-    const deck = makeDeck();
-    this.localGame = { type:'bj', cur, st, deck, d:[deck.pop(),deck.pop()], p:[deck.pop(),deck.pop()], rev:false, done:false, msg:'' };
+  localGame: null,
+  draw(){ const r=['A','2','3','4','5','6','7','8','9','10','J','Q','K'][randInt(0,12)]; return { r, v:r==='A'?11:(['J','Q','K'].includes(r)?10:parseInt(r)) }; },
+  sum(h){ let s=h.reduce((a,c)=>a+c.v,0), ac=h.filter(c=>c.r==='A').length; while(s>21&&ac>0){s-=10;ac--;} return s; },
+  startBJ(bet) {
+    const me = G.players[MY_SEAT]; if (me.points < bet) return;
+    me.points -= bet;
+    this.localGame = { bet, p:[this.draw(),this.draw()], d:[this.draw(),this.draw()], done:false, msg:'' };
     SFX.click(); UI.renderExplore();
   },
-  hit(){ const b=this.localGame; if(!b||b.done) return; b.p.push(b.deck.pop()); SFX.click(); if(bjVal(b.p)>21) this._end(); else UI.renderExplore(); },
-  stand(){ if(!this.localGame||this.localGame.done) return; this._end(); },
-  _end(){
-    const b=this.localGame; b.rev=true; b.done=true; while(bjVal(b.d)<17) b.d.push(b.deck.pop());
-    const ps=bjVal(b.p), ds=bjVal(b.d), me=G.players[MY_SEAT], u=b.cur==='credits'?'HP':'ĐTL';
-    if(ps<=21&&(ds>21||ps>ds)){ if(b.cur==='credits')me.credits+=b.st; else me.points+=b.st; b.msg=`Thắng (${ps} vs ${ds}) • +${b.st} ${u}`; SFX.unlock(); }
-    else if(ps>21||ps<ds){ if(b.cur==='credits')me.credits=Math.max(0,me.credits-b.st); else me.points=Math.max(0,me.points-b.st); b.msg=`Thua (${ps} vs ${ds}) • -${b.st} ${u}`; SFX.hurt(); }
-    else b.msg=`Hòa (${ps}=${ds})`;
+  hit() {
+    const g = this.localGame; if (!g||g.done) return;
+    g.p.push(this.draw()); SFX.click();
+    if (this.sum(g.p) > 21) { g.done=true; g.msg='Quá 21 điểm (Quắc).'; }
+    UI.renderExplore();
+  },
+  stand() {
+    const g = this.localGame, me = G.players[MY_SEAT]; if (!g||g.done) return;
+    while (this.sum(g.d) < 17) g.d.push(this.draw());
+    const ps=this.sum(g.p), ds=this.sum(g.d); g.done = true;
+    if (ds>21 || ps>ds) { me.points += g.bet*2; me.totalScore += g.bet; g.msg = `Thắng (+${g.bet} ĐTL).`; SFX.unlock(); }
+    else if (ps===ds) { me.points += g.bet; g.msg = 'Hòa (Hoàn cược).'; }
+    else { g.msg = `Thua (-${g.bet} ĐTL).`; SFX.hurt(); }
     refreshRanks(G); Net.sendPlayerUpdate(); UI.renderExplore(); UI.renderMore();
   },
-  claw(){
-    const me=G.players[MY_SEAT]; if(me.points<2) return alert('Cần 2 ĐTL.');
-    me.points-=2; SFX.click();
-    const r=Math.random(); let msg='Móc sắt trượt khỏi vỏ nhựa. Trống không.';
-    if(r<0.42){ me.inventory['water']=(me.inventory['water']||0)+1; msg='Gắp trúng 1 Nước khoáng.'; SFX.unlock(); }
-    else if(r<0.62){ me.inventory['gauze']=(me.inventory['gauze']||0)+1; msg='Gắp trúng 1 Băng gạc.'; SFX.unlock(); }
-    this.localGame={ type:'claw', done:true, msg };
+  claw() {
+    const me = G.players[MY_SEAT]; if (me.points < 3) return;
+    me.points -= 3; SFX.click();
+    if (Math.random() < 0.35) { me.inventory.gauze = (me.inventory.gauze||0)+1; G.ktxLog.push(`[B1] ${me.alias} gắp trúng Băng gạc!`); SFX.unlock(); }
+    else G.ktxLog.push(`[B1] ${me.alias} tuột tay gắp (-3 ĐTL).`);
     Net.sendPlayerUpdate(); UI.renderExplore(); UI.renderBag();
   }
 };
 
 /* ============================================================================
-   7. EXAM LAYER ENGINE (100% ISOLATED PER-SEAT PROGRESS + PATCH SYNC!)
+   7. EXAM LAYER ENGINE (100% ISOLATED PER-SEAT PROGRESS + 7 BRANCHING ENDINGS)
 ============================================================================ */
 function logMe(type, text, avatar = null) {
   const me = G.players[MY_SEAT];
   me.logs.push({ type, text, avatar, t:`${me.turnsUsed}/${me.maxTurns}` });
-  if (me.logs.length > 45) me.logs.shift();
+  if (me.logs.length > 48) me.logs.shift();
 }
 function addNote(key, title, detail) {
   const me = G.players[MY_SEAT];
   if (me.clues.some(c => c.key===key)) return false;
   me.clues.push({ key, title, detail }); me.feats += 1; return true;
 }
-function spendTurn() {
+function spendTurn(n = 1) {
   const me = G.players[MY_SEAT]; if (!me.alive) return false;
-  me.turnsUsed += 1;
+  me.turnsUsed += n;
   if (me.turnsUsed >= me.maxTurns && G.layer === 'EXAM') {
     killMe('ERASED', 'Ánh đèn vụt tắt hoàn toàn khi lượt hành động cuối cùng cạn kiệt.');
     return false;
   }
   return true;
 }
-function hurtMe(dmg, reason, injure=false) {
+function hurtMe(baseDmg, reason, injure=false) {
   const me = G.players[MY_SEAT]; if (!me.alive) return;
+  let dmg = Math.round(baseDmg * (G.exam?.dmgScale || 1));
   if (me.item.eff==='gaze' && !me.itemUsed && dmg>=15 && reason.toLowerCase().includes('nhìn')) {
     me.itemUsed=true; dmg=Math.floor(dmg/2);
     const n='Mặt gương nhựa trong túi khẽ nứt một đường mảnh, luồng lạnh trước mắt yếu đi phân nửa.';
     me.itemNotes.push(n); logMe('prose', n);
   }
   me.hp = Math.max(0, me.hp - dmg);
-  me.penalties += Math.min(18, Math.floor(dmg * 0.65));
+  me.penalties += Math.min(20, Math.floor(dmg * 0.65));
   if (injure) { me.injured=true; me.limbs='Tổn thương bàn tay vĩnh viễn'; }
   SFX.hurt(); logMe('danger', `${reason} (KM ${me.hp}/${me.maxHp})`);
   if (me.hp <= 0) killMe(G.exam.deathKind || 'DEAD', 'Thị giác tối sầm. Bạn khuỵu xuống nền đá lạnh.');
@@ -1061,7 +1368,7 @@ const Exam = {
     const k = `npc_${nid}_${qi}`, cnt = (me.repeats[k]||0) + 1; me.repeats[k] = cnt;
     const ans = qa.r[Math.min(qa.r.length-1, cnt-1)];
     logMe('prose', `Bạn hỏi ${n.name}: “${qa.q}”`);
-    logMe('dialogue', `${n.name}: ${ans}`, { color:n.color, glasses:n.glasses });
+    logMe('dialogue', `${n.name}: ${ans}`, { color:n.color, glasses:n.glasses, style:n.style });
     let fp = null;
     if (cnt >= qa.r.length) {
       addNote(k, n.name, ans.replace(/[“”]/g,''));
@@ -1091,7 +1398,11 @@ const Exam = {
       me.itemNotes.push(t); logMe('prose', t);
     } else if (me.item.eff==='pull') {
       me.itemUsed=true; me.feats+=1;
-      const t='Đầu cao su bám chặt vào khe gạch hẹp, giật ra mẩu giấy cũ bị kẹt sâu.';
+      const t='Đầu cao su bám chặt vào khe hẹp, giật ra mẩu giấy cũ bị kẹt sâu.';
+      me.itemNotes.push(t); logMe('prose', t);
+    } else if (me.item.eff==='sense') {
+      me.itemUsed=true; me.secretHits+=1;
+      const t=`Kim ${me.item.name} rung nhẹ rồi chỉ thẳng về hướng góc kín của căn phòng.`;
       me.itemNotes.push(t); logMe('prose', t);
     } else logMe('system', `Bạn thử dùng ${me.item.name} quanh phòng nhưng không có hiện tượng gì.`);
     Net.sendPlayerUpdate(); UI.renderExplore(); UI.renderBag(); UI.refreshMetaBarsOnly();
@@ -1105,17 +1416,19 @@ const Exam = {
     if (!spendTurn()) { UI.renderExplore(); return; }
     let fp = null;
 
-    if (aid==='z1_receipt') { logMe('doc', G.exam.docs.z1_receipt); addNote('z1_rec',`Hóa đơn 14/08/${G.exam.pastYear}`,G.exam.docs.z1_receipt); }
+    if (aid==='z1_doc') { logMe('doc', G.exam.docs.z1_doc); addNote('z1_doc',`Tài liệu ${G.exam.pastYear}`,G.exam.docs.z1_doc); }
     else if (aid==='z1_ritual') {
       const c=(me.repeats[aid]||0)+1; me.repeats[aid]=c;
-      if(c===1) logMe('prose','Viên gạch phát ra tiếng rỗng khe khẽ dưới đốt ngón tay.');
-      else if(c===2) logMe('prose','Đèn trần chập chờn; có tiếng thở lạnh sát góc tường.');
+      const stp = G.exam.ritualSteps;
+      if(c===1) logMe('prose', stp[0]);
+      else if(c===2) logMe('prose', stp[1]);
       else if(c===3 && G.exam.npcs.npc_hidden.hidden) {
         G.exam.npcs.npc_hidden.hidden=false; me.secretHits+=2; SFX.unlock();
-        logMe('prose',`Tiếng gõ thứ ba vừa dứt, bóng dáng ${G.exam.npcs.npc_hidden.name} lặng lẽ đứng ngay góc phòng.`);
-      } else logMe('system','Viên gạch không nhúc nhích.');
+        logMe('prose', stp[2].replace('{NPC}', G.exam.npcs.npc_hidden.name));
+      } else logMe('system','Không còn phản hồi gì nữa.');
     }
-    else if (aid==='z2_wall') { logMe('doc', G.exam.docs.z2_wall); addNote('z2_wall','Vết khắc sau vữa (Tầng 2)',G.exam.docs.z2_wall); }
+    else if (aid==='z2_wall') { logMe('doc', G.exam.docs.z2_wall); addNote('z2_wall','Vết khắc Tầng 2',G.exam.docs.z2_wall); }
+    else if (aid==='z2_z3help') { logMe('doc', G.exam.docs.z2_z3help); addNote('z2_z3h','Sơ đồ cho Tầng 3',G.exam.docs.z2_z3help); }
     else if (aid==='z2_breaker') {
       G.flags.z2BreakerOn = !G.flags.z2BreakerOn; fp = { z2BreakerOn: G.flags.z2BreakerOn }; SFX.click();
       logMe('prose', G.flags.z2BreakerOn ? 'Bạn kéo cầu dao phụ lên vị trí BẬT. Rơ-le rung trầm trong vách tường.' : 'Bạn đẩy cầu dao phụ về vị trí TẮT.');
@@ -1123,30 +1436,65 @@ const Exam = {
     else if (aid==='z2_ironbox') {
       if (G.flags.keyDroppedToZ2) {
         G.flags.z2RoomOpen = true; fp = { z2RoomOpen:true }; me.feats += 2; SFX.unlock();
-        logMe('prose','Trong hộp sắt vừa có chiếc chìa khóa đồng nằm trên lớp bụi — vừa khít ổ khóa Phòng Tranh Kín Tầng 2.');
-      } else logMe('prose','Hộp sắt dưới gạch số 4 trống rỗng, chỉ thấy miệng ống sắt tối om thông lên trần.');
+        logMe('prose','Trong hộc sắt vừa có chiếc chìa khóa đồng nằm trên lớp bụi — vừa khít ổ khóa phòng kín Tầng 2.');
+      } else logMe('prose','Hộc sắt trống rỗng, chỉ thấy miệng ống sắt tối om thông thẳng lên Tầng 3.');
     }
     else if (aid==='z2_trap') { killMe(G.exam.deathKind||'CAPTURED','Cánh cửa hẹp đóng sập khóa chặt sau lưng ngay khi bạn bước nửa chân qua ngưỡng.'); return; }
     else if (aid==='z3_dropkey') {
       G.flags.keyDroppedToZ2 = true; fp = { keyDroppedToZ2:true }; me.feats += 2; SFX.click();
-      logMe('prose','Bạn thả chiếc chìa khóa đồng vào miệng ống sắt. Tiếng kim loại va lanh canh trượt xuống phía dưới rồi im bặt.');
+      logMe('prose','Bạn thả chiếc chìa khóa đồng vào miệng ống sắt. Tiếng kim loại va lanh canh trượt xuống Tầng 2.');
     }
-    else if (aid==='z3_trap') { hurtMe(22,'Hình phản chiếu trong gương đồng quay đầu nhìn thẳng vào bạn trước khi bạn kịp nhắm mắt.'); }
-    else if (aid==='z4_rules') { logMe('doc', G.exam.docs.z4_wireRules); addNote('z4_wr','Trang 14 Sổ kỹ thuật (Tầng 4)',G.exam.docs.z4_wireRules); }
+    else if (aid==='z3_trap') { hurtMe(22,'Hình ảnh mờ sau lớp kính quay đầu nhìn thẳng vào bạn trước khi bạn kịp nhắm mắt.'); }
+    else if (aid==='z4_rules') { logMe('doc', G.exam.docs.z4_rules); addNote('z4_wr','Tài liệu kỹ thuật (Tầng 4)',G.exam.docs.z4_rules); }
     else if (aid==='z4_master_on') {
       G.flags.z4MasterPower = true;
       const rf = !!(G.flags.z3FloorDone && G.flags.z4MasterPower);
       if (rf) G.flags.readyFinal = true;
       fp = rf ? { z4MasterPower:true, readyFinal:true } : { z4MasterPower:true };
       me.feats += 2; SFX.unlock();
-      logMe('prose','Bạn kéo cầu dao tổng lên hết nấc. Đường dây chính chạy dọc 4 tầng rền lên đều đặn.');
+      logMe('prose','Bạn đóng mạch tổng. Hệ thống cả 4 tầng rền lên đều đặn.');
     }
     else if (aid==='z4_trap') { killMe('DEAD','Dòng cao áp phóng thẳng qua cánh tay làm toàn thân tê cứng.'); return; }
+    /* --- TIER 2–4 EXTRA ROOM ACTIONS & BRANCHING ENDINGS --- */
+    else if (aid==='ex_corrupt_read') {
+      const t = `Bản thỏa hiệp viết mực đỏ (${G.exam.pastYear}): “Ký nhận vào đây, cửa ${G.exam.place} lập tức nhả người về khu KTX — cái giá là một phần sinh lực vĩnh viễn.”`;
+      logMe('doc', t); addNote('ex_cor', 'Bản thỏa hiệp Tầng 1', t);
+    }
+    else if (aid==='ex_unlock_secret') {
+      G.flags.secretDoorOpen = true; fp = { secretDoorOpen:true }; me.secretHits += 1; SFX.unlock();
+      logMe('prose','Chốt thép sau khung tường bật mạnh. Một cánh cửa ẩn ở Tầng 4 vừa mở khóa.');
+    }
+    else if (aid==='z3_c_relic') {
+      G.flags.hasRelic = true; fp = { hasRelic:true }; me.feats += 2; me.secretHits += 1; SFX.unlock();
+      const t = `Vật chứng cũ của thí sinh khóa trước tại ${G.exam.place} — có thể dùng để phá tận gốc dị tượng ở phòng cấm Tầng 4.`;
+      logMe('doc', t); addNote('z3_relic', 'Vật chứng khóa trước (Tầng 3)', t);
+    }
+    else if (aid==='z3_c_trap') { hurtMe(20, 'Bên dưới tấm vải là một chiếc mặt nạ rỗng bật thẳng vào mặt bạn.'); }
+    else if (aid==='ex_lore_deep') {
+      me.secretHits += 2; me.feats += 1;
+      const t = `Dãy khắc trong Ngách Cấm: “Học viện không đào tạo sinh viên — 50 quyển đề chỉ là 50 chiếc lồng ghép từ ký ức năm ${G.exam.pastYear}.”`;
+      logMe('doc', t); addNote('deep_lore', 'Khắc đá Ngách Cấm', t);
+    }
+    else if (aid==='ex_taboo_trap') { killMe('ERASED', 'Âm thanh giọng bạn vừa dứt, tên bạn trên danh sách KTX bị gạch đen hoàn toàn.'); return; }
+    else if (aid==='end_secret') {
+      this.finish('SECRET_PROTOCOL', `Cả đội đã kích hoạt Giao Ước Ngầm và tiêu hủy lõi dị tượng của ${G.exam.place} từ tận gốc!`, 94, true);
+      return;
+    }
+    else if (aid==='end_sacrifice') {
+      me.alive = false; me.hp = 0; me.feats += 4;
+      this.finish('SACRIFICE_END', `${me.alias} chấp nhận ở lại giữ chốt cưỡng chế tại ${G.exam.place} để đồng đội thoát ra an toàn.`, 80, true, me.idx);
+      return;
+    }
+    else if (aid==='end_corrupt') {
+      G.players.forEach(p => { p.maxHp = Math.max(70, p.maxHp - 5); p.hp = Math.min(p.hp, p.maxHp); });
+      this.finish('CORRUPT_END', `Nhóm chấp nhận bản thỏa hiệp đen tối tại ${G.exam.place}. Cánh cửa mở ra ngay lập tức, nhưng ai cũng mang theo dấu ấn lạnh (-5 Giới hạn KM).`, 72, true);
+      return;
+    }
     else if (aid.endsWith('_search')) {
       const sc=(me.repeats[aid]||0)+1; me.repeats[aid]=sc;
       if (!G.flags['f_'+aid] && (Math.random()<0.25 || sc>=4)) {
         G.flags['f_'+aid]=true; fp={ ['f_'+aid]:true }; me.secretHits+=1;
-        const txt = aid==='z2_search' ? G.exam.docs.z2_tail : `Biên bản rách (${G.exam.pastYear}): “Chỉ khi cả Trạm Nguồn Tầng 4 và Bệ Công Tắc Tầng 3 cùng đóng mạch mới nhập được mật mã khép kín.”`;
+        const txt = aid==='z2_search' ? G.exam.docs.z2_tail : `Biên bản rách (${G.exam.pastYear}): “Chỉ khi cả mạch tổng Tầng 4 và bệ công tắc Tầng 3 cùng đóng mới nhập được mật mã khép kín.”`;
         logMe('doc', txt); addNote('sec_'+aid,`Mẩu giấy (${room.name})`,txt);
       } else logMe('system','Chỉ toàn bụi ẩm và giấy vụn mục nát.');
     }
@@ -1159,18 +1507,19 @@ const Exam = {
     UI.renderExplore(); UI.renderMap(); UI.renderBag(); UI.refreshMetaBarsOnly();
   },
 
-  finish(code, summary, baseScore, cleared) {
+  finish(code, summary, baseScore, cleared, sacrificeSeat = -1) {
     const book = G.exam.book, isBail = code==='ESCAPE_BAIL', isRealClear = cleared && !isBail;
     G.layer = 'KTX'; G.timeStr = '20:00'; G.elapsedExams += 1;
-    G.recentFws = [book.fw, ...G.recentFws].slice(0,2);
+    G.recentArchs = [book.arch, ...(G.recentArchs||[])].slice(0,3);
     if (isRealClear && !G.completedBooks.includes(book.id)) G.completedBooks.push(book.id);
     ACTIVE_STAGE = null; KTX_VIEW = 'room';
 
     const results = G.players.map(p => {
-      if (!p.alive) return { idx:p.idx, ps:0, passed:false, pts:0, cr:0, mvp:false, note:'Đã bị loại bỏ' };
+      if (!p.alive && p.idx !== sacrificeSeat) return { idx:p.idx, ps:0, passed:false, pts:0, cr:0, mvp:false, note:'Đã bị loại bỏ' };
       let ps = baseScore - p.penalties + p.secretHits * 3;
       if (isBail) ps = p.feats===0 ? Math.min(54, ps-10) : Math.min(68, ps);
-      if (p.injured || p.hp<50) ps -= 8;
+      if (p.idx === sacrificeSeat) ps = Math.max(76, Math.min(92, ps + 6));
+      else if (p.injured || p.hp<50) ps -= 8;
       ps = Math.max(0, Math.min(100, ps));
       return { idx:p.idx, ps, passed: cleared && ps>=60, pts:0, cr:0, mvp:false, note:'' };
     });
@@ -1180,7 +1529,8 @@ const Exam = {
     }
     results.forEach(r => {
       const p = G.players[r.idx];
-      if (!p.alive) { p.alive=true; p.hp=60; return; }
+      if (!p.alive && r.idx !== sacrificeSeat) { p.alive=true; p.hp=60; return; }
+      if (r.idx === sacrificeSeat) { p.alive=true; p.hp=55; }
       if (r.passed) {
         if (isBail) {
           r.pts = Math.min(4, 2 + Math.min(2, p.feats)); r.cr = 1;
@@ -1190,7 +1540,7 @@ const Exam = {
           r.pts=Math.min(20,pB+eff+rB+fB); r.cr=book.cr;
           p.credits+=r.cr; p.points+=r.pts; p.totalScore+=r.pts;
           if(r.ps>=90) p.maxHp+=5; if(r.mvp){p.certificates+=1;p.mvpCount+=1;}
-          r.note = r.mvp ? 'MVP (+1 Giấy miễn rớt)' : (r.ps>=90?'Hoàn hảo':(r.ps>=75?'Khá':'Đạt'));
+          r.note = r.idx===sacrificeSeat ? 'Công trạng Hy Sinh' : (r.mvp ? 'MVP (+1 Giấy miễn rớt)' : (r.ps>=90?'Hoàn hảo':(r.ps>=75?'Khá':'Đạt')));
         }
       } else {
         if (p.certificates>0){ p.certificates-=1; r.note='TRƯỢT MÔN → Dùng Giấy miễn rớt'; }
@@ -1200,7 +1550,7 @@ const Exam = {
 
     refreshRanks(G);
     G.lastEnding = { bookTitle:`[${book.id}] ${book.title}`, code, summary, results };
-    G.ktxLog.push(`20:00 — Kết thúc [${book.id}] <${book.title}>: ${summary}`);
+    G.ktxLog.push(`20:00 — Kết thúc [${book.id}] (${code}): ${summary}`);
     G.exam = null; SFX.bell();
     Net.sendHostSync(true, false);
     UI.renderAll();
@@ -1208,120 +1558,181 @@ const Exam = {
 };
 
 /* ============================================================================
-   8. HARD PUZZLES (6x6 MATE-IN-2 CHESS, DIAL, ZEBRA WIRES, RADIO, 5x5 FLOOR)
+   8. 10 DIVERSE INTERACTIVE PUZZLE ENGINES
 ============================================================================ */
+const CHESS_BOARDS = {
+  A: [{id:'bk',side:'b',p:'♚',r:0,c:5},{id:'br',side:'b',p:'♜',r:0,c:0},{id:'bp1',side:'b',p:'♟',r:1,c:4},{id:'bp2',side:'b',p:'♟',r:1,c:5},{id:'wq',side:'w',p:'♕',r:2,c:3},{id:'wr',side:'w',p:'♖',r:5,c:3},{id:'wk',side:'w',p:'♔',r:5,c:0}],
+  B: [{id:'bk',side:'b',p:'♚',r:0,c:5},{id:'br',side:'b',p:'♜',r:0,c:4},{id:'bp1',side:'b',p:'♟',r:1,c:3},{id:'bp2',side:'b',p:'♟',r:1,c:5},{id:'wr',side:'w',p:'♖',r:5,c:4},{id:'wq',side:'w',p:'♕',r:2,c:3},{id:'wn',side:'w',p:'♘',r:2,c:2},{id:'wk',side:'w',p:'♔',r:5,c:0}],
+  C: [{id:'bk',side:'b',p:'♚',r:0,c:0},{id:'br',side:'b',p:'♜',r:0,c:5},{id:'bp1',side:'b',p:'♟',r:1,c:0},{id:'bp2',side:'b',p:'♟',r:1,c:1},{id:'wq',side:'w',p:'♕',r:2,c:2},{id:'wr',side:'w',p:'♖',r:5,c:2},{id:'wk',side:'w',p:'♔',r:5,c:5}],
+  D: [{id:'bk',side:'b',p:'♚',r:0,c:5},{id:'br',side:'b',p:'♜',r:0,c:0},{id:'bp1',side:'b',p:'♟',r:1,c:4},{id:'bp2',side:'b',p:'♟',r:1,c:5},{id:'wq',side:'w',p:'♕',r:1,c:3},{id:'wb',side:'w',p:'♗',r:2,c:2},{id:'wn',side:'w',p:'♘',r:2,c:1},{id:'wk',side:'w',p:'♔',r:5,c:0}]
+};
+
 const Puzzles = {
   open(spec) {
     let st = { ...spec };
     if (spec.type==='dial') st.rings=[0,0,0];
     else if (spec.type==='zebra_wires') { st.left=['Đỏ','Xanh','Trắng','Vàng']; st.right=['#1','#2','#3','#4']; st.links={}; st.sel=null; }
     else if (spec.type==='radio') { st.major=100; st.minor=0; }
-    else if (spec.type==='blind_floor') { st.r=4; st.c=0; }
+    else if (spec.type==='blind_floor') { st.r=G.exam.gridSize-1; st.c=0; }
+    else if (spec.type==='lights_3x3') { st.cells=[0,0,0,0,0,0,0,0,0]; }
+    else if (spec.type==='alchemy_mix') { st.picks=[]; }
+    else if (spec.type==='balance_valves') { st.vals=[0,0,0]; }
     else if (spec.type==='chess_mate2') {
-      st = G.exam.chessKind==='A'
-        ? { type:'chess_mate2', kind:'A', step:1, sel:null, pieces:[{id:'bk',side:'b',p:'♚',r:0,c:5},{id:'br',side:'b',p:'♜',r:0,c:0},{id:'bp1',side:'b',p:'♟',r:1,c:4},{id:'bp2',side:'b',p:'♟',r:1,c:5},{id:'wq',side:'w',p:'♕',r:2,c:3},{id:'wr',side:'w',p:'♖',r:5,c:3},{id:'wk',side:'w',p:'♔',r:5,c:0}] }
-        : { type:'chess_mate2', kind:'B', step:1, sel:null, pieces:[{id:'bk',side:'b',p:'♚',r:0,c:5},{id:'br',side:'b',p:'♜',r:0,c:4},{id:'bp0',side:'b',p:'♟',r:0,c:3},{id:'bp1',side:'b',p:'♟',r:1,c:3},{id:'bp2',side:'b',p:'♟',r:1,c:5},{id:'wr',side:'w',p:'♖',r:0,c:2},{id:'wq',side:'w',p:'♕',r:2,c:3},{id:'wn',side:'w',p:'♘',r:2,c:2},{id:'wk',side:'w',p:'♔',r:5,c:0}] };
+      const k = G.exam.chessKind || 'A';
+      st = { ...spec, type:'chess_mate2', kind:k, step:1, sel:null, pieces: CHESS_BOARDS[k].map(x=>({...x})) };
     }
     ACTIVE_STAGE = { kind:'puzzle', st };
     UI.renderInteractiveOnly();
   },
+
+  _completeTarget(target, prose) {
+    G.flags[target] = true; ACTIVE_STAGE = null; G.players[MY_SEAT].feats += 3; SFX.unlock();
+    logMe('prose', prose);
+    Net.sendPlayerUpdate({ [target]:true });
+    UI.renderExplore(); UI.renderMap(); UI.refreshMetaBarsOnly();
+  },
+
   rotRing(i,d){ ACTIVE_STAGE.st.rings[i]=(ACTIVE_STAGE.st.rings[i]+d+8)%8; SFX.click(); UI.renderInteractiveOnly(); },
   checkDial(){
     const st=ACTIVE_STAGE.st; if(!spendTurn()){UI.renderExplore();return;}
     const s=G.exam.dialSol;
-    if(st.rings[0]===s[0]&&st.rings[1]===s[1]&&st.rings[2]===s[2]){
-      G.flags.z1VaultOpen=true; ACTIVE_STAGE=null; G.players[MY_SEAT].feats+=3; SFX.unlock();
-      logMe('prose','Ba vòng đồng khớp vào ngàm. Cánh cửa Phòng Lưu Trữ Kín Tầng 1 hé mở.');
-      Net.sendPlayerUpdate({ z1VaultOpen:true });
-    } else { hurtMe(9,'Ổ đồng kẹt cứng, mũi kim bên trong rỉ hơi lạnh.'); Net.sendPlayerUpdate(); }
-    UI.renderExplore(); UI.renderMap(); UI.refreshMetaBarsOnly();
+    if(st.rings[0]===s[0]&&st.rings[1]===s[1]&&st.rings[2]===s[2]) this._completeTarget(st.target||'z1VaultOpen','Ba vòng ký hiệu khớp vào ngàm. Cánh cửa phòng kín hé mở.');
+    else { hurtMe(9,'Ổ khóa kẹt cứng, luồng lạnh rỉ ra từ khe đồng.'); Net.sendPlayerUpdate(); UI.renderExplore(); }
   },
+
+  adjValve(i,d){ ACTIVE_STAGE.st.vals[i]=Math.max(0,Math.min(9,ACTIVE_STAGE.st.vals[i]+d)); SFX.click(); UI.renderInteractiveOnly(); },
+  checkValves(){
+    const st=ACTIVE_STAGE.st; if(!spendTurn()){UI.renderExplore();return;}
+    const [a,b,c] = G.exam.valveSol;
+    const expC = (st.target==='z4PowerRoomOpen' && G.flags.z2BreakerOn) ? Math.min(9, c+1) : c;
+    if(st.vals[0]===a && st.vals[1]===b && st.vals[2]===expC) {
+      const msg = st.target==='hasZ3Key' ? 'Áp suất cân bằng! Ngăn bí mật bật mở, để lộ chiếc chìa khóa đồng.' : 'Áp suất cân bằng hoàn hảo. Chốt cửa thép bật mở.';
+      this._completeTarget(st.target||'z1VaultOpen', msg);
+    } else { hurtMe(10,'Áp suất lệch ngưỡng — hơi nóng phụt ngược ra ngoài.'); Net.sendPlayerUpdate(); UI.renderExplore(); }
+  },
+
+  toggleLight(idx){
+    const st=ACTIVE_STAGE.st;
+    st.cells[idx] = st.cells[idx] ? 0 : 1;
+    SFX.click(); UI.renderInteractiveOnly();
+  },
+  checkLights(){
+    const st=ACTIVE_STAGE.st; if(!spendTurn()){UI.renderExplore();return;}
+    const tgt = G.exam.lightTarget;
+    if(tgt.every((v,i)=>st.cells[i]===v)) this._completeTarget(st.target||'hasZ3Key','Ma trận đèn khớp hoàn toàn! Ngăn khóa bật mở, để lộ chiếc chìa khóa đồng.');
+    else { hurtMe(10,'Dàn đèn chớp đỏ rồi tắt phụt — sai sơ đồ.'); Net.sendPlayerUpdate(); UI.renderExplore(); }
+  },
+
+  pickReagent(idx){
+    const st=ACTIVE_STAGE.st;
+    if(st.picks.length>=3) return;
+    st.picks.push(idx); SFX.click(); UI.renderInteractiveOnly();
+  },
+  clearReagents(){ ACTIVE_STAGE.st.picks=[]; SFX.click(); UI.renderInteractiveOnly(); },
+  checkAlchemy(){
+    const st=ACTIVE_STAGE.st; if(!spendTurn()){UI.renderExplore();return;}
+    const s = G.exam.alchemySol;
+    if(!G.flags.z2BreakerOn) {
+      hurtMe(13,'Cầu dao phụ ở Tầng 2 chưa BẬT — hỗn hợp sôi trào ngược!');
+      st.picks=[]; Net.sendPlayerUpdate(); UI.renderExplore(); return;
+    }
+    if(st.picks.length===3 && st.picks[0]===s[0] && st.picks[1]===s[1] && st.picks[2]===s[2]) {
+      this._completeTarget(st.target||'z4PowerRoomOpen','Hỗn hợp ổn định và phát sáng dịu. Chốt cửa vào phòng nguồn Tầng 4 vừa bật mở.');
+    } else {
+      hurtMe(11,'Sai trình tự pha chế — khói cay bốc mù mịt.'); st.picks=[];
+      Net.sendPlayerUpdate(); UI.renderExplore();
+    }
+  },
+
   clickChess(r,c){
     const st=ACTIVE_STAGE.st, hit=st.pieces.find(x=>x.r===r&&x.c===c);
     if(!st.sel){ if(hit&&hit.side==='w'){st.sel=hit.id; SFX.click(); UI.renderInteractiveOnly();} return; }
     const pc=st.pieces.find(x=>x.id===st.sel); st.sel=null;
     if(!pc||(pc.r===r&&pc.c===c)){ UI.renderInteractiveOnly(); return; }
     if(!spendTurn()){ UI.renderExplore(); return; }
+
     if(st.kind==='A'){
       if(st.step===1&&pc.id==='wq'&&r===0&&c===3){ st.pieces=st.pieces.filter(x=>x.id!=='wq'); const br=st.pieces.find(x=>x.id==='br'); br.r=0; br.c=3; st.step=2; SFX.click(); logMe('prose','1. ♕d6+! Xe Đen buộc ăn Hậu (1... ♜×d6). Còn 1 nước chiếu hết.'); Net.sendPlayerUpdate(); UI.renderExplore(); return; }
-      if(st.step===2&&pc.id==='wr'&&r===0&&c===3){ this._chessWin(); return; }
-    } else {
+      if(st.step===2&&pc.id==='wr'&&r===0&&c===3){ this._completeTarget('hasZ3Key','Chiếu hết! Ngăn bí mật dưới chân bàn cờ bật mở — bên trong là chiếc chìa khóa đồng.'); return; }
+    } else if(st.kind==='B'){
       if(st.step===1&&pc.id==='wr'&&r===0&&c===4){ st.pieces=st.pieces.filter(x=>x.id!=='wr'&&x.id!=='br'); const bk=st.pieces.find(x=>x.id==='bk'); bk.r=0; bk.c=4; st.step=2; SFX.click(); logMe('prose','1. ♖×e6+! Vua Đen buộc ăn Xe (1... ♚×e6). Còn 1 nước chiếu hết.'); Net.sendPlayerUpdate(); UI.renderExplore(); return; }
-      if(st.step===2&&pc.id==='wq'&&r===1&&c===4){ this._chessWin(); return; }
+      if(st.step===2&&pc.id==='wq'&&r===1&&c===4){ this._completeTarget('hasZ3Key','Chiếu hết! Ngăn bí mật dưới chân bàn cờ bật mở — bên trong là chiếc chìa khóa đồng.'); return; }
+    } else if(st.kind==='C'){
+      if(st.step===1&&pc.id==='wq'&&r===0&&c===2){ st.pieces=st.pieces.filter(x=>x.id!=='wq'); const br=st.pieces.find(x=>x.id==='br'); br.r=0; br.c=2; st.step=2; SFX.click(); logMe('prose','1. ♕c6+! Xe Đen buộc ăn Hậu (1... ♜×c6). Còn 1 nước chiếu hết.'); Net.sendPlayerUpdate(); UI.renderExplore(); return; }
+      if(st.step===2&&pc.id==='wr'&&r===0&&c===2){ this._completeTarget('hasZ3Key','Chiếu hết! Ngăn bí mật dưới chân bàn cờ bật mở — bên trong là chiếc chìa khóa đồng.'); return; }
+    } else if(st.kind==='D'){
+      if(st.step===1&&pc.id==='wq'&&r===0&&c===4){ st.pieces=st.pieces.filter(x=>x.id!=='wq'); const br=st.pieces.find(x=>x.id==='br'); br.r=0; br.c=4; st.step=2; SFX.click(); logMe('prose','1. ♕e6+! Được Tượng bảo vệ — Xe Đen buộc ăn Hậu (1... ♜×e6). Còn 1 nước chiếu hết thắt cổ!'); Net.sendPlayerUpdate(); UI.renderExplore(); return; }
+      if(st.step===2&&pc.id==='wn'&&r===1&&c===3){ this._completeTarget('hasZ3Key','Chiếu hết thắt cổ (Smothered Mate)! Ngăn bí mật dưới bàn cờ bật mở — bên trong là chiếc chìa khóa đồng.'); return; }
     }
     hurtMe(12,'Nước đi sai — quân Đen phản công, bàn cờ tự đặt lại.');
-    Net.sendPlayerUpdate(); this.open({ type:'chess_mate2' }); UI.renderExplore();
+    Net.sendPlayerUpdate(); this.open({ type:'chess_mate2', target:'hasZ3Key' }); UI.renderExplore();
   },
-  _chessWin(){
-    G.flags.hasChessKey=true; ACTIVE_STAGE=null; G.players[MY_SEAT].feats+=4; SFX.unlock();
-    logMe('prose','Chiếu hết! Ngăn bí mật dưới chân bàn cờ bật mở — bên trong là chiếc chìa khóa đồng.');
-    Net.sendPlayerUpdate({ hasChessKey:true }); UI.renderExplore(); UI.refreshMetaBarsOnly();
-  },
+
   wireLeft(i){ ACTIVE_STAGE.st.sel=i; SFX.click(); UI.renderInteractiveOnly(); },
   wireRight(j){ const st=ACTIVE_STAGE.st; if(st.sel===null) return; st.links[st.sel]=j; st.sel=null; SFX.click(); UI.renderInteractiveOnly(); },
   checkZebraWires(){
     const st=ACTIVE_STAGE.st; if(!spendTurn()){UI.renderExplore();return;}
     const sol = G.flags.z2BreakerOn ? {0:1,1:3,2:2,3:0} : {0:0,1:2,2:1,3:3};
-    if([0,1,2,3].every(i=>st.links[i]===sol[i])){
-      G.flags.z4PowerRoomOpen=true; ACTIVE_STAGE=null; G.players[MY_SEAT].feats+=3; SFX.unlock();
-      logMe('prose','Mạch điện thông suốt. Chốt cửa thép vào Trạm Nguồn Chính Tầng 4 vừa bật mở.');
-      Net.sendPlayerUpdate({ z4PowerRoomOpen:true });
-    } else { hurtMe(G.players[MY_SEAT].item.eff==='wire'?4:11,'Đấu sai cực dây — tia lửa điện bắn ngược.'); st.links={}; Net.sendPlayerUpdate(); }
-    UI.renderExplore(); UI.renderMap(); UI.refreshMetaBarsOnly();
+    if([0,1,2,3].every(i=>st.links[i]===sol[i])) this._completeTarget(st.target||'z4PowerRoomOpen','Mạch điện thông suốt. Chốt cửa thép vào phòng nguồn Tầng 4 vừa bật mở.');
+    else { hurtMe(G.players[MY_SEAT].item.eff==='wire'?4:11,'Đấu sai cực dây — tia lửa điện bắn ngược.'); st.links={}; Net.sendPlayerUpdate(); UI.renderExplore(); }
   },
+
   tuneRadio(dm,dn){ const st=ACTIVE_STAGE.st; st.major=Math.max(88,Math.min(110,st.major+dm)); st.minor=(st.minor+dn+10)%10; SFX.click(); UI.renderInteractiveOnly(); },
   lockRadio(){
     const st=ACTIVE_STAGE.st; if(!spendTurn()){UI.renderExplore();return;}
     const f=`${st.major}.${st.minor}`;
     if(f===G.exam.freq){
       ACTIVE_STAGE=null; G.players[MY_SEAT].feats+=3; SFX.unlock();
-      const note=`Băng ghi âm ${f} MHz: “Ghi nhớ 4 chữ số năm ${G.exam.pastYear} — ghép sau từ ẩn trong 4 dòng thơ Tầng 2.”`;
+      const note=`Tín hiệu ${f} MHz: “Ghi nhớ 4 chữ số năm ${G.exam.pastYear} — ghép sau từ khóa 4 chữ giải được ở Tầng 2.”`;
       logMe('doc',note); addNote('z4_rad',`Tín hiệu ${f} MHz`,note);
     } else if(f==='108.4') hurtMe(18,'Tần số 108.4 MHz phát tiếng rít siêu âm xé tai!');
     else hurtMe(6,`Tần số ${f} MHz chỉ có nhiễu trắng.`);
     Net.sendPlayerUpdate(); UI.renderExplore(); UI.renderBag(); UI.refreshMetaBarsOnly();
   },
-  submitIbAcrostic(val){
+
+  submitKeyword(val){
     const ans=String(val||'').trim().toUpperCase(); if(!ans) return;
     if(!spendTurn()){UI.renderExplore();return;}
-    if(ans==='FOUR'||ans==='IV'){
-      ACTIVE_STAGE=null; G.players[MY_SEAT].feats+=3; G.flags.ibSolved=true; SFX.unlock();
-      const note=`Tấm thẻ sau khung tranh: “Mật mã đồng bộ 4 tầng = FOUR + [4 chữ số năm biến cố].”`;
-      logMe('doc',note); addNote('z2_ib','Thẻ sau khung tranh (Tầng 2)',note);
-      Net.sendPlayerUpdate({ ibSolved:true });
-    } else { hurtMe(10,'Khung gỗ rít lên lạnh buốt.'); Net.sendPlayerUpdate(); }
+    if(ans===G.exam.keyword){
+      ACTIVE_STAGE=null; G.players[MY_SEAT].feats+=3; G.flags.cipherSolved=true; SFX.unlock();
+      const note=`Tấm thẻ lộ ra: “Mật mã đồng bộ 4 tầng = ${G.exam.keyword} + [4 chữ số năm biến cố].”`;
+      logMe('doc',note); addNote('z2_kw','Từ khóa Tầng 2',note);
+      Net.sendPlayerUpdate({ cipherSolved:true });
+    } else { hurtMe(10,'Cơ quan rít lên lạnh buốt — sai từ khóa.'); Net.sendPlayerUpdate(); }
     UI.renderExplore(); UI.renderBag(); UI.refreshMetaBarsOnly();
   },
+
   stepFloor(dr,dc){
-    const st=ACTIVE_STAGE.st, nr=st.r+dr, nc=st.c+dc;
-    if(nr<0||nr>4||nc<0||nc>4) return;
+    const st=ACTIVE_STAGE.st, N=G.exam.gridSize, nr=st.r+dr, nc=st.c+dc;
+    if(nr<0||nr>=N||nc<0||nc>=N) return;
     if(!spendTurn()){UI.renderExplore();return;}
     if(G.exam.trapGrid[nr][nc]===1){
-      hurtMe(18,`Phiến đá (${'ABCDE'[nc]}${5-nr}) sụt rỗng dưới chân! Bạn giật lùi về vạch xuất phát.`);
-      st.r=4; st.c=0; Net.sendPlayerUpdate(); UI.renderExplore(); return;
+      hurtMe(18,`Ô (${'ABCDEF'[nc]}${N-nr}) sụt rỗng dưới chân! Bạn giật lùi về vạch xuất phát.`);
+      st.r=N-1; st.c=0; Net.sendPlayerUpdate(); UI.renderExplore(); return;
     }
     st.r=nr; st.c=nc; SFX.click();
-    if(nr===0&&nc===4){
+    if(nr===0&&nc===N-1){
       G.flags.z3FloorDone=true;
       const rf=!!(G.flags.z3FloorDone&&G.flags.z4MasterPower);
       if(rf) G.flags.readyFinal=true;
       ACTIVE_STAGE=null; G.players[MY_SEAT].feats+=4; SFX.unlock();
-      logMe('prose','Bạn qua được sàn đá 5×5 và gạt bệ công tắc đá!');
+      logMe('prose',`Bạn vượt qua mặt sàn ${N}×${N} và gạt bệ công tắc đồng bộ!`);
       Net.sendPlayerUpdate(rf?{z3FloorDone:true,readyFinal:true}:{z3FloorDone:true});
       UI.renderExplore(); UI.refreshMetaBarsOnly(); return;
     }
     Net.sendPlayerUpdate(); UI.renderInteractiveOnly(); UI.refreshMetaBarsOnly();
   },
+
   submitFinalCode(val){
     const ans=String(val||'').trim().toUpperCase().replace(/\s+/g,''); if(!ans) return;
     if(!spendTurn()){UI.renderExplore();return;}
-    const exp='FOUR'+G.exam.pastYear;
-    if(ans===exp||ans===G.exam.pastYear){
+    const exp = G.exam.keyword + G.exam.pastYear;
+    if(ans===exp || ans===G.exam.pastYear){
       ACTIVE_STAGE=null;
-      const deep=ans===exp&&(G.flags.metHidden||G.flags.ibSolved);
+      const deep = ans===exp && (G.flags.metHidden || G.flags.cipherSolved);
       Exam.finish(deep?'TRUE_END':'CLEAN_END',
-        deep ? `Mật mã [${exp}] đồng bộ cả 4 tầng không gian. Tiếng chuông tan ca vang lên, cánh cửa về khu ký túc xá mở toang.` : `Mật mã năm ${G.exam.pastYear} mở lối rút lui khỏi 4 tầng.`,
-        deep?96:84, true);
+        deep ? `Mật mã [${exp}] đồng bộ trọn vẹn cả 4 tầng ${G.exam.place}. Chuông tan ca vang lên, cánh cửa về KTX mở toang.` : `Mật mã năm ${G.exam.pastYear} mở lối rút lui khỏi ${G.exam.place}.`,
+        deep?96:83, true);
     } else { hurtMe(14,`Mật mã [${ans}] bị từ chối.`); Net.sendPlayerUpdate(); UI.renderExplore(); }
   }
 };
@@ -1333,26 +1744,32 @@ const App = {
   switchSeat(i){ if(!G||i===MY_SEAT||Net.mode==='ws') return; ACTIVE_STAGE=null; MY_SEAT=i; if(WHISPER_TO===MY_SEAT)WHISPER_TO='all'; UI.renderAll(); },
   showDeath(vKey, prose, p){
     const v=DEATH_VARIANTS[vKey]||DEATH_VARIANTS.DEAD, ov=document.getElementById('death-overlay');
-    ov.style.background=v.bg; ov.style.color=v.color;
-    document.getElementById('death-kicker').textContent=v.kicker;
-    document.getElementById('death-headline').textContent=v.headline;
-    document.getElementById('death-prose').textContent=prose;
-    document.getElementById('death-meta').textContent=`${p.alias} (${p.roomId})`;
-    ov.classList.remove('hidden');
+    ov.style.background=v.bg; ov.classList.remove('hidden');
+    ov.innerHTML=`<div class="max-w-lg space-y-5">
+      <div class="mono text-xs tracking-[0.28em]" style="color:${v.color}">${v.kicker}</div>
+      <div class="death-title" style="color:${v.color}">${v.headline}</div>
+      <div class="text-base text-[#f3ece0]">${prose}</div>
+      <div class="mono text-xs text-[#9fa6c2]">${p.alias} • ${p.realName}</div>
+      <button onclick="document.getElementById('death-overlay').classList.add('hidden')" class="px-6 py-3 rounded-2xl bg-[#1a1d2b] border-2 border-[#454b6b] text-sm font-bold cursor-pointer">Đóng màn hình</button>
+    </div>`;
   },
-  closeDeath(){ document.getElementById('death-overlay').classList.add('hidden'); UI.renderExplore(); },
-  confirmReset(){ if(confirm('Về màn hình khởi tạo?')){ Net.disconnect(); G=null; ACTIVE_STAGE=null; UI.renderAll(); } },
+  setWhisperTarget(v){ WHISPER_TO = v==='all' ? 'all' : parseInt(v); },
   sendChat(){
-    const inp=document.getElementById('chat-input'), txt=inp?.value?.trim();
-    if(!txt || !G.players[MY_SEAT].alive) return;
-    inp.value='';
+    const inp=document.getElementById('chat-input'), txt=inp?.value.trim(); if(!txt||!G) return;
+    inp.value=''; SFX.click();
     Net.sendChat({ time:nowClock(), fromIdx:MY_SEAT, to:WHISPER_TO, text:txt });
   },
-  shareNote(k){
-    const me=G.players[MY_SEAT]; if(!me.alive) return;
-    const c=me.clues.find(x=>x.key===k); if(!c) return;
-    Net.sendChat({ time:nowClock(), fromIdx:MY_SEAT, to:WHISPER_TO, text:`[${c.title}]: ${c.detail}` });
-    UI.setSideTab('chat'); UI.setMobileTab('chat');
+  shareNote(key){
+    const me=G.players[MY_SEAT], c=me.clues.find(x=>x.key===key); if(!c) return;
+    Net.sendChat({ time:nowClock(), fromIdx:MY_SEAT, to:WHISPER_TO, text:`[${c.title}]\n${c.detail}` });
+    UI.setMobileTab('chat');
+  },
+  reset(){
+    Net.disconnect(); G=null; ACTIVE_STAGE=null; HOST_ROLLED=false; HOST_ITEM=null; B1.localGame=null;
+    const btn=document.getElementById('btn-host-roll');
+    if(btn){ btn.textContent='🎲 Bốc (1 lần)'; btn.disabled=false; btn.classList.remove('opacity-50'); }
+    document.getElementById('host-item-label').textContent='Chưa bốc';
+    UI.renderAll();
   }
 };
 
@@ -1360,63 +1777,53 @@ const UI = {
   mobileTab: 'explore',
   sideTab: 'chat',
 
-  setWhisper(v){ WHISPER_TO = v==='all' ? 'all' : parseInt(v); },
-
-  setChatUnread(show){
-    const d = document.getElementById('chat-unread-dot');
-    if (d) d.classList.toggle('hidden', !show);
+  setMobileTab(t) {
+    this.mobileTab = t;
+    if (t === 'chat') this.setChatUnread(false);
+    this.applyTabVisibility();
+    if (t === 'chat') { const l=document.getElementById('chat-messages'); if(l) l.scrollTop=l.scrollHeight; }
   },
-
-  setMobileTab(tab) {
-    this.mobileTab = tab;
-    if (tab === 'chat') this.setChatUnread(false);
+  setDesktopSide(t) {
+    this.sideTab = t;
+    if (t === 'chat') this.setChatUnread(false);
     this.applyTabVisibility();
   },
-
-  setSideTab(tab) {
-    this.sideTab = tab;
-    if (tab === 'chat') this.setChatUnread(false);
-    this.applyTabVisibility();
+  setChatUnread(flag) {
+    document.getElementById('dot-mob-chat')?.classList.toggle('hidden', !flag);
+    document.getElementById('dot-desk-chat')?.classList.toggle('hidden', !flag);
   },
 
   applyTabVisibility() {
-    if (!G) return;
-    const isDesktop = typeof window!=='undefined' && window.innerWidth >= 1024;
-    const ve = document.getElementById('view-explore');
-    const vm = document.getElementById('view-map');
-    const sc = document.getElementById('side-column');
-    const pChat = document.getElementById('pane-chat');
-    const pBag = document.getElementById('pane-bag');
-    const pDMap = document.getElementById('pane-desk-map');
-    const pMore = document.getElementById('pane-more');
+    const isDesk = window.innerWidth >= 1024;
+    const col1 = document.getElementById('col-primary'), col2 = document.getElementById('col-secondary');
+    const vExp = document.getElementById('view-explore'), vMap = document.getElementById('view-map');
+    const pChat = document.getElementById('pane-chat'), pBag = document.getElementById('pane-bag');
+    const pDMap = document.getElementById('pane-desk-map'), pMore = document.getElementById('pane-more');
 
-    if (isDesktop) {
-      ve.classList.remove('hidden');
-      vm.classList.add('hidden');
-      sc.classList.remove('hidden');
+    if (isDesk) {
+      col1.classList.remove('hidden'); col2.classList.remove('hidden');
+      vExp.classList.remove('hidden'); vMap.classList.add('hidden');
       pChat.classList.toggle('hidden', this.sideTab !== 'chat');
       pBag.classList.toggle('hidden', this.sideTab !== 'bag');
       pDMap.classList.toggle('hidden', this.sideTab !== 'map');
       pMore.classList.toggle('hidden', this.sideTab !== 'more');
+      ['chat','bag','map','more'].forEach(k => {
+        const b = document.getElementById('dtab-'+k);
+        if (b) b.className = 'py-2 rounded-xl text-xs font-bold cursor-pointer relative ' + (this.sideTab===k ? 'bg-[#b93845] text-white' : 'bg-[#222638] text-[#9fa6c2]');
+      });
     } else {
-      const showSide = ['chat','bag','more'].includes(this.mobileTab);
-      ve.classList.toggle('hidden', this.mobileTab !== 'explore');
-      vm.classList.toggle('hidden', this.mobileTab !== 'map');
-      sc.classList.toggle('hidden', !showSide);
+      const inCol1 = this.mobileTab === 'explore' || this.mobileTab === 'map';
+      col1.classList.toggle('hidden', !inCol1); col2.classList.toggle('hidden', inCol1);
+      vExp.classList.toggle('hidden', this.mobileTab !== 'explore');
+      vMap.classList.toggle('hidden', this.mobileTab !== 'map');
       pChat.classList.toggle('hidden', this.mobileTab !== 'chat');
       pBag.classList.toggle('hidden', this.mobileTab !== 'bag');
       pDMap.classList.add('hidden');
       pMore.classList.toggle('hidden', this.mobileTab !== 'more');
+      ['explore','map','chat','bag','more'].forEach(k => {
+        document.getElementById('mtab-'+k)?.classList.toggle('active', this.mobileTab === k);
+      });
     }
-
-    ['chat','bag','map','more'].forEach(t => {
-      const b = document.getElementById('dtab-'+t);
-      if (b) b.className = 'py-2 rounded-xl cursor-pointer ' + (this.sideTab===t ? 'bg-[#b93845] text-white' : 'bg-[#23273a] text-[#9fa6c2]');
-    });
-    ['explore','map','chat','bag','more'].forEach(t => {
-      const b = document.getElementById('mtab-'+t);
-      if (b) b.className = 'relative py-2 rounded-xl flex flex-col items-center gap-0.5 cursor-pointer ' + (this.mobileTab===t ? 'bg-[#2a1c26] text-[#ebb05b]' : 'text-[#9fa6c2]');
-    });
   },
 
   renderAll() {
@@ -1445,7 +1852,7 @@ const UI = {
     document.getElementById('hdr-title').textContent = `Ngày ${G.day} (${WEEKDAYS[G.weekdayIdx]}) • ${G.timeStr}`;
     document.getElementById('hdr-sub').textContent = G.layer==='KTX'
       ? `${me.alias} (${me.roomId}) • KM ${me.hp}/${me.maxHp} • ${me.credits}HP ${me.points}đ`
-      : `${me.alias} • ${me.zones.map(zoneName).join('+')} • Lượt ${me.turnsUsed}/${me.maxTurns} • KM ${me.hp}`;
+      : `${me.alias} • Bậc ${G.exam.tier} • ${me.zones.map(zoneName).join('+')} • Lượt ${me.turnsUsed}/${me.maxTurns}`;
 
     const pov = document.getElementById('hdr-pov-bar');
     if (Net.mode === 'ws') {
@@ -1457,7 +1864,6 @@ const UI = {
   },
 
   refreshFlagsWithoutFlicker() {
-    // Only re-render action button list & map lock status — NEVER touch open puzzle or chat input!
     this.renderMap();
     const actMount = document.getElementById('exam-actions-mount');
     if (actMount && G.layer === 'EXAM') {
@@ -1473,7 +1879,6 @@ const UI = {
     const mount = document.getElementById('view-explore'), me = G.players[MY_SEAT];
     if (!G || !me) return;
 
-    // Guest hasn't rolled their own 22:00 item yet!
     const guestRollCard = !me.itemRolled ? `
       <div class="uo-card p-4 border-[#ebb05b] flex flex-wrap items-center justify-between gap-3">
         <div><div class="text-xs text-[#ebb05b] uppercase font-bold">Vật phẩm 22:00 của riêng bạn</div><div class="text-sm text-[#9fa6c2]">Chỉ bạn mới thấy món đồ mình bốc.</div></div>
@@ -1485,85 +1890,95 @@ const UI = {
       if (G.offeredBooks.length > 0) {
         const books = G.offeredBooks.map(id => FIFTY_BOOKS.find(b=>b.id===id)).filter(Boolean);
         mount.innerHTML = `${guestRollCard}
-          ${svgRoomIllustration('KTX', `08:00 • Đề Thi Hằng Ngày (3 / 50 Quyển)`)}
+          ${svgRoomIllustration('KTX', `08:00 • Đề Thi Hằng Ngày (3 / 50 Quyển • Bậc ${computeTier(G.elapsedExams,'C')})`, 'KTX')}
           <div class="uo-card p-4 sm:p-5 space-y-4">
-            <div class="flex justify-between items-center gap-2">
-              <h3 class="text-lg font-bold text-[#ebb05b]">Chọn 1 trong 3 Học Phần</h3>
-              <span class="text-xs mono px-2.5 py-1 rounded-xl bg-[#23273a] text-[#9fa6c2]">${isHost ? '👑 Bạn là Chủ phòng' : '🔒 Chủ phòng (#1) chọn'}</span>
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="text-xl font-extrabold text-[#ebb05b]">Chọn 1 trong 3 Học Phần</h2>
+              <span class="mono text-xs px-2.5 py-1 rounded-xl bg-[#252940] text-[#9fa6c2]">${isHost ? '👑 Quyền Chủ phòng' : '🔒 Chủ phòng (#1) chọn'}</span>
             </div>
             <div class="space-y-3">
               ${books.map((b,i) => `
                 <button ${isHost ? `onclick="KTX.enterBook('${b.id}')"` : 'disabled'} class="w-full uo-btn flex flex-col gap-1.5 ${isHost?'':'opacity-75 cursor-not-allowed'}">
-                  <div class="flex justify-between items-center text-xs mono text-[#ebb05b]">
-                    <span>Quyển ${['A','B','C'][i]} • [${b.id}]</span>
-                    <span>${me.hasAppraise ? `Cấp ${b.grade} (+${b.cr} HP)` : 'Cấp ẩn'}</span>
+                  <div class="flex justify-between items-center w-full text-xs mono text-[#ebb05b]">
+                    <span>Quyển ${['A','B','C'][i]} • [${b.id}] • ${ARCHETYPES[b.arch].label}</span>
+                    <span>${me.hasAppraise ? `Cấp ${b.grade} • ${b.cr}HP` : 'Cấp ẩn'}</span>
                   </div>
-                  <div class="text-base font-bold text-[#f3ece0]">&lt;${b.title}&gt;</div>
-                  <div class="text-sm font-normal text-[#9fa6c2]">${b.intro}</div>
+                  <div class="text-base sm:text-lg font-bold text-[#f3ece0]">&lt;${b.title}&gt;</div>
+                  <div class="text-sm text-[#a6adc8] font-normal">${b.intro}</div>
                 </button>`).join('')}
             </div>
-            ${!isHost ? `<div class="text-sm text-center text-[#ebb05b] py-1">Đang chờ Chủ phòng (#1) chốt quyển thi...</div>` : ''}
+            ${!isHost ? `<div class="text-center text-sm text-[#ebb05b] pt-1">Đang chờ Chủ phòng (#1) chốt quyển thi...</div>` : ''}
           </div>`;
         return;
       }
 
       if (KTX_VIEW === 'b1') {
-        const b = B1.localGame, cHtml = (c,h)=>h?`<div class="playing-card card-back">?</div>`:`<div class="playing-card card-face ${c.red?'text-red-600':'text-zinc-900'}">${c.lbl}</div>`;
+        const bj = B1.localGame;
         mount.innerHTML = `${guestRollCard}
-          <div class="b1-felt p-4 sm:p-5 space-y-4">
-            <div class="flex justify-between items-center border-b border-[#245c46] pb-3">
-              <div><div class="mono text-xs text-[#5ec9a7]">TẦNG HẦM B1</div><h3 class="text-lg font-bold">Khu Giải Trí</h3></div>
-              <button onclick="KTX.openView('room')" class="px-3.5 py-2 rounded-xl bg-black/40 text-sm font-bold text-white cursor-pointer">Về phòng</button>
+          ${svgRoomIllustration('KTX', 'Tầng Hầm B1 • Khu Giải Trí KTX', 'KTX')}
+          <div class="uo-card p-4 sm:p-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <h2 class="text-lg font-bold text-[#ebb05b]">Sòng Xì Dách & Máy Gắp Thú</h2>
+              <button onclick="KTX.openView('room')" class="px-3.5 py-2 rounded-xl bg-[#23273a] border border-[#3a405e] text-sm font-semibold cursor-pointer">← Về Phòng</button>
             </div>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-              <button onclick="B1.startBJ('points',5)" class="py-3 rounded-xl bg-[#1f5e45] text-white text-sm font-bold cursor-pointer">Blackjack (5 ĐTL)</button>
-              <button onclick="B1.startBJ('credits',1)" class="py-3 rounded-xl bg-[#992b36] text-white text-sm font-bold cursor-pointer">Cược 1 Học phần</button>
-              <button onclick="B1.claw()" class="py-3 rounded-xl bg-[#252a3d] text-white text-sm font-bold cursor-pointer">Máy Gắp Thú (2đ)</button>
+            <div class="rounded-2xl bg-[#121420] border-2 border-[#2d3249] p-4 space-y-3">
+              <div class="text-sm font-bold">Xì Dách (Điểm hiện có: <span class="text-[#ebb05b] mono">${me.points} ĐTL</span>)</div>
+              ${!bj ? `<div class="grid grid-cols-2 gap-2.5"><button onclick="B1.startBJ(2)" class="uo-btn text-center">Cược 2đ</button><button onclick="B1.startBJ(5)" class="uo-btn text-center">Cược 5đ</button></div>`
+              : `<div class="space-y-2 text-base mono">
+                  <div>Bạn (${B1.sum(bj.p)}): ${bj.p.map(c=>`[${c.r}]`).join(' ')}</div>
+                  <div>Nhà cái (${bj.done?B1.sum(bj.d):'?'}): ${bj.done?bj.d.map(c=>`[${c.r}]`).join(' '):`[${bj.d[0].r}] [?]`}</div>
+                  ${bj.msg?`<div class="text-[#ebb05b] font-bold">${bj.msg}</div>`:''}
+                </div>
+                <div class="grid grid-cols-2 gap-2.5">
+                  ${!bj.done ? `<button onclick="B1.hit()" class="uo-btn text-center">Rút bài</button><button onclick="B1.stand()" class="uo-btn uo-btn-primary">Dằn bài</button>`
+                  : `<button onclick="B1.localGame=null;UI.renderExplore()" class="col-span-2 uo-btn text-center">Chơi ván mới</button>`}
+                </div>`}
             </div>
-            ${b && b.type==='bj' ? `<div class="grid grid-cols-2 gap-3">
-              <div class="rounded-xl bg-black/35 p-3 space-y-2"><div class="text-xs mono">Nhà cái (${b.rev?bjVal(b.d):bjVal([b.d[1]])+'+?'})</div><div class="flex gap-1.5 flex-wrap">${b.d.map((c,i)=>cHtml(c,!b.rev&&i===0)).join('')}</div></div>
-              <div class="rounded-xl bg-black/45 p-3 space-y-2 border border-[#ebb05b]/40"><div class="text-xs mono text-[#ebb05b]">Bạn (${bjVal(b.p)})</div><div class="flex gap-1.5 flex-wrap">${b.p.map(c=>cHtml(c,false)).join('')}</div></div>
-            </div>
-            ${!b.done?`<div class="grid grid-cols-2 gap-2"><button onclick="B1.hit()" class="py-3 rounded-xl bg-[#1f5e45] text-white font-bold cursor-pointer">Rút bài</button><button onclick="B1.stand()" class="py-3 rounded-xl bg-[#b87a24] text-white font-bold cursor-pointer">Dằn bài</button></div>`:`<div class="rounded-xl bg-black/50 p-3 text-sm font-bold text-[#ebb05b]">${b.msg}</div>`}`
-            : (b && b.type==='claw' ? `<div class="rounded-xl bg-black/50 p-3 text-sm text-[#ebb05b]">${b.msg}</div>` : '')}
+            <button onclick="B1.claw()" class="w-full uo-btn flex justify-between items-center"><span>🧸 Máy Gắp Thú (Cơ hội trúng Băng gạc)</span><span class="mono text-[#ebb05b]">-3 ĐTL</span></button>
           </div>`;
         return;
       }
 
-      mount.innerHTML = `${guestRollCard}
-        ${svgRoomIllustration('KTX', `Phòng Đơn ${me.roomId} • Khu Ký Túc Xá`)}
+      const endBanner = G.lastEnding ? `
+        <div class="uo-card p-4 border-[#ebb05b] space-y-2.5">
+          <div class="text-xs mono uppercase text-[#ebb05b] font-bold">Tổng kết: ${G.lastEnding.bookTitle} • [${G.lastEnding.code}]</div>
+          <div class="text-sm sm:text-base text-[#f3ece0]">${G.lastEnding.summary}</div>
+          <div class="space-y-1.5 pt-1 border-t border-[#2d3249]">
+            ${G.lastEnding.results.map(r => `<div class="flex justify-between text-xs sm:text-sm mono"><span>${G.players[r.idx].alias}</span><span class="${r.passed?'text-[#5ec9a7]':'text-[#df5360]'}">${r.ps}/100 • +${r.pts}đ • ${r.note}</span></div>`).join('')}
+          </div>
+        </div>` : '';
+
+      mount.innerHTML = `${guestRollCard}${endBanner}
+        ${svgRoomIllustration('KTX', `Phòng Đơn ${me.roomId} • Độ khó tiếp theo: Bậc ${computeTier(G.elapsedExams,'C')}`, 'KTX')}
         <div class="uo-card p-4 sm:p-5 space-y-4">
-          ${G.lastEnding ? `<div class="uo-doc space-y-2">
-            <div class="font-bold text-[#ebb05b]">${G.lastEnding.bookTitle}</div>
-            <div>${G.lastEnding.summary}</div>
-            <div class="space-y-1.5 pt-1 text-sm mono">
-              ${G.lastEnding.results.map(r=>`<div class="flex justify-between gap-2 bg-black/25 px-2.5 py-1.5 rounded-lg"><span>${G.players[r.idx].alias}</span><span class="${r.passed?'text-[#5ec9a7]':'text-[#df5360]'}">${r.ps}/100 • +${r.cr}HP +${r.pts}đ • ${r.note}</span></div>`).join('')}
-            </div>
-          </div>` : ''}
-          <div class="space-y-2.5 max-h-[210px] overflow-y-auto">
-            ${G.ktxLog.slice(-8).map(t => `<div class="uo-bubble">${t}</div>`).join('')}
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <h2 class="text-lg sm:text-xl font-extrabold text-[#f3ece0]">Phòng Đơn ${me.roomId}</h2>
+            <span class="mono text-xs px-2.5 py-1 rounded-xl bg-[#252940] text-[#ebb05b]">Đã qua ${G.completedBooks.length}/50 Quyển</span>
+          </div>
+          <div class="space-y-2 max-h-[210px] overflow-y-auto">
+            ${G.ktxLog.slice(-6).map(l => `<div class="uo-bubble text-sm">${l}</div>`).join('')}
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             ${isHost
               ? `<button onclick="KTX.sleepTo0800()" class="uo-btn uo-btn-primary">👑 Nghỉ tới 08:00 (Mở 3 Quyển)</button>`
-              : `<div class="uo-btn opacity-75 text-center cursor-default">🔒 Chờ Chủ phòng (#1) mở kỳ thi 08:00</div>`}
+              : `<button disabled class="uo-btn text-center opacity-70">🔒 Chờ Chủ phòng (#1) mở đề 08:00...</button>`}
             <button onclick="KTX.openView('b1')" class="uo-btn text-center">🎲 Xuống Tầng Hầm B1</button>
           </div>
         </div>`;
       return;
     }
 
-    // ================= EXAM LAYER (ILLUSTRATED UNDERWORLD OFFICE STORY STAGE!) =================
+    /* --- EXAM LAYER --- */
     const ex = G.exam, room = ex.rooms[me.room];
     const npcsHere = Object.entries(ex.npcs).filter(([,n]) => n.room===me.room && !n.hidden);
     const availActs = room.actions.filter(a => !a.reqFlag || G.flags[a.reqFlag]);
 
     mount.innerHTML = `
-      ${svgRoomIllustration(room.zone, `[${ex.book.id}] ${room.name}`)}
+      ${svgRoomIllustration(room.zone, `[${ex.book.id} • Bậc ${ex.tier}] ${room.name}`, ex.arch)}
 
       <div class="uo-card p-4 space-y-3.5">
         <div class="flex items-center justify-between gap-2">
-          <span class="mono text-xs font-bold px-2.5 py-1 rounded-xl bg-[#252940] text-[#ebb05b]">${zoneName(room.zone)}</span>
+          <span class="mono text-xs font-bold px-2.5 py-1 rounded-xl bg-[#252940] text-[#ebb05b]">${zoneName(room.zone)} • ${ARCHETYPES[ex.arch].label}</span>
           <span class="mono text-xs font-bold ${me.hp>50?'text-[#5ec9a7]':'text-[#df5360]'}">♥ ${me.hp}/${me.maxHp} • Lượt ${me.turnsUsed}/${me.maxTurns}</span>
         </div>
 
@@ -1572,19 +1987,18 @@ const UI = {
         ${npcsHere.length && me.alive ? `<div class="space-y-2">
           ${npcsHere.map(([nid,n]) => `
             <button onclick="Exam.openNpc('${nid}')" class="w-full uo-btn flex items-center gap-3">
-              ${svgNpcBust(n.color, n.glasses)}
+              ${svgNpcBust(n.color, n.glasses, n.style)}
               <div class="min-w-0">
                 <div class="text-base font-bold text-[#f3ece0]">${n.name}</div>
-                <div class="text-xs text-[#9fa6c2]">Bấm để bắt chuyện</div>
+                <div class="text-xs text-[#9fa6c2]">Bấm để đối thoại</div>
               </div>
             </button>`).join('')}
         </div>` : ''}
 
-        <!-- Story Log Feed -->
         <div id="exam-story-feed" class="space-y-2.5 max-h-[260px] overflow-y-auto pt-2 border-t-2 border-[#2a2f46]">
           ${me.logs.map(l => {
             if (l.type==='doc') return `<div class="uo-doc">${l.text}</div>`;
-            if (l.type==='dialogue') return `<div class="uo-bubble flex items-start gap-3 border-[#474e70]">${l.avatar?svgNpcBust(l.avatar.color,l.avatar.glasses):''}<div class="min-w-0 flex-1">${l.text}</div></div>`;
+            if (l.type==='dialogue') return `<div class="uo-bubble flex items-start gap-3 border-[#474e70]">${l.avatar?svgNpcBust(l.avatar.color,l.avatar.glasses,l.avatar.style):''}<div class="min-w-0 flex-1">${l.text}</div></div>`;
             if (l.type==='danger') return `<div class="rounded-2xl bg-[#36161d] border-2 border-[#df5360]/70 p-3.5 text-[#ffd1d6] text-sm font-medium">${l.text}</div>`;
             if (l.type==='system') return `<div class="text-sm text-[#9fa6c2] px-2">${l.text}</div>`;
             return `<div class="uo-bubble">${l.text}</div>`;
@@ -1592,10 +2006,8 @@ const UI = {
         </div>
       </div>
 
-      <!-- ACTIVE PUZZLE / NPC DIALOGUE PANEL -->
       <div id="interactive-stage" class="${ACTIVE_STAGE && me.alive ? '' : 'hidden'} uo-card p-4 space-y-3 border-[#ebb05b]/70"></div>
 
-      <!-- LARGE MOBILE-FRIENDLY BARE ACTION BUTTONS -->
       <div class="uo-card p-4 space-y-3">
         <div class="flex justify-between items-center gap-2">
           <span class="text-xs uppercase tracking-wider font-bold text-[#9fa6c2]">Tương tác tại đây</span>
@@ -1625,7 +2037,7 @@ const UI = {
       const n = G.exam.npcs[ACTIVE_STAGE.nid];
       panel.innerHTML = `
         <div class="flex justify-between items-center border-b-2 border-[#2a2f46] pb-2.5">
-          <div class="flex items-center gap-2.5">${svgNpcBust(n.color, n.glasses)}<span class="font-bold text-base">${n.name}</span></div>
+          <div class="flex items-center gap-2.5">${svgNpcBust(n.color, n.glasses, n.style)}<span class="font-bold text-base">${n.name}</span></div>
           <button onclick="ACTIVE_STAGE=null;UI.renderInteractiveOnly()" class="px-3 py-1 rounded-xl bg-[#23273a] text-sm cursor-pointer">✕</button>
         </div>
         <div class="uo-bubble">${n.greet}</div>
@@ -1633,16 +2045,44 @@ const UI = {
       return;
     }
 
-    const st = ACTIVE_STAGE.st; let body = '';
+    const st = ACTIVE_STAGE.st, ex = G.exam; let body = '';
     if (st.type==='dial') {
       const lbls=['Vòng Ngoài','Vòng Giữa','Vòng Trong'];
       body = `<div class="grid grid-cols-3 gap-2.5 py-2">${st.rings.map((v,i)=>`<div class="flex flex-col items-center gap-2 bg-[#121420] border-2 border-[#323750] rounded-2xl p-3">
         <span class="text-xs text-[#9fa6c2] text-center">${lbls[i]}</span>
         <button onclick="Puzzles.rotRing(${i},1)" class="w-full py-1.5 rounded-xl bg-[#23273a] text-sm cursor-pointer">▲</button>
-        <span class="text-3xl text-[#ebb05b] font-bold">${DIAL_GLYPHS[v]}</span>
+        <span class="text-3xl text-[#ebb05b] font-bold">${ex.glyphs[v]}</span>
         <button onclick="Puzzles.rotRing(${i},-1)" class="w-full py-1.5 rounded-xl bg-[#23273a] text-sm cursor-pointer">▼</button>
       </div>`).join('')}</div>
       <button onclick="Puzzles.checkDial()" class="w-full uo-btn uo-btn-primary">Xoay chốt kiểm tra</button>`;
+    } else if (st.type==='balance_valves') {
+      const lbls=['Van A','Van B','Van C'];
+      body = `<div class="grid grid-cols-3 gap-2.5 py-2">${st.vals.map((v,i)=>`<div class="flex flex-col items-center gap-2 bg-[#121420] border-2 border-[#323750] rounded-2xl p-3">
+        <span class="text-xs text-[#9fa6c2]">${lbls[i]}</span>
+        <button onclick="Puzzles.adjValve(${i},1)" class="w-full py-1.5 rounded-xl bg-[#23273a] text-sm cursor-pointer">+</button>
+        <span class="text-3xl mono text-[#ebb05b] font-bold">${v}</span>
+        <button onclick="Puzzles.adjValve(${i},-1)" class="w-full py-1.5 rounded-xl bg-[#23273a] text-sm cursor-pointer">−</button>
+      </div>`).join('')}</div>
+      <button onclick="Puzzles.checkValves()" class="w-full uo-btn uo-btn-primary">Khóa áp suất</button>`;
+    } else if (st.type==='lights_3x3') {
+      body = `<div class="text-xs text-[#9fa6c2] text-center">Bật/tắt các ô để khớp sơ đồ 3×3</div>
+        <div class="grid grid-cols-3 gap-2 max-w-[230px] mx-auto py-2">
+          ${st.cells.map((v,i)=>`<button onclick="Puzzles.toggleLight(${i})" class="aspect-square rounded-2xl border-2 text-2xl font-bold cursor-pointer ${v?'bg-[#ebb05b] border-[#fff0c4] text-[#11131d]':'bg-[#141724] border-[#323750] text-[#4b5270]'}">${v?'■':'□'}</button>`).join('')}
+        </div>
+        <button onclick="Puzzles.checkLights()" class="w-full uo-btn uo-btn-primary">Xác nhận ma trận</button>`;
+    } else if (st.type==='alchemy_mix') {
+      body = `<div class="space-y-3">
+        <div class="rounded-xl bg-[#121420] border-2 border-[#323750] p-3 text-sm mono text-center">
+          Trình tự đã chọn (${st.picks.length}/3): <span class="text-[#ebb05b] font-bold">${st.picks.length ? st.picks.map(i=>ex.reagents[i]).join(' → ') : 'Chưa chọn'}</span>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+          ${ex.reagents.map((r,i)=>`<button onclick="Puzzles.pickReagent(${i})" class="uo-btn text-center text-sm">${r}</button>`).join('')}
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <button onclick="Puzzles.clearReagents()" class="uo-btn text-center">Đổ bỏ</button>
+          <button onclick="Puzzles.checkAlchemy()" class="uo-btn uo-btn-primary">Pha trộn</button>
+        </div>
+      </div>`;
     } else if (st.type==='chess_mate2') {
       const cells=[];
       for(let r=0;r<6;r++) for(let c=0;c<6;c++){
@@ -1668,25 +2108,27 @@ const UI = {
           <button onclick="Puzzles.tuneRadio(0,-1)" class="py-2.5 rounded-xl bg-[#23273a] cursor-pointer">-0.1</button>
           <button onclick="Puzzles.tuneRadio(0,1)" class="py-2.5 rounded-xl bg-[#23273a] cursor-pointer">+0.1</button>
         </div><button onclick="Puzzles.lockRadio()" class="w-full uo-btn uo-btn-primary">Khóa sóng</button></div>`;
-    } else if (st.type==='ib_acrostic') {
-      body = `<div class="uo-doc italic text-center space-y-1">
-        <div>Four candles fade before the bell,</div><div>Open no door when footsteps dwell.</div>
-        <div>Under the fourth stone lies the key,</div><div>Read not the light that burns at sea.</div></div>
-        <div class="flex gap-2"><input id="ib-in" type="text" onkeydown="if(event.key==='Enter')Puzzles.submitIbAcrostic(this.value)" class="flex-1 px-4 py-3 rounded-xl bg-[#121420] border-2 border-[#323750] text-white mono text-base uppercase"/><button onclick="Puzzles.submitIbAcrostic(document.getElementById('ib-in').value)" class="px-5 py-3 rounded-xl bg-[#b93845] text-white font-bold cursor-pointer">Nhập</button></div>`;
+    } else if (st.type==='acrostic') {
+      body = `<div class="uo-doc italic text-center space-y-1">${ex.poem.map(line=>`<div>${line}</div>`).join('')}</div>
+        <div class="flex gap-2"><input id="kw-in" type="text" onkeydown="if(event.key==='Enter')Puzzles.submitKeyword(this.value)" class="flex-1 px-4 py-3 rounded-xl bg-[#121420] border-2 border-[#323750] text-white mono text-base uppercase"/><button onclick="Puzzles.submitKeyword(document.getElementById('kw-in').value)" class="px-5 py-3 rounded-xl bg-[#b93845] text-white font-bold cursor-pointer">Nhập</button></div>`;
+    } else if (st.type==='morse_decode') {
+      body = `<div class="uo-doc text-center mono text-lg font-bold tracking-widest">${ex.morseStr}</div>
+        <div class="text-xs mono text-[#9fa6c2] leading-relaxed bg-[#121420] p-2.5 rounded-xl border border-[#2d3249]">${ex.docs.morse_ref}</div>
+        <div class="flex gap-2"><input id="kw-in" type="text" onkeydown="if(event.key==='Enter')Puzzles.submitKeyword(this.value)" class="flex-1 px-4 py-3 rounded-xl bg-[#121420] border-2 border-[#323750] text-white mono text-base uppercase"/><button onclick="Puzzles.submitKeyword(document.getElementById('kw-in').value)" class="px-5 py-3 rounded-xl bg-[#b93845] text-white font-bold cursor-pointer">Nhập</button></div>`;
     } else if (st.type==='trap_blueprint') {
-      const g=G.exam.trapGrid, cells=[];
-      for(let r=0;r<5;r++) for(let c=0;c<5;c++){
-        const s=r===4&&c===0, e=r===0&&c===4, t=g[r][c]===1;
-        cells.push(`<div class="aspect-square rounded-lg border-2 flex flex-col items-center justify-center mono text-xs ${t?'bg-[#3d141c] border-[#df5360] text-[#fda4af]':(s||e?'bg-[#14362a] border-[#5ec9a7] text-[#5ec9a7] font-bold':'bg-[#191d2b] border-[#323750] text-[#9fa6c2]')}"><span>${s?'BĐ':(e?'ĐÍCH':(t?'✕':'·'))}</span><span class="text-[10px] opacity-65">${'ABCDE'[c]}${5-r}</span></div>`);
+      const g=ex.trapGrid, N=ex.gridSize, cells=[];
+      for(let r=0;r<N;r++) for(let c=0;c<N;c++){
+        const s=r===N-1&&c===0, e=r===0&&c===N-1, t=g[r][c]===1;
+        cells.push(`<div class="aspect-square rounded-lg border-2 flex flex-col items-center justify-center mono text-xs ${t?'bg-[#3d141c] border-[#df5360] text-[#fda4af]':(s||e?'bg-[#14362a] border-[#5ec9a7] text-[#5ec9a7] font-bold':'bg-[#191d2b] border-[#323750] text-[#9fa6c2]')}"><span>${s?'BĐ':(e?'ĐÍCH':(t?'✕':'·'))}</span><span class="text-[9px] opacity-65">${'ABCDEF'[c]}${N-r}</span></div>`);
       }
-      body = `<div class="text-sm text-[#9fa6c2] text-center">Bản vẽ chịu lực 5×5 Tầng 3 (✕ là hố rỗng)</div><div class="grid grid-cols-5 gap-1.5 max-w-[290px] mx-auto">${cells.join('')}</div>`;
+      body = `<div class="text-sm text-[#9fa6c2] text-center">Sơ đồ chịu lực ${N}×${N} Tầng 3 (✕ là ô rỗng)</div><div class="grid gap-1 max-w-[310px] mx-auto" style="grid-template-columns:repeat(${N},minmax(0,1fr))">${cells.join('')}</div>`;
     } else if (st.type==='blind_floor') {
-      const cells=[];
-      for(let r=0;r<5;r++) for(let c=0;c<5;c++){
-        const h=r===st.r&&c===st.c, e=r===0&&c===4;
-        cells.push(`<div class="aspect-square rounded-lg border-2 flex flex-col items-center justify-center mono text-xs ${h?'bg-[#b87a24] border-[#ebb05b] text-white font-bold':(e?'bg-[#14362a] border-[#5ec9a7] text-[#5ec9a7]':'bg-[#191d2b] border-[#323750] text-[#6d7491]')}"><span>${h?'●':(e?'★':'')}</span><span class="text-[10px] opacity-65">${'ABCDE'[c]}${5-r}</span></div>`);
+      const N=ex.gridSize, cells=[];
+      for(let r=0;r<N;r++) for(let c=0;c<N;c++){
+        const h=r===st.r&&c===st.c, e=r===0&&c===N-1;
+        cells.push(`<div class="aspect-square rounded-lg border-2 flex flex-col items-center justify-center mono text-xs ${h?'bg-[#b87a24] border-[#ebb05b] text-white font-bold':(e?'bg-[#14362a] border-[#5ec9a7] text-[#5ec9a7]':'bg-[#191d2b] border-[#323750] text-[#6d7491]')}"><span>${h?'●':(e?'★':'')}</span><span class="text-[9px] opacity-65">${'ABCDEF'[c]}${N-r}</span></div>`);
       }
-      body = `<div class="grid grid-cols-5 gap-1.5 max-w-[290px] mx-auto">${cells.join('')}</div>
+      body = `<div class="grid gap-1 max-w-[310px] mx-auto" style="grid-template-columns:repeat(${N},minmax(0,1fr))">${cells.join('')}</div>
         <div class="grid grid-cols-4 gap-2 pt-2 text-sm font-bold">
           <button onclick="Puzzles.stepFloor(-1,0)" class="py-3 rounded-xl bg-[#23273a] cursor-pointer">▲ Lên</button>
           <button onclick="Puzzles.stepFloor(1,0)" class="py-3 rounded-xl bg-[#23273a] cursor-pointer">▼ Xuống</button>
@@ -1713,7 +2155,7 @@ const UI = {
     } else {
       const myRooms = Object.entries(G.exam.rooms).filter(([,r]) => me.zones.includes(r.zone));
       html = `<div class="uo-card p-4 space-y-3">
-        <div class="font-bold text-base text-[#ebb05b]">Bản đồ riêng: ${me.zones.map(zoneName).join(' + ')}</div>
+        <div class="flex justify-between items-center"><span class="font-bold text-base text-[#ebb05b]">Bản đồ: ${me.zones.map(zoneName).join(' + ')}</span><span class="mono text-xs text-[#9fa6c2]">${myRooms.length} phòng</span></div>
         <div class="space-y-2.5">
           ${myRooms.map(([id, r]) => {
             const here = me.room === id, lk = r.lockedBy && !G.flags[r.lockedBy];
@@ -1818,8 +2260,6 @@ const UI = {
 };
 
 window.addEventListener('resize', () => { if (G) UI.applyTabVisibility(); });
-
-// Auto-fill ?room=KTX-XXXX invite link & switch to Join tab automatically!
 try {
   const qs = new URLSearchParams(location.search);
   const rc = qs.get('room');
