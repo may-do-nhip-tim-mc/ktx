@@ -2,205 +2,323 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KTX Sinh Tồn — Co-op 4 Tầng Độc Lập (Online & 50 Quyển)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>KTX Sinh Tồn — Underworld Co-op Edition</title>
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <style>
     :root {
-      --background: #0b0a0d;
-      --card: #141218;
-      --content: #1e1a24;
-      --border: #2a2430;
-      --foreground: #f4f4f5;
-      --muted-foreground: #a1a1aa;
+      --bg-deep: #11131d;
+      --bg-panel: #1a1d2b;
+      --bg-bubble: #23273a;
+      --border-ink: #323750;
+      --text-warm: #f3ece0;
+      --text-muted: #9fa6c2;
+      --amber: #ebb05b;
+      --crimson: #df5360;
+      --mint: #5ec9a7;
     }
-    * { box-sizing: border-box; }
-    body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      background: var(--background);
-      color: var(--foreground);
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
       margin: 0;
       padding: 0;
-    }
-    .prose-story {
+      background: #11131d;
+      color: #f3ece0;
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", sans-serif;
-      line-height: 1.75;
-      font-size: 15px;
-    }
-    .doc-paper {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: rgba(180, 165, 138, 0.08);
-      border-left: 3px solid #78716c;
-      padding: 10px 14px;
-      font-size: 14px;
+      font-size: 16px;
       line-height: 1.65;
     }
     .mono {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-variant-numeric: tabular-nums;
     }
-    .phone-frame {
-      background: #0c090b;
-      color: #ece6e8;
-      border: 1px solid #2d1e23;
-      box-shadow: 0 18px 44px rgba(0,0,0,0.45);
+    .uo-card {
+      background: #1a1d2b;
+      border: 2px solid #2d3249;
+      border-radius: 20px;
+      box-shadow: 0 10px 28px rgba(5, 6, 12, 0.45);
     }
-    .stage-dark {
-      background: radial-gradient(circle at 50% 35%, #161218 0%, #09080b 100%);
-      border: 1px solid #2a2025;
-      color: #f4f4f5;
+    .uo-bubble {
+      background: #23273a;
+      border: 2px solid #343a54;
+      border-radius: 18px;
+      padding: 13px 16px;
+      font-size: 16px;
+      line-height: 1.65;
+    }
+    .uo-doc {
+      background: #26221e;
+      border: 2px solid #594d3f;
+      border-left: 5px solid #ebb05b;
+      border-radius: 14px;
+      padding: 13px 16px;
+      color: #f5ebd6;
+      font-size: 15px;
+      line-height: 1.65;
+      white-space: pre-line;
+    }
+    .uo-btn {
+      background: #222638;
+      border: 2px solid #353b56;
+      border-radius: 16px;
+      padding: 14px 16px;
+      min-height: 52px;
+      font-size: 15px;
+      font-weight: 600;
+      color: #f3ece0;
+      text-align: left;
+      transition: transform 0.08s ease, border-color 0.15s ease, background-color 0.15s ease;
+      cursor: pointer;
+    }
+    .uo-btn:active { transform: scale(0.985); }
+    .uo-btn:hover { border-color: #ebb05b; background: #292e44; }
+    .uo-btn-primary {
+      background: #b93845;
+      border: 2px solid #df5360;
+      color: #fff;
+      text-align: center;
+    }
+    .uo-btn-primary:hover { background: #cb3f4d; border-color: #f47c87; }
+    .scene-frame {
+      background: #0d0f18;
+      border: 2px solid #2f344d;
+      border-radius: 18px;
+      overflow: hidden;
     }
     .b1-felt {
-      background: radial-gradient(circle at 50% 25%, #123325 0%, #091d15 80%, #06130e 100%);
-      border: 1px solid #1d4a37;
-      color: #ecfdf5;
+      background: radial-gradient(circle at 50% 25%, #163b2d 0%, #0c231a 80%, #081711 100%);
+      border: 2px solid #245c46;
+      border-radius: 18px;
     }
     .playing-card {
-      width: 48px; height: 68px; border-radius: 7px;
+      width: 52px; height: 74px; border-radius: 8px;
       display: inline-flex; align-items: center; justify-content: center;
-      font-weight: 700; font-size: 15px; box-shadow: 0 3px 8px rgba(0,0,0,0.45); user-select: none;
+      font-weight: 700; font-size: 17px; box-shadow: 0 4px 10px rgba(0,0,0,0.45);
     }
-    .card-face { background: #fafafa; border: 1px solid #d4d4d8; }
-    .card-back { background: repeating-linear-gradient(45deg, #2a0f14, #2a0f14 5px, #431720 5px, #431720 10px); border: 1px solid #7f1d1d; color: #fca5a5; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
-    @keyframes deathPulse { 0%,100%{opacity:.95} 50%{opacity:.7} }
+    .card-face { background: #fafaf9; border: 2px solid #d6d3d1; }
+    .card-back { background: repeating-linear-gradient(45deg, #2d1219, #2d1219 5px, #471c27 5px, #471c27 10px); border: 2px solid #882534; color: #fda4af; }
+    @keyframes deathPulse { 0%,100%{opacity:.95} 50%{opacity:.72} }
     @keyframes shake { 0%,100%{transform:translateX(0)} 20%{transform:translateX(-6px)} 40%{transform:translateX(6px)} 60%{transform:translateX(-4px)} 80%{transform:translateX(4px)} }
-    .anim-in { animation: fadeIn 0.24s ease-out both; }
-    .death-title { animation: deathPulse 2.8s ease-in-out infinite; letter-spacing: 0.22em; }
+    .death-title { animation: deathPulse 2.8s ease-in-out infinite; letter-spacing: 0.2em; }
     .death-shake { animation: shake 0.45s ease-in-out; }
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: rgba(128,128,138,0.35); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb { background: rgba(159,166,194,0.3); border-radius: 999px; }
   </style>
 </head>
-<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen flex flex-col">
+<body class="min-h-screen flex flex-col pb-20 lg:pb-4">
 
-  <!-- TOP STATUS BAR -->
-  <header class="sticky top-0 z-30 border-b border-[var(--border)] bg-[var(--card)]/95 backdrop-blur px-3 sm:px-5 py-2.5">
-    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+  <!-- TOP COMPACT HEADER -->
+  <header class="sticky top-0 z-30 bg-[#141724]/95 backdrop-blur border-b-2 border-[#2a2f46] px-3 sm:px-5 py-2.5">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
       <div class="flex items-center gap-2.5 min-w-0">
-        <span id="hdr-dot" class="w-2.5 h-2.5 rounded-full bg-red-600 shrink-0"></span>
+        <span id="hdr-dot" class="w-3 h-3 rounded-full bg-[#ebb05b] shrink-0"></span>
         <div class="min-w-0">
-          <div id="hdr-clock" class="mono text-xs sm:text-sm font-bold truncate">21:59 • Khu Ký Túc Xá Đại Học</div>
-          <div id="hdr-layer" class="text-xs text-[var(--muted-foreground)] truncate">Trước giờ giới nghiêm</div>
+          <div id="hdr-title" class="text-sm sm:text-base font-bold truncate text-[#f3ece0]">21:59 • Khu Ký Túc Xá</div>
+          <div id="hdr-sub" class="text-xs sm:text-sm text-[#9fa6c2] truncate">Chờ mở phòng</div>
         </div>
       </div>
 
       <div id="hdr-pov-bar" class="hidden flex items-center gap-1.5 flex-wrap"></div>
 
       <div class="flex items-center gap-2">
-        <span id="hdr-net-badge" class="mono text-xs px-2 py-0.5 rounded border border-[var(--border)] text-[var(--muted-foreground)]">Local</span>
-        <button id="hdr-room-code" onclick="Net.copyInviteLink()" title="Bấm để copy link mời bạn bè" class="hidden mono text-xs px-2 py-0.5 rounded bg-red-950/50 border border-red-800/60 text-red-400 hover:bg-red-900/60 cursor-pointer"></button>
-        <button id="btn-sound" onclick="SFX.toggle()" class="px-2 py-1 rounded border border-[var(--border)] hover:bg-[var(--content)] text-xs cursor-pointer">🔊</button>
-        <label id="privacy-wrap" class="hidden flex items-center gap-1.5 text-xs text-[var(--muted-foreground)] cursor-pointer select-none">
-          <input id="chk-privacy" type="checkbox" class="accent-red-600" onchange="App.setPrivacy(this.checked)" />
-          <span>Che màn</span>
-        </label>
-        <button id="btn-reset" onclick="App.confirmReset()" class="hidden px-2 py-1 rounded border border-[var(--border)] hover:bg-[var(--content)] text-xs text-[var(--muted-foreground)] cursor-pointer">↺</button>
+        <button id="hdr-room-code" onclick="Net.copyInvite()" class="hidden mono text-xs sm:text-sm font-bold px-2.5 py-1 rounded-xl bg-[#2a1c26] border border-[#df5360]/60 text-[#f59ea7] cursor-pointer" title="Bấm để copy link mời"></button>
+        <span id="hdr-net-badge" class="mono text-xs px-2 py-1 rounded-xl bg-[#1f2336] border border-[#323750] text-[#9fa6c2]">Local</span>
+        <button id="btn-sound" onclick="SFX.toggle()" class="px-2.5 py-1 rounded-xl bg-[#1f2336] border border-[#323750] text-sm cursor-pointer">🔊</button>
+        <button id="btn-reset" onclick="App.confirmReset()" class="hidden px-2.5 py-1 rounded-xl bg-[#1f2336] border border-[#323750] text-sm text-[#9fa6c2] cursor-pointer">↺</button>
       </div>
     </div>
   </header>
 
-  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-5 py-4">
+  <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-5 py-4">
 
-    <!-- ==================== LAYER 0: INTRO & ROOM SETUP ==================== -->
-    <section id="screen-intro" class="max-w-4xl mx-auto py-4 sm:py-6 space-y-5 anim-in">
-      <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-5 sm:p-7 space-y-5">
-        <div class="space-y-2 border-b border-[var(--border)] pb-4">
-          <div class="mono text-xs uppercase tracking-widest text-red-500 font-semibold">Năm 1 • Mùa Thu • 21:59</div>
-          <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">Trò Chơi Sinh Tồn Trong Phòng Ngủ</h1>
-          <p class="prose-story text-[var(--muted-foreground)] m-0">
-            21:59. Gió thu thổi rít qua dãy hành lang xi măng. Khi đồng hồ chạm 22:00, bóng đèn vụt tắt, cổng sắt đóng kín. Khi bước vào kỳ thi cùng đồng đội, mỗi người bị ném vào một tầng không gian riêng biệt — không thể nhìn thấy tầng của người khác.
-          </p>
+    <!-- ==================== LAYER 0: INTRO / LOBBY ==================== -->
+    <section id="screen-intro" class="max-w-3xl mx-auto space-y-4">
+      <!-- Illustrated Twilight Dorm Banner (Underworld Office Vibe!) -->
+      <div class="scene-frame">
+        <svg viewBox="0 0 640 190" class="w-full h-auto block">
+          <defs>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#14182b"/><stop offset="100%" stop-color="#221f35"/>
+            </linearGradient>
+            <radialGradient id="lampGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#ebb05b" stop-opacity="0.45"/><stop offset="100%" stop-color="#ebb05b" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <rect width="640" height="190" fill="url(#sky)"/>
+          <circle cx="520" cy="46" r="24" fill="#f3ece0" opacity="0.88"/>
+          <circle cx="512" cy="42" r="22" fill="#181c30"/>
+          <!-- Dorm silhouette -->
+          <rect x="40" y="70" width="210" height="120" fill="#0d0f18" stroke="#2c314a" stroke-width="3"/>
+          <rect x="70" y="95" width="34" height="44" rx="3" fill="#ebb05b" opacity="0.85"/>
+          <rect x="128" y="95" width="34" height="44" rx="3" fill="#181c2e" stroke="#303652" stroke-width="2"/>
+          <rect x="186" y="95" width="34" height="44" rx="3" fill="#181c2e" stroke="#303652" stroke-width="2"/>
+          <circle cx="87" cy="117" r="65" fill="url(#lampGlow)"/>
+          <!-- Indie stylized protagonist silhouette (Underworld Office hoodie vibe) -->
+          <g transform="translate(365,62)">
+            <ellipse cx="48" cy="115" rx="44" ry="12" fill="#08090f" opacity="0.6"/>
+            <path d="M22,115 L26,64 C26,44 70,44 70,64 L74,115 Z" fill="#462637" stroke="#090a10" stroke-width="4"/>
+            <circle cx="48" cy="42" r="26" fill="#f3ece0" stroke="#090a10" stroke-width="4"/>
+            <path d="M22,38 C24,14 72,14 74,38 C64,28 32,28 22,38 Z" fill="#3a2f3d" stroke="#090a10" stroke-width="3"/>
+            <circle cx="38" cy="44" r="7" fill="#fff" stroke="#090a10" stroke-width="3"/>
+            <circle cx="58" cy="44" r="7" fill="#fff" stroke="#090a10" stroke-width="3"/>
+            <circle cx="39" cy="44" r="2.5" fill="#090a10"/><circle cx="57" cy="44" r="2.5" fill="#090a10"/>
+            <line x1="45" y1="44" x2="51" y2="44" stroke="#090a10" stroke-width="2.5"/>
+          </g>
+          <text x="30" y="42" fill="#ebb05b" font-size="14" font-weight="700" letter-spacing="2">21:59 • TRƯỚC GIỜ GIỚI NGHIÊM</text>
+          <text x="30" y="60" fill="#9fa6c2" font-size="12">Trò Chơi Sinh Tồn Trong Phòng Ngủ</text>
+        </svg>
+      </div>
+
+      <!-- Mode Tabs: Create vs Join (Huge mobile friendly!) -->
+      <div class="uo-card p-5 space-y-5">
+        <div class="grid grid-cols-2 gap-2">
+          <button id="tab-intro-create" onclick="Intro.setMode('create')" class="py-3 rounded-xl font-bold text-sm sm:text-base cursor-pointer bg-[#b93845] text-white border-2 border-[#df5360]">
+            Tạo phòng (Chủ phòng)
+          </button>
+          <button id="tab-intro-join" onclick="Intro.setMode('join')" class="py-3 rounded-xl font-bold text-sm sm:text-base cursor-pointer bg-[#222638] text-[#9fa6c2] border-2 border-[#353b56]">
+            Vào phòng bạn bè
+          </button>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
-          <div class="lg:col-span-7 space-y-4">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="text-sm font-semibold">Tạo phòng mới</div>
-              <div class="flex items-center gap-2 text-xs">
-                <span class="text-[var(--muted-foreground)]">Số người chơi:</span>
-                <select id="sel-pcount" onchange="Intro.initSeats()" class="px-2 py-1 rounded border border-[var(--border)] bg-[var(--background)]">
-                  <option value="2">2 người (Nhánh 1+3 & Nhánh 2+4)</option>
-                  <option value="3">3 người (Tầng 1 • Tầng 2 • Tầng 3+4)</option>
-                  <option value="4" selected>4 người (Mỗi người 1 Tầng riêng biệt)</option>
-                </select>
-              </div>
+        <!-- CREATE PANEL -->
+        <div id="intro-panel-create" class="space-y-4">
+          <div class="space-y-2">
+            <label class="block text-sm text-[#9fa6c2]">Số người chơi cùng nhau</label>
+            <select id="sel-pcount" onchange="Intro.initSeats()" class="w-full px-4 py-3 rounded-xl bg-[#121420] border-2 border-[#323750] text-base text-[#f3ece0]">
+              <option value="2">2 người (Mỗi người 2 tầng riêng)</option>
+              <option value="3">3 người (Tầng 1 • Tầng 2 • Tầng 3+4)</option>
+              <option value="4" selected>4 người (Mỗi người 1 tầng độc lập)</option>
+            </select>
+          </div>
+
+          <div class="space-y-2">
+            <label class="block text-sm text-[#9fa6c2]">Tên của bạn (Chủ phòng — Thí sinh #1)</label>
+            <input id="inp-host-name" type="text" value="Lâm Thanh" maxlength="22" class="w-full px-4 py-3 rounded-xl bg-[#121420] border-2 border-[#323750] text-base text-[#f3ece0]" />
+          </div>
+
+          <div class="rounded-2xl bg-[#121420] border-2 border-[#2d3249] p-4 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <div class="text-xs text-[#9fa6c2] uppercase tracking-wider">Vật phẩm trên tay lúc 22:00</div>
+              <div id="host-item-label" class="text-base font-bold text-[#ebb05b] mt-0.5">Chưa bốc</div>
             </div>
-
-            <div id="intro-seat-tabs" class="flex gap-1.5 flex-wrap text-xs"></div>
-            <div id="intro-seat-card" class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-4 space-y-3"></div>
-
-            <button onclick="Intro.createRoom()" class="w-full py-2.5 rounded-lg bg-red-700 hover:bg-red-800 text-white text-sm font-semibold transition cursor-pointer">
-              Mở phòng & Bước vào Khu Ký Túc Xá
+            <button id="btn-host-roll" type="button" onclick="Intro.rollHostItem()" class="px-4 py-2.5 rounded-xl bg-[#272c42] hover:bg-[#323854] border-2 border-[#464e73] text-sm font-bold text-[#f3ece0] cursor-pointer">
+              🎲 Tự bốc (1 lần)
             </button>
           </div>
 
-          <div class="lg:col-span-5 rounded-lg border border-[var(--border)] bg-[var(--background)] p-4 flex flex-col justify-between space-y-3">
-            <div class="space-y-2.5 text-xs">
-              <div class="text-sm font-semibold">Vào phòng đang mở (Online / Đa Tab)</div>
-              <p class="text-[var(--muted-foreground)] leading-relaxed">
-                Khi chạy qua server Online, tối đa 4 người ở các địa điểm khác nhau nhập chung Mã Phòng để mỗi máy nắm độc lập một tầng không gian riêng.
-              </p>
-              <div>
-                <label class="block text-[var(--muted-foreground)] mb-1">Server WebSocket (để trống nếu tự động)</label>
-                <input id="inp-ws-url" type="text" placeholder="wss://ten-app.onrender.com" class="w-full px-2.5 py-1.5 rounded border border-[var(--border)] bg-[var(--card)] mono text-xs" />
-              </div>
-              <div>
-                <label class="block text-[var(--muted-foreground)] mb-1">Mã phòng</label>
-                <input id="inp-join-code" type="text" placeholder="VD: KTX-4091" class="w-full px-2.5 py-1.5 rounded border border-[var(--border)] bg-[var(--card)] mono uppercase text-sm" />
-              </div>
-              <div>
-                <label class="block text-[var(--muted-foreground)] mb-1">Họ tên & Ghế</label>
-                <div class="flex gap-1.5">
-                  <input id="inp-join-name" type="text" value="Trịnh Lam" maxlength="20" class="flex-1 px-2.5 py-1.5 rounded border border-[var(--border)] bg-[var(--card)] text-xs" />
-                  <select id="sel-join-seat" class="px-2 py-1.5 rounded border border-[var(--border)] bg-[var(--card)] text-xs">
-                    <option value="0">#1 (Tầng 1)</option>
-                    <option value="1" selected>#2 (Tầng 2)</option>
-                    <option value="2">#3 (Tầng 3)</option>
-                    <option value="3">#4 (Tầng 4)</option>
-                  </select>
-                </div>
-              </div>
-            </div>
-            <div class="space-y-1.5">
-              <button onclick="Intro.joinRoom()" class="w-full py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] hover:border-red-600 text-sm font-semibold cursor-pointer">
-                Kết nối vào phòng
-              </button>
-              <div id="join-msg" class="text-xs text-[var(--muted-foreground)] min-h-[16px]"></div>
-            </div>
+          <button onclick="Intro.createRoom()" class="w-full uo-btn uo-btn-primary text-base">
+            Mở phòng & Bước vào Ký Túc Xá
+          </button>
+        </div>
+
+        <!-- JOIN PANEL -->
+        <div id="intro-panel-join" class="hidden space-y-4">
+          <div class="space-y-2">
+            <label class="block text-sm text-[#9fa6c2]">Mã phòng (từ Chủ phòng)</label>
+            <input id="inp-join-code" type="text" placeholder="VD: KTX-4091" class="w-full px-4 py-3 rounded-xl bg-[#121420] border-2 border-[#323750] mono uppercase text-lg text-[#f3ece0]" />
           </div>
+          <div class="space-y-2">
+            <label class="block text-sm text-[#9fa6c2]">Tên của bạn</label>
+            <input id="inp-join-name" type="text" value="Trịnh Lam" maxlength="22" class="w-full px-4 py-3 rounded-xl bg-[#121420] border-2 border-[#323750] text-base text-[#f3ece0]" />
+          </div>
+          <div class="space-y-2">
+            <label class="block text-sm text-[#9fa6c2]">Chọn ghế thí sinh của bạn</label>
+            <select id="sel-join-seat" class="w-full px-4 py-3 rounded-xl bg-[#121420] border-2 border-[#323750] text-base text-[#f3ece0]">
+              <option value="1" selected>Thí sinh #2 (Tầng 2)</option>
+              <option value="2">Thí sinh #3 (Tầng 3)</option>
+              <option value="3">Thí sinh #4 (Tầng 4)</option>
+              <option value="0">Thí sinh #1 (Chủ phòng)</option>
+            </select>
+          </div>
+          <details class="text-xs text-[#9fa6c2]">
+            <summary class="cursor-pointer py-1">Tùy chọn nâng cao (Server WebSocket riêng)</summary>
+            <input id="inp-ws-url" type="text" placeholder="Để trống để tự động kết nối" class="w-full mt-2 px-3 py-2 rounded-xl bg-[#121420] border border-[#323750] mono text-xs text-[#f3ece0]" />
+          </details>
+          <button onclick="Intro.joinRoom()" class="w-full uo-btn uo-btn-primary text-base">
+            Tham gia phòng chơi
+          </button>
+          <div id="join-msg" class="text-sm text-[#ebb05b] min-h-[20px]"></div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== MAIN WORKSPACE (KTX LAYER vs 4-FLOOR EXAM LAYER) ==================== -->
-    <section id="screen-main" class="hidden grid-cols-1 lg:grid-cols-12 gap-4 items-start">
-      <div id="left-stage" class="lg:col-span-7 xl:col-span-8 space-y-3 min-w-0"></div>
-      <aside class="lg:col-span-5 xl:col-span-4 sticky top-16">
-        <div id="phone-mount"></div>
+    <!-- ==================== ACTIVE GAME WORKSPACE ==================== -->
+    <section id="screen-game" class="hidden grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+      <!-- LEFT / MAIN MOBILE CONTENT (Switches cleanly via bottom bar on mobile) -->
+      <div class="lg:col-span-7 xl:col-span-8 space-y-3 min-w-0">
+        <!-- Mobile Tab View: ROOM / EXPLORE -->
+        <div id="view-explore" class="space-y-3"></div>
+        <!-- Mobile Tab View: MAP (Always visible on map tab on mobile, or compact on desktop) -->
+        <div id="view-map" class="hidden space-y-3"></div>
+      </div>
+
+      <!-- RIGHT SIDEBAR (Desktop always visible | Mobile switches via bottom bar!) -->
+      <aside id="side-column" class="hidden lg:block lg:col-span-5 xl:col-span-4 lg:sticky lg:top-16 space-y-3">
+        <div class="uo-card p-3.5 space-y-3">
+          <div class="hidden lg:grid grid-cols-4 gap-1.5 text-xs font-bold">
+            <button onclick="UI.setSideTab('chat')" id="dtab-chat" class="py-2 rounded-xl cursor-pointer">💬 Chat</button>
+            <button onclick="UI.setSideTab('bag')" id="dtab-bag" class="py-2 rounded-xl cursor-pointer">🎒 Túi</button>
+            <button onclick="UI.setSideTab('map')" id="dtab-map" class="py-2 rounded-xl cursor-pointer">🗺️ Map</button>
+            <button onclick="UI.setSideTab('more')" id="dtab-more" class="py-2 rounded-xl cursor-pointer">📊 KTX</button>
+          </div>
+
+          <!-- PERSISTENT CHAT CONTAINER (Surgical append — NEVER flickers!) -->
+          <div id="pane-chat" class="space-y-2.5">
+            <div id="chat-messages" class="h-[360px] lg:h-[380px] overflow-y-auto space-y-2.5 pr-1"></div>
+            <div class="space-y-2 pt-2 border-t-2 border-[#2a2f46]">
+              <select id="chat-target-sel" onchange="UI.setWhisper(this.value)" class="w-full px-3 py-2 rounded-xl bg-[#121420] border-2 border-[#323750] text-sm text-[#f3ece0]"></select>
+              <div class="flex gap-2">
+                <input id="chat-input" type="text" placeholder="Nhắn tin cho đồng đội..." onkeydown="if(event.key==='Enter')App.sendChat()"
+                  class="flex-1 px-3.5 py-2.5 rounded-xl bg-[#121420] border-2 border-[#323750] text-base text-[#f3ece0] focus:outline-none focus:border-[#ebb05b]" />
+                <button onclick="App.sendChat()" class="px-4 py-2.5 rounded-xl bg-[#b93845] hover:bg-[#cb3f4d] text-white text-sm font-bold cursor-pointer">Gửi</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- BAG & NOTES PANE -->
+          <div id="pane-bag" class="hidden space-y-3 max-h-[460px] overflow-y-auto pr-1"></div>
+
+          <!-- DESKTOP MAP PANE -->
+          <div id="pane-desk-map" class="hidden space-y-3"></div>
+
+          <!-- MORE PANE (SHOP / BXH / BODY / CSKH) -->
+          <div id="pane-more" class="hidden space-y-3 max-h-[460px] overflow-y-auto pr-1"></div>
+        </div>
       </aside>
     </section>
   </main>
 
-  <!-- PRIVACY CURTAIN -->
-  <div id="privacy-curtain" class="hidden fixed inset-0 z-40 bg-zinc-950/98 backdrop-blur flex items-center justify-center p-4">
-    <div class="max-w-sm w-full rounded-xl border border-zinc-800 bg-zinc-900 p-6 text-center space-y-4 text-zinc-100">
-      <div class="mono text-xs uppercase tracking-widest text-red-400">Chuyển Góc Nhìn</div>
-      <div id="curtain-name" class="text-lg font-bold"></div>
-      <button onclick="App.dismissCurtain()" class="w-full py-2.5 rounded-lg bg-red-700 hover:bg-red-600 text-white text-sm font-semibold cursor-pointer">Tiếp tục</button>
+  <!-- MOBILE BOTTOM THUMB NAVIGATION BAR (Cube Escape / Mobile Indie Game Style!) -->
+  <nav id="mobile-nav" class="hidden fixed bottom-0 inset-x-0 z-30 lg:hidden bg-[#141724]/98 backdrop-blur border-t-2 border-[#2c314a] px-2 py-1.5">
+    <div class="grid grid-cols-5 gap-1 text-xs font-bold">
+      <button onclick="UI.setMobileTab('explore')" id="mtab-explore" class="py-2 rounded-xl flex flex-col items-center gap-0.5 cursor-pointer">
+        <span class="text-lg leading-none">🧭</span><span>Phòng</span>
+      </button>
+      <button onclick="UI.setMobileTab('map')" id="mtab-map" class="py-2 rounded-xl flex flex-col items-center gap-0.5 cursor-pointer">
+        <span class="text-lg leading-none">🗺️</span><span>Bản đồ</span>
+      </button>
+      <button onclick="UI.setMobileTab('chat')" id="mtab-chat" class="relative py-2 rounded-xl flex flex-col items-center gap-0.5 cursor-pointer">
+        <span class="text-lg leading-none">💬</span><span>Chat</span>
+        <span id="chat-unread-dot" class="hidden absolute top-1 right-3 w-2.5 h-2.5 rounded-full bg-[#df5360]"></span>
+      </button>
+      <button onclick="UI.setMobileTab('bag')" id="mtab-bag" class="py-2 rounded-xl flex flex-col items-center gap-0.5 cursor-pointer">
+        <span class="text-lg leading-none">🎒</span><span>Túi/Sổ</span>
+      </button>
+      <button onclick="UI.setMobileTab('more')" id="mtab-more" class="py-2 rounded-xl flex flex-col items-center gap-0.5 cursor-pointer">
+        <span class="text-lg leading-none">📊</span><span>KTX</span>
+      </button>
     </div>
-  </div>
+  </nav>
 
   <!-- FULL-SCREEN DEATH OVERLAYS -->
   <div id="death-overlay" class="hidden fixed inset-0 z-50 flex items-center justify-center p-5 text-center">
     <div class="max-w-lg w-full space-y-5 death-shake">
       <div id="death-kicker" class="mono text-xs uppercase tracking-[0.35em] opacity-75"></div>
       <h2 id="death-headline" class="death-title text-4xl sm:text-5xl font-black uppercase"></h2>
-      <p id="death-prose" class="prose-story text-base opacity-90 max-w-md mx-auto"></p>
+      <p id="death-prose" class="text-base opacity-90 max-w-md mx-auto leading-relaxed"></p>
       <div id="death-meta" class="mono text-xs opacity-65"></div>
       <div class="pt-3">
-        <button onclick="App.closeDeathOverlay()" class="px-5 py-2.5 rounded-lg border border-white/25 bg-black/50 hover:bg-black/80 text-white text-xs font-semibold uppercase tracking-wider cursor-pointer">Tiếp tục</button>
+        <button onclick="App.closeDeath()" class="px-6 py-3 rounded-2xl border-2 border-white/30 bg-black/50 text-white text-sm font-bold uppercase tracking-wider cursor-pointer">Tiếp tục</button>
       </div>
     </div>
   </div>
@@ -210,116 +328,280 @@
    1. AUDIO ENGINE
 ============================================================================ */
 const SFX = {
-  ctx: null, on: true,
-  init(){ if(!this.ctx && typeof AudioContext!=='undefined') this.ctx = new (window.AudioContext||window.webkitAudioContext)(); if(this.ctx&&this.ctx.state==='suspended') this.ctx.resume(); },
+  ctx:null, on:true,
+  init(){ if(!this.ctx&&typeof AudioContext!=='undefined') this.ctx=new(window.AudioContext||window.webkitAudioContext)(); if(this.ctx&&this.ctx.state==='suspended') this.ctx.resume(); },
   toggle(){ this.on=!this.on; document.getElementById('btn-sound').textContent=this.on?'🔊':'🔇'; },
-  tone(f,d,t='sine',v=0.05,dl=0){ if(!this.on)return; try{this.init();const now=this.ctx.currentTime+dl,o=this.ctx.createOscillator(),g=this.ctx.createGain();o.type=t;o.frequency.setValueAtTime(f,now);g.gain.setValueAtTime(0.001,now);g.gain.exponentialRampToValueAtTime(v,now+0.02);g.gain.exponentialRampToValueAtTime(0.0005,now+d);o.connect(g);g.connect(this.ctx.destination);o.start(now);o.stop(now+d+0.02);}catch(e){} },
-  bell(){ [880,1046,830,659].forEach((n,i)=>this.tone(n,0.38,'sine',0.045,i*0.18)); },
-  notify(){ this.tone(720,0.12,'triangle',0.05,0); this.tone(960,0.18,'triangle',0.04,0.09); },
-  hurt(){ this.tone(130,0.25,'sawtooth',0.08,0); this.tone(66,0.45,'sawtooth',0.1,0.1); },
-  death(){ this.tone(92,0.9,'sawtooth',0.12,0); this.tone(44,1.5,'triangle',0.14,0.15); },
-  click(){ this.tone(360,0.05,'triangle',0.03,0); },
-  unlock(){ [440,554,659].forEach((n,i)=>this.tone(n,0.22,'triangle',0.05,i*0.09)); }
+  tone(f,d,t='sine',v=0.045,dl=0){ if(!this.on)return; try{this.init();const now=this.ctx.currentTime+dl,o=this.ctx.createOscillator(),g=this.ctx.createGain();o.type=t;o.frequency.setValueAtTime(f,now);g.gain.setValueAtTime(0.001,now);g.gain.exponentialRampToValueAtTime(v,now+0.02);g.gain.exponentialRampToValueAtTime(0.0005,now+d);o.connect(g);g.connect(this.ctx.destination);o.start(now);o.stop(now+d+0.02);}catch(e){} },
+  bell(){ [880,1046,830,659].forEach((n,i)=>this.tone(n,0.35,'sine',0.04,i*0.16)); },
+  notify(){ this.tone(720,0.1,'triangle',0.04,0); this.tone(940,0.16,'triangle',0.035,0.08); },
+  hurt(){ this.tone(130,0.22,'sawtooth',0.07,0); this.tone(66,0.4,'sawtooth',0.09,0.09); },
+  death(){ this.tone(90,0.85,'sawtooth',0.11,0); this.tone(44,1.3,'triangle',0.13,0.14); },
+  click(){ this.tone(380,0.04,'triangle',0.025,0); },
+  unlock(){ [440,554,659].forEach((n,i)=>this.tone(n,0.2,'triangle',0.045,i*0.08)); }
 };
 
 /* ============================================================================
-   2. DUAL TRANSPORT: ONLINE WEBSOCKET + LOCAL BROADCASTCHANNEL
+   2. FLICKER-FREE NETWORK LAYER (ONLINE WS v2 + LOCAL BROADCASTCHANNEL)
 ============================================================================ */
 const Net = {
-  mode: 'local', ws: null, ch: null, code: null, onSync: null, pendingState: null,
-  detectAutoWsUrl() {
-    const manual = document.getElementById('inp-ws-url')?.value?.trim();
-    if (manual) return manual;
-    if (typeof location !== 'undefined' && (location.protocol === 'http:' || location.protocol === 'https:') && location.host && !location.host.includes('googleusercontent') && !location.host.includes('antigravity')) {
-      return (location.protocol === 'https:' ? 'wss://' : 'ws://') + location.host;
+  mode:'local', ws:null, ch:null, code:null, onlineSeats:[0],
+
+  detectWsUrl() {
+    const m = document.getElementById('inp-ws-url')?.value?.trim();
+    if (m) return m;
+    if (typeof location!=='undefined' && (location.protocol==='http:'||location.protocol==='https:') && location.host && !location.host.includes('googleusercontent') && !location.host.includes('antigravity')) {
+      return (location.protocol==='https:'?'wss://':'ws://') + location.host;
     }
     return null;
   },
-  connect(code, seatIdx, onSync) {
-    this.disconnect(); this.code = code; this.onSync = onSync;
-    const wsUrl = this.detectAutoWsUrl();
-    if (wsUrl && typeof WebSocket !== 'undefined') {
+
+  connectCreate(code, initialState) {
+    this.disconnect(); this.code = code;
+    const url = this.detectWsUrl();
+    if (url && typeof WebSocket!=='undefined') {
       try {
-        const ws = new WebSocket(wsUrl);
-        this.ws = ws;
+        const ws = new WebSocket(url); this.ws = ws;
         ws.onopen = () => {
-          this.mode = 'ws';
-          this.updateBadge('Online WS');
-          ws.send(JSON.stringify({ type:'SUBSCRIBE', code, seat:seatIdx }));
-          if (this.pendingState && this.pendingState.roomCode === code) {
-            ws.send(JSON.stringify({ type:'PUSH_STATE', code, state:this.pendingState }));
-            this.pendingState = null;
-          }
+          this.mode = 'ws'; this.setBadge('Online');
+          ws.send(JSON.stringify({ type:'CREATE_ROOM', code, state:initialState }));
         };
-        ws.onmessage = (ev) => { try { const m = JSON.parse(ev.data); if (m.type==='STATE' && this.onSync) this.onSync(m.state); } catch(e){} };
-        ws.onerror = () => { this.mode = 'local'; this.updateBadge('Local Đa-Tab'); };
-        ws.onclose = () => { if (this.mode==='ws') this.updateBadge('Mất kết nối WS'); };
+        ws.onmessage = (ev) => this._handleWsMsg(ev.data);
+        ws.onerror = () => { this.mode='local'; this.setBadge('Local'); };
       } catch(e){}
     }
-    if (typeof BroadcastChannel !== 'undefined') {
-      this.ch = new BroadcastChannel('ktx_4z_' + code);
+    this._bindLocal(code);
+    this._saveLocal(initialState);
+  },
+
+  connectJoin(code, seat, name) {
+    this.disconnect(); this.code = code;
+    const url = this.detectWsUrl();
+    if (url && typeof WebSocket!=='undefined') {
+      try {
+        const ws = new WebSocket(url); this.ws = ws;
+        ws.onopen = () => {
+          this.mode = 'ws'; this.setBadge('Online');
+          ws.send(JSON.stringify({ type:'JOIN_ROOM', code, seat, name }));
+        };
+        ws.onmessage = (ev) => this._handleWsMsg(ev.data);
+        ws.onerror = () => { this.mode='local'; this.setBadge('Local'); this._tryLocalJoin(code, seat, name); };
+        return;
+      } catch(e){}
+    }
+    this._bindLocal(code);
+    this._tryLocalJoin(code, seat, name);
+  },
+
+  _handleWsMsg(raw) {
+    try {
+      const m = JSON.parse(raw);
+      if (m.type === 'ERROR') {
+        const jm = document.getElementById('join-msg');
+        if (jm) jm.textContent = m.text;
+        return;
+      }
+      if (m.type === 'FULL_STATE' && m.state) {
+        G = m.state;
+        if (m.onlineSeats) this.onlineSeats = m.onlineSeats;
+        ACTIVE_STAGE = null;
+        UI.renderAll();
+      } else if (m.type === 'PATCH' && G) {
+        // SURGICAL PATCH — NEVER destroys open puzzles or input focus!
+        if (m.flags) {
+          const changed = JSON.stringify(G.flags || {}) !== JSON.stringify(m.flags);
+          G.flags = m.flags;
+          if (changed && G.layer === 'EXAM') {
+            UI.refreshFlagsWithoutFlicker();
+          }
+        }
+        if (m.playerMeta && G.players[m.senderSeat]) {
+          // Keep our own player untouched, only update other player's public metadata!
+          if (m.senderSeat !== MY_SEAT) G.players[m.senderSeat] = m.playerMeta;
+        }
+        if (m.shopStock) G.shopStock = m.shopStock;
+        if (m.ktxLogAppend) G.ktxLog.push(m.ktxLogAppend);
+        UI.refreshMetaBarsOnly();
+      } else if (m.type === 'CHAT_EVENT' && m.msg && G) {
+        // ZERO-FLICKER CHAT APPEND!
+        G.chat.push(m.msg);
+        UI.appendChatBubble(m.msg);
+        if (m.msg.fromIdx !== MY_SEAT) {
+          SFX.notify();
+          if (UI.mobileTab !== 'chat' || UI.sideTab !== 'chat') UI.setChatUnread(true);
+        }
+      } else if (m.type === 'PRESENCE' && m.onlineSeats) {
+        this.onlineSeats = m.onlineSeats;
+        UI.refreshMetaBarsOnly();
+      }
+    } catch(e){}
+  },
+
+  _bindLocal(code) {
+    if (typeof BroadcastChannel!=='undefined') {
+      this.ch = new BroadcastChannel('ktx_uo_' + code);
       this.ch.onmessage = (ev) => {
         if (!ev.data || this.mode !== 'local') return;
-        if (ev.data.type === 'SYNC') onSync(ev.data.state);
-        if (ev.data.type === 'REQ' && G && G.roomCode === code) this.push(G);
+        this._handleWsMsg(JSON.stringify(ev.data));
       };
     }
-    window.addEventListener('storage', this._onSt);
-    if (this.mode === 'local') this.updateBadge('Local Đa-Tab');
+    this.setBadge('Local');
   },
-  _onSt(e) {
-    if (!Net.code || Net.mode !== 'local' || e.key !== 'ktx_4z_st_' + Net.code || !e.newValue) return;
-    try { if (Net.onSync) Net.onSync(JSON.parse(e.newValue)); } catch(err){}
+  _saveLocal(st) { try { localStorage.setItem('ktx_uo_st_' + st.roomCode, JSON.stringify(st)); } catch(e){} },
+  _tryLocalJoin(code, seat, name) {
+    try {
+      const raw = localStorage.getItem('ktx_uo_st_' + code);
+      if (raw) {
+        G = JSON.parse(raw);
+        if (G.players[seat]) G.players[seat].realName = name || G.players[seat].realName;
+        UI.renderAll();
+      } else {
+        const jm = document.getElementById('join-msg');
+        if (jm) jm.textContent = `Không tìm thấy phòng ${code}.`;
+      }
+    } catch(e){}
   },
-  push(st) {
-    if (!st || !st.roomCode) return;
-    if (this.ws && this.ws.readyState === 1) { try { this.ws.send(JSON.stringify({ type:'PUSH_STATE', code:st.roomCode, state:st })); return; } catch(e){} }
-    if (this.ws && this.ws.readyState === 0) { this.pendingState = st; }
-    try { localStorage.setItem('ktx_4z_st_' + st.roomCode, JSON.stringify(st)); } catch(e){}
-    if (this.ch) { try { this.ch.postMessage({ type:'SYNC', state:st }); } catch(e){} }
+
+  sendPlayerUpdate(flagPatch = null, ktxLogAppend = null) {
+    if (!G) return;
+    const payload = {
+      type: 'PLAYER_UPDATE',
+      code: G.roomCode,
+      senderSeat: MY_SEAT,
+      playerData: G.players[MY_SEAT],
+      playerMeta: G.players[MY_SEAT],
+      flagPatch,
+      flags: G.flags,
+      shopStock: G.shopStock,
+      ktxLogAppend
+    };
+    if (this.ws && this.ws.readyState === 1) {
+      this.ws.send(JSON.stringify(payload));
+    } else {
+      this._saveLocal(G);
+      if (this.ch) try { this.ch.postMessage({ type:'PATCH', ...payload }); } catch(e){}
+    }
   },
-  copyInviteLink() {
-    if (!G || !G.roomCode) return;
-    const base = (typeof location !== 'undefined' && location.origin && location.origin !== 'null') ? `${location.origin}${location.pathname}?room=${G.roomCode}` : G.roomCode;
-    if (navigator.clipboard) navigator.clipboard.writeText(base).then(() => alert('Đã copy link mời: ' + base)).catch(() => prompt('Copy link mời:', base));
-    else prompt('Copy link mời:', base);
+
+  sendHostSync(allowAnyForFinish = false, preservePlayerSlices = true) {
+    if (!G) return;
+    if (this.ws && this.ws.readyState === 1) {
+      this.ws.send(JSON.stringify({ type:'HOST_SYNC', code:G.roomCode, state:G, allowAnyForFinish, preservePlayerSlices }));
+    } else {
+      this._saveLocal(G);
+      if (this.ch) try { this.ch.postMessage({ type:'FULL_STATE', state:G }); } catch(e){}
+    }
   },
-  pullLocal() {
-    if (this.ch) { try { this.ch.postMessage({ type:'REQ' }); } catch(e){} }
-    try { const r = localStorage.getItem('ktx_4z_st_' + this.code); if (r) return JSON.parse(r); } catch(e){}
-    return null;
+
+  sendChat(chatMsg) {
+    if (!G) return;
+    if (this.ws && this.ws.readyState === 1) {
+      this.ws.send(JSON.stringify({ type:'CHAT_MSG', code:G.roomCode, msg:chatMsg }));
+    } else {
+      G.chat.push(chatMsg);
+      this._saveLocal(G);
+      UI.appendChatBubble(chatMsg);
+      if (this.ch) try { this.ch.postMessage({ type:'CHAT_EVENT', msg:chatMsg }); } catch(e){}
+    }
   },
-  updateBadge(t){ const b=document.getElementById('hdr-net-badge'); if(b) b.textContent=t; },
+
+  copyInvite() {
+    if (!G) return;
+    const url = (typeof location!=='undefined' && location.origin && location.origin!=='null') ? `${location.origin}${location.pathname}?room=${G.roomCode}` : G.roomCode;
+    if (navigator.clipboard) navigator.clipboard.writeText(url).then(() => alert('Đã copy link mời: ' + url)).catch(() => prompt('Copy link mời:', url));
+    else prompt('Copy link mời:', url);
+  },
+
+  setBadge(t){ const b=document.getElementById('hdr-net-badge'); if(b) b.textContent=t; },
   disconnect() {
-    if (this.ws) { try { this.ws.close(); } catch(e){} this.ws = null; }
-    if (this.ch) { try { this.ch.close(); } catch(e){} this.ch = null; }
-    window.removeEventListener('storage', this._onSt);
-    this.mode = 'local'; this.code = null;
+    if (this.ws) { try { this.ws.close(); } catch(e){} this.ws=null; }
+    if (this.ch) { try { this.ch.close(); } catch(e){} this.ch=null; }
+    this.mode='local'; this.code=null;
   }
 };
 
 /* ============================================================================
-   3. ITEMS, SHOP, DEATH SCREENS, GLYPHS, SVG ART & 50-BOOK CATALOG
+   3. UNDERWORLD OFFICE-STYLE ILLUSTRATED SVG SCENES & CHARACTER BUSTS
+============================================================================ */
+function svgNpcBust(color = '#4a3548', hasGlasses = false) {
+  return `<svg viewBox="0 0 48 48" class="w-11 h-11 shrink-0 rounded-2xl border-2 border-[#0c0d14]" style="background:${color}">
+    <path d="M10,48 L12,33 C12,26 36,26 36,33 L38,48 Z" fill="#232638" stroke="#0c0d14" stroke-width="2.5"/>
+    <circle cx="24" cy="20" r="11" fill="#f3ece0" stroke="#0c0d14" stroke-width="2.5"/>
+    <path d="M13,18 C15,7 33,7 35,18 C30,13 18,13 13,18 Z" fill="#1e1b26" stroke="#0c0d14" stroke-width="2"/>
+    <circle cx="20" cy="21" r="2.2" fill="#0c0d14"/><circle cx="28" cy="21" r="2.2" fill="#0c0d14"/>
+    ${hasGlasses ? '<circle cx="20" cy="21" r="4" fill="none" stroke="#0c0d14" stroke-width="1.5"/><circle cx="28" cy="21" r="4" fill="none" stroke="#0c0d14" stroke-width="1.5"/><line x1="24" y1="21" x2="24" y2="21" stroke="#0c0d14" stroke-width="1.5"/>' : ''}
+  </svg>`;
+}
+
+function svgRoomIllustration(zoneOrView, title) {
+  const palettes = {
+    KTX: ['#171a2c','#25243b','#ebb05b'],
+    Z1:  ['#1d171c','#2d2224','#ebb05b'],
+    Z2:  ['#151a24','#222a36','#8da9c4'],
+    Z3:  ['#171526','#25203b','#c4a4e0'],
+    Z4:  ['#121d1f','#1c2c2e','#5ec9a7']
+  };
+  const [c1, c2, acc] = palettes[zoneOrView] || palettes.KTX;
+  let props = '';
+  if (zoneOrView === 'KTX') {
+    props = `<rect x="42" y="26" width="96" height="72" rx="4" fill="#0f1322" stroke="#363c5a" stroke-width="3"/>
+      <circle cx="110" cy="48" r="12" fill="#f3ece0" opacity="0.85"/>
+      <rect x="200" y="76" width="120" height="44" fill="#2c2427" stroke="#0b0c12" stroke-width="3"/>
+      <circle cx="260" cy="58" r="28" fill="${acc}" opacity="0.22"/>
+      <path d="M250,76 L270,76 L266,54 L254,54 Z" fill="${acc}" stroke="#0b0c12" stroke-width="2.5"/>`;
+  } else if (zoneOrView === 'Z1') {
+    props = `<rect x="48" y="22" width="76" height="98" rx="3" fill="#271d1a" stroke="#0b0c12" stroke-width="3"/>
+      <circle cx="86" cy="70" r="14" fill="none" stroke="${acc}" stroke-width="2.5"/>
+      <rect x="190" y="74" width="130" height="46" fill="#2b211f" stroke="#0b0c12" stroke-width="3"/>
+      <rect x="215" y="68" width="38" height="6" fill="#f3ece0"/>
+      <circle cx="290" cy="54" r="32" fill="${acc}" opacity="0.2"/>`;
+  } else if (zoneOrView === 'Z2') {
+    props = `<path d="M40,26 L120,26 L108,82 L52,90 Z" fill="#12161f" stroke="#475569" stroke-width="2" stroke-dasharray="4,3"/>
+      <text x="64" y="62" fill="#ebb05b" font-size="16">☽ ❖ ☩</text>
+      <rect x="240" y="18" width="16" height="62" fill="#2d3748" stroke="#0b0c12" stroke-width="2.5"/>
+      <rect x="226" y="88" width="44" height="30" rx="4" fill="#3a2824" stroke="#0b0c12" stroke-width="3"/>`;
+  } else if (zoneOrView === 'Z3') {
+    props = `<rect x="70" y="64" width="110" height="54" fill="#2a233d" stroke="#0b0c12" stroke-width="3"/>
+      <g fill="#f3ece0" opacity="0.85"><rect x="85" y="72" width="12" height="12"/><rect x="109" y="72" width="12" height="12"/><rect x="97" y="84" width="12" height="12"/><rect x="121" y="84" width="12" height="12"/></g>
+      <rect x="235" y="22" width="65" height="98" rx="4" fill="#12101e" stroke="#4c436b" stroke-width="3"/>`;
+  } else {
+    props = `<rect x="44" y="34" width="108" height="70" rx="6" fill="#141e21" stroke="#334c52" stroke-width="3"/>
+      <rect x="58" y="48" width="80" height="16" rx="3" fill="#091012"/><line x1="92" y1="48" x2="92" y2="64" stroke="#df5360" stroke-width="3"/>
+      <path d="M210,30 Q240,60 220,108" stroke="#df5360" stroke-width="3.5" fill="none"/>
+      <path d="M230,30 Q260,70 250,108" stroke="#ebb05b" stroke-width="3.5" fill="none"/>
+      <path d="M255,30 Q235,75 275,108" stroke="#5ec9a7" stroke-width="3.5" fill="none"/>`;
+  }
+  return `<div class="scene-frame">
+    <svg viewBox="0 0 360 128" class="w-full h-auto block">
+      <defs><linearGradient id="g_${zoneOrView}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs>
+      <rect width="360" height="128" fill="url(#g_${zoneOrView})"/>
+      <rect x="0" y="108" width="360" height="20" fill="#0b0c13"/>
+      ${props}
+      <rect x="0" y="0" width="360" height="24" fill="#0a0b12" opacity="0.65"/>
+      <text x="12" y="16" fill="#f3ece0" font-size="11" font-weight="700">${title}</text>
+    </svg>
+  </div>`;
+}
+
+/* ============================================================================
+   4. ITEMS, SHOP, DEATH SCREENS, 50 BOOKS & 4-FLOOR CO-OP ENGINE
 ============================================================================ */
 const BLIND_ITEMS = [
-  { id:'mirror',   name:'Gương bỏ túi nhựa',    eff:'gaze' },
-  { id:'thermos',  name:'Bình giữ nhiệt inox',  eff:'cold' },
-  { id:'lighter',  name:'Bật lửa ga cũ',        eff:'fire' },
-  { id:'brush',    name:'Bàn chải đánh răng',   eff:'cleanse' },
-  { id:'plunger',  name:'Cây thụt bồn cầu',     eff:'pull' },
-  { id:'cable',    name:'Sợi dây sạc cũ',       eff:'wire' },
-  { id:'clipper',  name:'Kéo cắt móng tay',     eff:'cut' },
-  { id:'compass',  name:'Móc khóa la bàn nhựa', eff:'sense' },
-  { id:'keychain', name:'Chùm chìa khóa rỉ',    eff:'lock' },
-  { id:'tape',     name:'Cuộn băng keo đen',    eff:'seal' },
-  { id:'none',     name:'Tay không',            eff:'none' }
+  { id:'mirror', name:'Gương bỏ túi nhựa', eff:'gaze' },
+  { id:'thermos', name:'Bình giữ nhiệt inox', eff:'cold' },
+  { id:'lighter', name:'Bật lửa ga cũ', eff:'fire' },
+  { id:'brush', name:'Bàn chải đánh răng', eff:'cleanse' },
+  { id:'plunger', name:'Cây thụt bồn cầu', eff:'pull' },
+  { id:'cable', name:'Sợi dây sạc cũ', eff:'wire' },
+  { id:'clipper', name:'Kéo cắt móng tay', eff:'cut' },
+  { id:'compass', name:'Móc khóa la bàn nhựa', eff:'sense' },
+  { id:'none', name:'Tay không', eff:'none' }
 ];
 function rollBlindItem(){ return Math.random()<0.30 ? {...BLIND_ITEMS[BLIND_ITEMS.length-1]} : {...BLIND_ITEMS[Math.floor(Math.random()*(BLIND_ITEMS.length-1))]}; }
 
 const SHOP_ITEMS = [
   { id:'water',    name:'Nước khoáng đóng chai',      desc:'Hồi +8 Mức độ khỏe mạnh.', price:2, stock:6, inExam:true },
   { id:'gauze',    name:'Băng gạc & sát trùng',       desc:'Hồi +16 Mức độ khỏe mạnh.', price:4, stock:4, inExam:true },
-  { id:'appraise', name:'Kính [Đánh giá] Đề thi',     desc:'Hiển thị Cấp độ ẩn (E–S) của 3 Quyển lúc 08:00.', price:10, stock:1, inExam:false },
+  { id:'appraise', name:'Kính [Đánh giá] Đề thi',     desc:'Hiển thị Cấp độ ẩn (E–S) lúc 08:00.', price:10, stock:1, inExam:false },
   { id:'calm',     name:'Thuốc trấn tĩnh đậm đặc',    desc:'Hồi +26 Mức độ khỏe mạnh.', price:12, stock:2, inExam:true },
   { id:'talisman', name:'Bùa vàng đuổi quỷ (Thấp)',   desc:'Hồi +12 KM, đỡ đòn vật lý nhẹ.', price:15, stock:2, inExam:true },
   { id:'regen',    name:'Huyết thanh tái tạo tứ chi', desc:'Phục hồi thương tật vĩnh viễn.', price:50, stock:1, inExam:false }
@@ -335,20 +617,11 @@ const DEATH_VARIANTS = {
 };
 
 const DIAL_GLYPHS = ['☀','☽','✦','❖','☩','◈','△','◉'];
-
-const SVG_ART = {
-  portrait: `<svg viewBox="0 0 320 150" class="w-full max-w-md mx-auto rounded-lg border border-zinc-700 bg-zinc-950">
-    <rect width="320" height="150" fill="#120d10"/><rect x="8" y="8" width="304" height="134" fill="none" stroke="#57433c" stroke-width="2.5"/>
-    <circle cx="60" cy="52" r="22" fill="#1c1917" stroke="#a8a29e" stroke-width="1.5"/>
-    <line x1="60" y1="52" x2="60" y2="35" stroke="#e4e4e7" stroke-width="2"/><line x1="60" y1="52" x2="74" y2="52" stroke="#dc2626" stroke-width="2"/>
-    <text x="60" y="90" text-anchor="middle" fill="#78716c" font-size="10" font-family="monospace">03:00</text>
-    <g fill="#e4e4e7"><circle cx="152" cy="54" r="8"/><rect x="145" y="64" width="14" height="32" rx="3"/>
-    <circle cx="202" cy="54" r="8"/><rect x="195" y="64" width="14" height="32" rx="3"/>
-    <circle cx="252" cy="54" r="8"/><rect x="245" y="64" width="14" height="32" rx="3"/></g>
-    <g fill="#09090b" opacity="0.92"><polygon points="145,96 159,96 138,130 122,130"/><polygon points="195,96 209,96 188,130 172,130"/>
-    <polygon points="245,96 259,96 238,130 222,130"/><polygon points="272,96 288,96 276,130 256,130" fill="#450a0a"/></g>
-  </svg>`
-};
+const TRAP_FLOOR_MAPS = [
+  [ [1,1,0,0,0], [0,0,0,1,1], [0,1,1,1,0], [0,0,0,0,0], [0,1,1,1,1] ],
+  [ [0,0,0,0,0], [0,1,1,1,0], [0,0,1,0,0], [1,0,1,1,1], [0,0,0,1,1] ],
+  [ [1,0,0,0,0], [1,0,1,1,0], [0,0,0,1,1], [0,1,0,0,0], [0,1,1,1,0] ]
+];
 
 const FIFTY_BOOKS = [
   { id:'B01', fw:'F1', grade:'C', cr:2, title:'Tham quan đời sống văn hóa thôn quê', intro:'Ngôi làng tường trình chìm trong sương núi đêm trăng tròn.', pastYear:'1982', place:'Thôn Bạch Môn', npcs:['Tống Trường Sinh','Chu Quế Lan','Lý Kiến Quốc','Thẩm Yến'], death:'BELONG', chessKind:'A', dial:[1,3,4], trapSeed:0, freq:'96.4' },
@@ -411,315 +684,218 @@ EXTRA_45.forEach((e, i) => {
     pastYear:e[5], place:e[6], npcs:e[7], death:e[8],
     chessKind: i%2===0 ? 'A' : 'B',
     dial: [(i*3+1)%8, (i*5+2)%8, (i*7+4)%8],
-    trapSeed: i%3,
-    freq: `${91 + (i%8)}.${2 + (i%4)*2}`,
+    trapSeed: i%3, freq: `${91+(i%8)}.${2+(i%4)*2}`,
     isCold: e[1]==='F3' && e[8]==='FROZEN'
   });
 });
 
-const TRAP_FLOOR_MAPS = [
-  [ [1,1,0,0,0], [0,0,0,1,1], [0,1,1,1,0], [0,0,0,0,0], [0,1,1,1,1] ],
-  [ [0,0,0,0,0], [0,1,1,1,0], [0,0,1,0,0], [1,0,1,1,1], [0,0,0,1,1] ],
-  [ [1,0,0,0,0], [1,0,1,1,0], [0,0,0,1,1], [0,1,0,0,0], [0,1,1,1,0] ]
-];
-
-/* ============================================================================
-   4. 4-FLOOR / 4-ZONE INTERLOCKED CO-OP MAP BUILDER (SCALES FOR 2, 3, OR 4 PLAYERS!)
-      - 4 Players: #1 -> Zone 1, #2 -> Zone 2, #3 -> Zone 3, #4 -> Zone 4 (4 isolated floors!)
-      - 3 Players: #1 -> Zone 1, #2 -> Zone 2, #3 -> Zone 3 + Zone 4
-      - 2 Players: #1 -> Zone 1 + Zone 3, #2 -> Zone 2 + Zone 4
-      CIRCULAR DEPENDENCY WEB (Zone 1 <-> Zone 2 <-> Zone 3 <-> Zone 4):
-        - Zone 2 has Wall Glyphs -> unlocks Zone 1's 3-Ring Dial -> opens Zone 1 Inner Room (5x5 Trap Blueprint for Zone 3!)
-        - Zone 3 has 6x6 Mate-in-2 Chess -> drops Brass Key down chute into Zone 2's Iron Box -> opens Zone 2 Inner Room (Acrostic Poem + Radio Tail!)
-        - Zone 2 has Auxiliary Breaker (ON/OFF) -> changes Zone 4's Deductive Zebra Wire Box!
-        - Zone 1 (Thermometer/Receipt) + Zone 2 (Tail) -> gives Zone 4's exact Radio Frequency -> unlocks Zone 4 Master Power Switch!
-        - Zone 3 crosses Blind 5x5 Floor (guided by Zone 1's Blueprint) + Zone 4 enables Master Power -> opens Final Convergence Code!
-============================================================================ */
-function assignZonesForPlayers(count) {
-  if (count === 4) return [['Z1'], ['Z2'], ['Z3'], ['Z4']];
-  if (count === 3) return [['Z1'], ['Z2'], ['Z3','Z4']];
-  return [['Z1','Z3'], ['Z2','Z4']];
-}
-function zoneLabel(zones) {
-  const m = { Z1:'Tầng 1 (Sảnh & Lưu Trữ)', Z2:'Tầng 2 (Vữa Tróc & Hộp Sắt)', Z3:'Tầng 3 (Phòng Cờ & Sàn Đá)', Z4:'Tầng 4 (Hầm Kỹ Thuật & Radio)' };
-  return zones.map(z => m[z]).join(' + ');
-}
+function assignZones(cnt){ if(cnt===4) return [['Z1'],['Z2'],['Z3'],['Z4']]; if(cnt===3) return [['Z1'],['Z2'],['Z3','Z4']]; return [['Z1','Z3'],['Z2','Z4']]; }
+function zoneName(z){ return {Z1:'Tầng 1',Z2:'Tầng 2',Z3:'Tầng 3',Z4:'Tầng 4'}[z]||z; }
 
 function build4ZoneExam(book) {
-  const [n1, n2, n3, nHidden] = book.npcs;
-  const g0 = DIAL_GLYPHS[book.dial[0]], g1 = DIAL_GLYPHS[book.dial[1]], g2 = DIAL_GLYPHS[book.dial[2]];
-  const trapGrid = TRAP_FLOOR_MAPS[book.trapSeed % TRAP_FLOOR_MAPS.length];
-  const [fMaj, fMin] = (book.freq || '96.4').split('.');
-
+  const [n1,n2,n3,nHidden] = book.npcs;
+  const g0=DIAL_GLYPHS[book.dial[0]], g1=DIAL_GLYPHS[book.dial[1]], g2=DIAL_GLYPHS[book.dial[2]];
+  const [fMaj,fMin] = (book.freq||'96.4').split('.');
   const docs = {
-    z1_receipt: `Hóa đơn viết tay — ngày 14/08/${book.pastYear}:\n“Giao 1 hộp sắt kín, 3 thước vải đỏ cho ${n1} tại ${book.place} sau 22:00. Không ghi tên người nhận. Mã trạm thu: ${fMaj}.”`,
-    z2_wall: `Vết khắc cạn sau lớp vữa tróc:\n“Vòng ngoài: ${g0}  |  Vòng giữa: ${g1}  |  Vòng trong: ${g2}”\nGóc dưới gạch chéo 3 nét kèm dòng: “Hộp sắt đặt dưới viên gạch số 4 thông ống thả từ tầng trên.”`,
-    z2_tail: `Mẩu giấy kẹp trong khung tranh:\n“Kênh liên lạc thật kết thúc bằng .${fMin} MHz — không phải 108.4.”`,
-    z4_wireRules: `Trang 14 Sổ kỹ thuật (${book.pastYear}):\n• Dây ĐỎ nối cực nằm ngay trên dây TRẮNG.\n• Dây XANH không nằm ở cực #1 và không nối thẳng đối diện (#2).\n• Nếu cầu dao phụ ở Tầng 2 đang TẮT, dây VÀNG nối cực #4; nếu đang BẬT, dây VÀNG nối cực #1.`
+    z1_receipt:`Hóa đơn viết tay — ngày 14/08/${book.pastYear}:\n“Giao 1 hộp sắt kín, 3 thước vải đỏ cho ${n1} tại ${book.place} sau 22:00. Không ghi tên người nhận. Mã trạm thu: ${fMaj}.”`,
+    z2_wall:`Vết khắc cạn sau lớp vữa tróc:\n“Vòng ngoài: ${g0}  |  Vòng giữa: ${g1}  |  Vòng trong: ${g2}”\nGóc dưới khắc: “Hộp sắt đặt dưới viên gạch số 4 thông ống thả từ tầng trên.”`,
+    z2_tail:`Mẩu giấy kẹp khung tranh:\n“Kênh liên lạc thật kết thúc bằng .${fMin} MHz — không phải 108.4.”`,
+    z4_wireRules:`Trang 14 Sổ kỹ thuật (${book.pastYear}):\n• Dây ĐỎ nối cực ngay trên dây TRẮNG.\n• Dây XANH không nằm ở cực #1 và không nối đối diện (#2).\n• Nếu cầu dao phụ ở Tầng 2 đang TẮT, dây VÀNG nối cực #4; nếu đang BẬT, dây VÀNG nối cực #1.`
   };
-
   return {
-    book, place: book.place, pastYear: book.pastYear, deathKind: book.death, isCold: !!book.isCold,
-    dialSol: book.dial, chessKind: book.chessKind, trapGrid, freq: book.freq || '96.4', docs,
+    book, place:book.place, pastYear:book.pastYear, deathKind:book.death, isCold:!!book.isCold,
+    dialSol:book.dial, chessKind:book.chessKind, trapGrid:TRAP_FLOOR_MAPS[book.trapSeed%3], freq:book.freq||'96.4', docs,
     npcs: {
-      npc_z1: {
-        zone:'Z1', room:'z1_a', name:n1, hidden:false,
-        greet:`${n1} đứng quay lưng bên bàn gỗ: “Trời tối rồi, tầng này sắp đóng cửa.”`,
+      npc_z1:{ zone:'Z1', room:'z1_a', name:n1, color:'#4c2e3b', glasses:true, hidden:false,
+        greet:`“Trời tối rồi, tầng này sắp đóng cửa. Cậu còn đứng đây làm gì?”`,
         qa:[
-          { q:`Hỏi về mã trạm thu và chuyện xảy ra năm ${book.pastYear}`, r:[
-            `“Sổ sách cũ cả rồi, tôi không giữ.”`,
-            `“Tờ hóa đơn cũ vẫn kẹt dưới mặt kính bàn kia kìa.”`,
-            `“Đừng dại nghe theo tiếng gọi ở tầng 4 kênh 108.4 — mã đầu kênh thật là ${fMaj}.”`
-          ] },
-          { q:'Hỏi thứ tự 3 vòng ký hiệu ổ đồng', r:[
-            `“Tôi không nhớ rõ.”`,
-            `“Hình như là ${DIAL_GLYPHS[(book.dial[0]+2)%8]} — ${DIAL_GLYPHS[(book.dial[1]+3)%8]} — ${DIAL_GLYPHS[(book.dial[2]+1)%8]}.”`, // LIE!
-            `${n1} khép sổ lại, không nói thêm.`
-          ] }
-        ]
-      },
-      npc_z2: {
-        zone:'Z2', room:'z2_a', name:n2, hidden:false,
-        greet:`${n2} ngồi sát mảng tường bong vữa, mắt nhìn xuống chiếc hộp sắt dưới góc phòng.`,
-        qa:[
-          { q:'Hỏi về chiếc hộp sắt dưới viên gạch số 4', r:[
-            `“Lúc nào tôi mở ra cũng trống không.”`,
-            `“Phía trên trần ngay chỗ đó có một ống sắt nhỏ thông lên Tầng 3.”`,
-            `“Còn cầu dao phụ trên vách kia nối thẳng xuống mạch dây ở Tầng 4 — bật hay tắt đều làm đổi mạch dưới đó.”`
-          ] }
-        ]
-      },
-      npc_z3: {
-        zone:'Z3', room:'z3_a', name:n3, hidden:false,
-        greet:`${n3} cầm mảnh phấn trắng vạch ô vuông méo mó xuống nền đá.`,
-        qa:[
-          { q:'Hỏi về hành lang sàn đá 5×5 phía trong', r:[
-            `“Đừng tự bước vào nếu không có bản vẽ chịu lực.”`,
-            `“Một nửa số phiến đá bên dưới rỗng toang.”`,
-            `“Bản vẽ 5×5 bị khóa trong phòng lưu trữ ở Tầng 1. Còn giải xong bàn cờ 6×6 ở đây sẽ có chìa khóa thả qua ống sắt xuống Tầng 2.”`
-          ] }
-        ]
-      },
-      npc_hidden: {
-        zone:'Z1', room:'z1_b', name:nHidden, hidden:true,
-        greet:`Sau tiếng gõ thứ ba lên viên gạch lỏng, bóng dáng ${nHidden} hiện ra sát góc phòng lưu trữ.`,
-        qa:[
-          { q:'Xem tờ giấy họ chìa ra', r:[
-            `“Chữ cái đầu 4 dòng thơ trên khung tranh ở Tầng 2 ghép cùng 4 chữ số năm ${book.pastYear} là mật mã khép kín toàn bộ các tầng.”`
-          ] }
-        ]
-      }
+          { q:`Hỏi về mã trạm thu và năm ${book.pastYear}`, r:[`“Sổ sách cũ cả rồi.”`,`“Tờ hóa đơn cũ vẫn kẹt dưới mặt kính bàn kia.”`,`“Đừng nghe tiếng gọi ở tầng 4 kênh 108.4 — đầu kênh thật là ${fMaj}.”`] },
+          { q:'Hỏi thứ tự 3 vòng ký hiệu ổ đồng', r:[`“Không nhớ rõ.”`,`“Hình như là ${DIAL_GLYPHS[(book.dial[0]+2)%8]} — ${DIAL_GLYPHS[(book.dial[1]+3)%8]} — ${DIAL_GLYPHS[(book.dial[2]+1)%8]}.”`,`${n1} khép sổ lại, không đáp thêm.`] }
+        ] },
+      npc_z2:{ zone:'Z2', room:'z2_a', name:n2, color:'#2d3e4f', glasses:false, hidden:false,
+        greet:`“Lúc nào tôi mở chiếc hộp sắt kia ra cũng trống không...”`,
+        qa:[{ q:'Hỏi về chiếc hộp sắt và cầu dao phụ trên vách', r:[`“Ống sắt trên trần thông thẳng lên Tầng 3.”`,`“Cầu dao phụ trên vách nối xuống hộp dây ở Tầng 4.”`,`“Bật hay tắt cầu dao này sẽ đổi vị trí dây Vàng dưới Tầng 4.”`] }] },
+      npc_z3:{ zone:'Z3', room:'z3_a', name:n3, color:'#3b3154', glasses:false, hidden:false,
+        greet:`“Đừng tự bước lên sàn đá phía trong nếu không có bản vẽ chịu lực.”`,
+        qa:[{ q:'Hỏi về bản vẽ sàn đá 5×5 và bàn cờ', r:[`“Một nửa số phiến đá bên dưới rỗng toang.”`,`“Bản vẽ 5×5 bị khóa trong Phòng Lưu Trữ ở Tầng 1.”`,`“Giải xong bàn cờ 6×6 ở đây sẽ có chìa khóa thả qua ống sắt xuống Tầng 2.”`] }] },
+      npc_hidden:{ zone:'Z1', room:'z1_b', name:nHidden, color:'#26332f', glasses:true, hidden:true,
+        greet:`“Chữ cái đầu 4 dòng thơ trên khung tranh ở Tầng 2 ghép cùng năm ${book.pastYear} là mật mã khép kín 4 tầng.”`,
+        qa:[{ q:'Nhận tờ giấy từ tay họ', r:[`“Mật mã đầy đủ: FOUR${book.pastYear}.”`] }] }
     },
-
     rooms: {
-      // ===== TẦNG 1 (Z1) =====
-      z1_a: {
-        zone:'Z1', name:`Tầng 1 — Tiền Sảnh (${book.pastYear})`, x:160, y:105, links:['z1_b'],
-        desc:`Ánh đèn dây tóc vàng cũ rọi xuống bàn gỗ có tờ hóa đơn kẹt dưới mặt kính, một chiếc lịch ghi năm ${book.pastYear} và cánh cửa phòng lưu trữ khóa bằng ổ đồng 3 vòng ký hiệu.`,
+      z1_a:{ zone:'Z1', name:`Tầng 1 • Tiền Sảnh (${book.pastYear})`, links:['z1_b'],
+        desc:`Ánh đèn vàng rọi bàn gỗ có tờ hóa đơn kẹt dưới mặt kính, lịch tường năm ${book.pastYear} và cửa phòng lưu trữ khóa bằng ổ đồng 3 vòng ký hiệu.`,
         actions:[
-          { id:'z1_receipt', label:'Nhặt tờ hóa đơn kẹt dưới mặt kính bàn' },
-          { id:'z1_dial', label:'Xoay ổ đồng 3 vòng ký hiệu trên cửa phòng lưu trữ', puzzle:{ type:'dial' } },
-          { id:'z1_search', label:'Lục ngăn tủ nhỏ dưới chân lịch treo tường' },
-          { id:'end_bail', label:'Đập vỡ cửa sổ sảnh thoát ra ngoài sương' }
-        ]
-      },
-      z1_b: {
-        zone:'Z1', name:'Tầng 1 — Phòng Lưu Trữ Kín', x:480, y:105, links:['z1_a'],
-        lockedBy:'z1VaultOpen', lockHint:'Khóa bằng ổ đồng 3 vòng ký hiệu ở Tiền Sảnh Tầng 1.',
-        desc:`Phòng kín nồng mùi mực cũ. Trên tường treo bản vẽ sơ đồ chịu lực 5×5 của sàn đá Tầng 3. Góc phòng có một viên gạch lát bị lỏng mép.`,
+          { id:'z1_receipt', label:'Nhặt tờ hóa đơn dưới mặt kính bàn' },
+          { id:'z1_dial', label:'Xoay ổ đồng 3 vòng ký hiệu', puzzle:{ type:'dial' } },
+          { id:'z1_search', label:'Lục ngăn tủ dưới chân lịch tường' },
+          { id:'end_bail', label:'Đập cửa sổ sảnh thoát sớm ra ngoài' }
+        ] },
+      z1_b:{ zone:'Z1', name:'Tầng 1 • Phòng Lưu Trữ Kín', links:['z1_a'], lockedBy:'z1VaultOpen', lockHint:'Khóa bằng ổ đồng 3 vòng ký hiệu ở Tiền Sảnh.',
+        desc:`Trên tường treo bản vẽ sơ đồ chịu lực 5×5 của sàn đá Tầng 3. Góc phòng có một viên gạch lát bị lỏng mép.`,
         actions:[
-          { id:'z1_blueprint', label:'Xem bản vẽ sàn chịu lực 5×5 trên tường', puzzle:{ type:'trap_blueprint' } },
-          { id:'z1_ritual', label:'Gõ nhẹ một nhịp vào viên gạch lỏng góc phòng' },
-          { id:'final_code_act', label:'Nhập mật mã khép kín vòng lặp các tầng', puzzle:{ type:'final_code' }, reqFlag:'readyFinal' }
-        ]
-      },
-
-      // ===== TẦNG 2 (Z2) =====
-      z2_a: {
-        zone:'Z2', name:'Tầng 2 — Hành Lang Vữa Tróc', x:160, y:105, links:['z2_b'],
-        desc:`Mảng tường bên phải bong vữa lộ vết khắc chìm. Trên vách trái có cầu dao phụ gỉ sét; góc sàn dưới viên gạch số 4 có chiếc hộp sắt nằm ngay dưới miệng ống sắt thông từ Tầng 3.`,
+          { id:'z1_blueprint', label:'Xem bản vẽ sàn chịu lực 5×5', puzzle:{ type:'trap_blueprint' } },
+          { id:'z1_ritual', label:'Gõ nhẹ một nhịp vào viên gạch lỏng' },
+          { id:'final_code_act', label:'Nhập mật mã đồng bộ 4 tầng', puzzle:{ type:'final_code' }, reqFlag:'readyFinal' }
+        ] },
+      z2_a:{ zone:'Z2', name:'Tầng 2 • Hành Lang Vữa Tróc', links:['z2_b'],
+        desc:`Vách phải bong vữa lộ vết khắc chìm. Vách trái có cầu dao phụ gỉ sét; dưới gạch số 4 có hộp sắt nằm ngay dưới miệng ống thông từ Tầng 3.`,
         actions:[
-          { id:'z2_wall', label:'Ghé sát soi vết khắc sau lớp vữa tróc' },
-          { id:'z2_breaker', label:'Kéo / Đẩy cầu dao phụ trên vách trái' },
-          { id:'z2_ironbox', label:'Mở chiếc hộp sắt dưới viên gạch số 4' },
+          { id:'z2_wall', label:'Soi vết khắc sau lớp vữa tróc' },
+          { id:'z2_breaker', label:'Gạt cầu dao phụ trên vách trái' },
+          { id:'z2_ironbox', label:'Mở chiếc hộp sắt dưới gạch số 4' },
           { id:'z2_trap', label:'Mở cánh cửa hẹp không biển số ở góc tối' },
-          { id:'end_bail', label:'Cạy cửa thoát hiểm bên hông rời khỏi khu vực' }
-        ]
-      },
-      z2_b: {
-        zone:'Z2', name:'Tầng 2 — Phòng Tranh Kín', x:480, y:105, links:['z2_a'],
-        lockedBy:'z2RoomOpen', lockHint:'Ổ khóa đồng gỉ chặt — cần chiếc chìa khóa vừa khít.',
-        desc:`Giữa phòng treo bức họa đóng khung nứt khắc bốn dòng thơ tiếng Anh. Phía góc phòng có bàn đọc hồ sơ cũ.`,
+          { id:'end_bail', label:'Cạy cửa thoát hiểm bên hông rời khu vực' }
+        ] },
+      z2_b:{ zone:'Z2', name:'Tầng 2 • Phòng Tranh Kín', links:['z2_a'], lockedBy:'z2RoomOpen', lockHint:'Ổ khóa đồng gỉ chặt — cần đúng chiếc chìa khóa.',
+        desc:`Giữa phòng treo bức họa đóng khung nứt khắc 4 dòng thơ tiếng Anh, phía dưới có hộc bàn cũ.`,
         actions:[
-          { id:'z2_ib', label:'Quan sát bức họa & bốn dòng thơ tiếng Anh', puzzle:{ type:'ib_acrostic' } },
+          { id:'z2_ib', label:'Đọc 4 dòng thơ trên khung tranh nứt', puzzle:{ type:'ib_acrostic' } },
           { id:'z2_search', label:'Lục hộc bàn gỗ dưới khung tranh' },
-          { id:'final_code_act', label:'Nhập mật mã khép kín vòng lặp các tầng', puzzle:{ type:'final_code' }, reqFlag:'readyFinal' }
-        ]
-      },
-
-      // ===== TẦNG 3 (Z3) =====
-      z3_a: {
-        zone:'Z3', name:'Tầng 3 — Phòng Cờ & Ống Thả', x:160, y:105, links:['z3_b'],
-        desc:`Giữa phòng đặt bàn cờ vua 6×6 bày sẵn thế cờ dở dang. Sát góc tường có một miệng ống sắt tròn dẫn thẳng xuống hộp sắt Tầng 2.`,
+          { id:'final_code_act', label:'Nhập mật mã đồng bộ 4 tầng', puzzle:{ type:'final_code' }, reqFlag:'readyFinal' }
+        ] },
+      z3_a:{ zone:'Z3', name:'Tầng 3 • Phòng Cờ & Ống Thả', links:['z3_b'],
+        desc:`Giữa phòng đặt bàn cờ vua 6×6 bày sẵn thế cờ dở dang. Góc tường có miệng ống sắt tròn dẫn thẳng xuống Tầng 2.`,
         actions:[
-          { id:'z3_chess', label:'Ngồi xuống giải thế cờ vua 6×6 trên bàn gỗ', puzzle:{ type:'chess_mate2' } },
-          { id:'z3_dropkey', label:'Thả chiếc chìa khóa đồng xuống ống sắt dẫn sang Tầng 2', reqFlag:'hasChessKey' },
-          { id:'z3_trap', label:'Soi sát mặt vào tấm gương đồng treo góc phòng' },
+          { id:'z3_chess', label:'Giải thế cờ vua 6×6 trên bàn gỗ', puzzle:{ type:'chess_mate2' } },
+          { id:'z3_dropkey', label:'Thả chìa khóa đồng xuống ống sắt sang Tầng 2', reqFlag:'hasChessKey' },
+          { id:'z3_trap', label:'Soi sát mặt vào tấm gương đồng góc phòng' },
           { id:'z3_search', label:'Kiểm tra kệ gỗ mục sát cửa sổ' }
-        ]
-      },
-      z3_b: {
-        zone:'Z3', name:'Tầng 3 — Hành Lang Sàn Đá 5×5', x:480, y:105, links:['z3_a'],
-        desc:`Gian hành lang dài lát 25 phiến đá vuông (5×5) giống hệt nhau không có dấu phân biệt. Phía đầu bên kia là bệ công tắc đá.`,
+        ] },
+      z3_b:{ zone:'Z3', name:'Tầng 3 • Sàn Đá 5×5', links:['z3_a'],
+        desc:`Hành lang lát 25 phiến đá vuông (5×5) giống hệt nhau. Phía đầu bên kia là bệ công tắc đá.`,
         actions:[
-          { id:'z3_floor', label:'Bước lên sàn đá 5×5 đi sang bệ công tắc bên kia', puzzle:{ type:'blind_floor' } },
-          { id:'final_code_act', label:'Nhập mật mã khép kín vòng lặp các tầng', puzzle:{ type:'final_code' }, reqFlag:'readyFinal' }
-        ]
-      },
-
-      // ===== TẦNG 4 (Z4) =====
-      z4_a: {
-        zone:'Z4', name:'Tầng 4 — Hầm Kỹ Thuật & Radio', x:160, y:105, links:['z4_b'],
-        desc:`Hành lang cáp điện tối om. Trên vách có hộp nối 4 dây màu kèm trang sổ kỹ thuật dán trong nắp, và máy thu phát Radio MHz đang rè nhiễu.`,
+          { id:'z3_floor', label:'Bước lên sàn đá 5×5 sang bờ bên kia', puzzle:{ type:'blind_floor' } },
+          { id:'final_code_act', label:'Nhập mật mã đồng bộ 4 tầng', puzzle:{ type:'final_code' }, reqFlag:'readyFinal' }
+        ] },
+      z4_a:{ zone:'Z4', name:'Tầng 4 • Hầm Kỹ Thuật & Radio', links:['z4_b'],
+        desc:`Trên vách có hộp nối 4 dây màu kèm trang sổ kỹ thuật và máy thu phát Radio MHz đang rè nhiễu.`,
         actions:[
-          { id:'z4_rules', label:'Đọc trang 14 sổ kỹ thuật dán trong nắp hộp dây' },
-          { id:'z4_wires', label:'Mở hộp nối 4 dây màu trên vách tường', puzzle:{ type:'zebra_wires' } },
-          { id:'z4_radio', label:'Xoay núm dò tần số máy thu phát Radio', puzzle:{ type:'radio' } },
-          { id:'z4_search', label:'Lục tủ đồ nghề gỉ sét dưới gầm bàn' }
-        ]
-      },
-      z4_b: {
-        zone:'Z4', name:'Tầng 4 — Trạm Nguồn Chính', x:480, y:105, links:['z4_a'],
-        lockedBy:'z4PowerRoomOpen', lockHint:'Cửa thép chỉ mở sau khi đấu đúng hộp 4 dây màu ở Hầm Kỹ Thuật.',
-        desc:`Bảng nguồn tổng nối thẳng lên cả 4 tầng. Cạnh đó là bộ công tắc đồng bộ cuối cùng.`,
+          { id:'z4_rules', label:'Đọc trang 14 sổ kỹ thuật trong nắp hộp dây' },
+          { id:'z4_wires', label:'Mở hộp nối 4 dây màu trên vách', puzzle:{ type:'zebra_wires' } },
+          { id:'z4_radio', label:'Xoay núm dò tần số Radio MHz', puzzle:{ type:'radio' } },
+          { id:'z4_search', label:'Lục tủ đồ nghề gỉ sét dưới bàn' }
+        ] },
+      z4_b:{ zone:'Z4', name:'Tầng 4 • Trạm Nguồn Chính', links:['z4_a'], lockedBy:'z4PowerRoomOpen', lockHint:'Cửa thép chỉ mở sau khi đấu đúng 4 dây màu.',
+        desc:`Bảng nguồn tổng nối thẳng lên cả 4 tầng, cạnh thanh đồng cao áp bị hở.`,
         actions:[
-          { id:'z4_master_on', label:'Gạt cầu dao tổng cấp điện đồng bộ 4 tầng' },
-          { id:'z4_trap', label:'Chạm tay trần vào thanh đồng cao áp bị hở' },
-          { id:'final_code_act', label:'Nhập mật mã khép kín vòng lặp các tầng', puzzle:{ type:'final_code' }, reqFlag:'readyFinal' }
-        ]
-      }
+          { id:'z4_master_on', label:'Gạt cầu dao tổng cấp điện 4 tầng' },
+          { id:'z4_trap', label:'Chạm thử thanh đồng cao áp bị hở' },
+          { id:'final_code_act', label:'Nhập mật mã đồng bộ 4 tầng', puzzle:{ type:'final_code' }, reqFlag:'readyFinal' }
+        ] }
     }
   };
 }
 
 /* ============================================================================
-   5. GLOBAL STATE & REAL-PLAYERS-ONLY LEADERBOARD (NO 100 FAKE BOTS!)
+   5. STATE & INTRO (STRICT HOST LOCK + OWN-SEAT BLIND ITEM ROLL)
 ============================================================================ */
 let G = null;
 let MY_SEAT = 0;
-let PHONE_TAB = 'dorm';
-let WHISPER_TO = 'all';
-let PRIVACY = false;
-let PENDING_SEAT = null;
 let ACTIVE_STAGE = null;
 let KTX_VIEW = 'room';
-let INTRO_SEATS = [];
-let INTRO_IDX = 0;
+let WHISPER_TO = 'all';
+let HOST_ITEM = null;
+let HOST_ROLLED = false;
 
 const WEEKDAYS = ['Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm','Thứ Sáu','Thứ Bảy','Chủ Nhật'];
 function randInt(a,b){ return Math.floor(Math.random()*(b-a+1))+a; }
 function shuffle(arr){ const a=[...arr]; for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
 function nowClock(){ const d=new Date(); return `${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`; }
 
-function refreshRealPlayersRank(st) {
-  const sorted = [...st.players].sort((a,b) => b.credits - a.credits || b.totalScore - a.totalScore || b.mvpCount - a.mvpCount || a.idx - b.idx);
-  sorted.forEach((p, idx) => {
-    const target = st.players[p.idx];
-    target.rank = `#${idx + 1}/${st.players.length}`;
-  });
+function refreshRanks(st) {
+  const sorted = [...st.players].sort((a,b) => b.credits-a.credits || b.totalScore-a.totalScore || b.mvpCount-a.mvpCount || a.idx-b.idx);
+  sorted.forEach((p,i) => { st.players[p.idx].rank = `#${i+1}/${st.players.length}`; });
 }
 
-/* ============================================================================
-   6. INTRO (OWN-SEAT SINGLE ROLL + 2/3/4 PLAYER ZONE ASSIGNMENT)
-============================================================================ */
 const Intro = {
-  initSeats() {
-    const cnt = parseInt(document.getElementById('sel-pcount').value);
-    const defs = ['Lâm Thanh','Trịnh Lam','Chu Nghiêu','Lục Dư'];
-    INTRO_SEATS = Array.from({length:cnt}, (_,i) => INTRO_SEATS[i] || { name:defs[i], rolled:false, item:null });
-    if (INTRO_IDX >= cnt) INTRO_IDX = 0;
-    this.render();
+  setMode(m) {
+    const isC = m === 'create';
+    document.getElementById('intro-panel-create').classList.toggle('hidden', !isC);
+    document.getElementById('intro-panel-join').classList.toggle('hidden', isC);
+    document.getElementById('tab-intro-create').className = 'py-3 rounded-xl font-bold text-sm sm:text-base cursor-pointer ' + (isC ? 'bg-[#b93845] text-white border-2 border-[#df5360]' : 'bg-[#222638] text-[#9fa6c2] border-2 border-[#353b56]');
+    document.getElementById('tab-intro-join').className = 'py-3 rounded-xl font-bold text-sm sm:text-base cursor-pointer ' + (!isC ? 'bg-[#b93845] text-white border-2 border-[#df5360]' : 'bg-[#222638] text-[#9fa6c2] border-2 border-[#353b56]');
   },
-  selectSeat(i){ INTRO_IDX = i; this.render(); },
-  rollOwn() {
-    const s = INTRO_SEATS[INTRO_IDX];
-    if (s.rolled) return;
-    SFX.click(); s.item = rollBlindItem(); s.rolled = true; this.render();
-  },
-  render() {
-    const zoneMap = assignZonesForPlayers(INTRO_SEATS.length);
-    document.getElementById('intro-seat-tabs').innerHTML = INTRO_SEATS.map((s,i) => `
-      <button type="button" onclick="Intro.selectSeat(${i})" class="px-3 py-1.5 rounded-lg border mono cursor-pointer ${i===INTRO_IDX?'bg-red-700 text-white border-red-600 font-bold':'bg-[var(--background)] border-[var(--border)]'}">
-        #${i+1} (${zoneMap[i].join('+')}) ${s.rolled?'✓':''}
-      </button>`).join('');
-    const cur = INTRO_SEATS[INTRO_IDX];
-    document.getElementById('intro-seat-card').innerHTML = `
-      <div class="flex justify-between text-xs mono text-[var(--muted-foreground)]">
-        <span>THÍ SINH #${INTRO_IDX+1} • ${zoneLabel(zoneMap[INTRO_IDX])}</span>
-        <span>${cur.rolled ? 'Đã chốt 22:00' : 'Chưa bốc'}</span>
-      </div>
-      <input value="${cur.name}" oninput="INTRO_SEATS[${INTRO_IDX}].name=this.value" maxlength="22" class="w-full px-3 py-2 rounded border border-[var(--border)] bg-[var(--card)] text-sm"/>
-      <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
-        <div class="text-sm">Vật phẩm 22:00: <strong class="text-amber-500">${cur.rolled ? cur.item.name : '—'}</strong></div>
-        ${!cur.rolled ? `<button type="button" onclick="Intro.rollOwn()" class="px-3.5 py-2 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-white text-xs font-semibold cursor-pointer">🎲 Bốc vật phẩm của tôi (1 lần)</button>` : `<span class="mono text-xs text-[var(--muted-foreground)]">Đã khóa</span>`}
-      </div>`;
+  initSeats() {},
+  rollHostItem() {
+    if (HOST_ROLLED) return;
+    SFX.click();
+    HOST_ITEM = rollBlindItem();
+    HOST_ROLLED = true;
+    document.getElementById('host-item-label').textContent = HOST_ITEM.name;
+    const btn = document.getElementById('btn-host-roll');
+    btn.textContent = 'Đã khóa ✓'; btn.disabled = true; btn.classList.add('opacity-50');
   },
   createRoom() {
-    INTRO_SEATS.forEach(s => { if (!s.rolled) { s.item = rollBlindItem(); s.rolled = true; } });
+    if (!HOST_ROLLED) this.rollHostItem();
+    const cnt = parseInt(document.getElementById('sel-pcount').value);
+    const hostName = document.getElementById('inp-host-name').value.trim() || 'Lâm Thanh';
+    const defs = [hostName, 'Trịnh Lam', 'Chu Nghiêu', 'Lục Dư'];
+    const zAssign = assignZones(cnt);
     const code = 'KTX-' + randInt(1000,9999);
-    const zoneAssign = assignZonesForPlayers(INTRO_SEATS.length);
     const used = new Set();
-    const players = INTRO_SEATS.map((s,i) => {
+
+    const players = Array.from({length:cnt}, (_,i) => {
       let rid; do { rid = `P.${randInt(1,5)}${String(randInt(1,20)).padStart(2,'0')}`; } while (used.has(rid));
       used.add(rid);
-      const maxHp = s.item.eff === 'none' ? 110 : 100;
+      const isHost = i === 0;
+      const item = isHost ? HOST_ITEM : null; // Guests roll their OWN item once they join!
+      const maxHp = item && item.eff==='none' ? 110 : 100;
       return {
-        idx:i, zones:zoneAssign[i],
-        alias:`Thí sinh #${i+1}`, realName:s.name.trim() || `Sinh viên ${i+1}`,
-        roomId:rid, alive:true, hp:maxHp, maxHp, injured:false, limbs:'Lành lặn 100%',
-        credits:1, points:14, totalScore:14, certificates:0, mvpCount:0, rank:`#${i+1}/${INTRO_SEATS.length}`,
-        item:s.item, itemUsed:false, itemNotes:[], inventory:{}, hasAppraise:false,
-        turnsUsed:0, maxTurns:40, room:null, visited:[], clues:[], logs:[],
-        penalties:0, feats:0, secretHits:0, repeats:{}
+        idx:i, zones:zAssign[i], alias:`Thí sinh #${i+1}`, realName:defs[i], roomId:rid,
+        alive:true, hp:maxHp, maxHp, injured:false, limbs:'Lành lặn 100%',
+        credits:1, points:14, totalScore:14, certificates:0, mvpCount:0, rank:`#${i+1}/${cnt}`,
+        item: item || { id:'unrolled', name:'Chưa bốc', eff:'none' }, itemRolled: isHost, itemUsed:false, itemNotes:[],
+        inventory:{}, hasAppraise:false, turnsUsed:0, maxTurns:40, room:null, visited:[],
+        clues:[], logs:[], penalties:0, feats:0, secretHits:0, repeats:{}
       };
     });
+
     G = {
-      roomCode:code, layer:'KTX', day:1, weekdayIdx:0, timeStr:'20:00',
+      roomCode:code, hostSeat:0, layer:'KTX', day:1, weekdayIdx:0, timeStr:'20:00',
       elapsedExams:1, recentFws:[], completedBooks:[], offeredBooks:[],
-      players,
-      shopStock:Object.fromEntries(SHOP_ITEMS.map(x => [x.id, x.stock])),
+      players, shopStock:Object.fromEntries(SHOP_ITEMS.map(x=>[x.id,x.stock])),
       exam:null, flags:{}, lastEnding:null, b1:null,
-      ktxLog:['20:00. Hành lang ký túc xá sáng đèn vàng nhạt. Nước sạch chảy bình thường, cửa phòng đơn đã khóa.'],
-      chat:[{ time:nowClock(), fromIdx:-1, to:'all', text:`Phòng ${code} (${players.length} thí sinh).` }]
+      ktxLog:['20:00. Hành lang ký túc xá sáng đèn vàng dịu. Chủ phòng (#1) sẽ quyết định thời điểm mở 3 Quyển học phần lúc 08:00.'],
+      chat:[{ time:nowClock(), fromIdx:-1, to:'all', text:`Phòng ${code} đã mở (${cnt} thí sinh).` }]
     };
-    refreshRealPlayersRank(G);
-    MY_SEAT = 0; KTX_VIEW = 'room'; PHONE_TAB = 'dorm';
+    refreshRanks(G);
+    MY_SEAT = 0; KTX_VIEW = 'room';
     SFX.bell();
-    Net.connect(code, MY_SEAT, (inc) => { G = inc; App.render(); });
-    App.syncAndRender();
+    Net.connectCreate(code, G);
+    UI.renderAll();
   },
   joinRoom() {
     const code = document.getElementById('inp-join-code').value.trim().toUpperCase();
     const seat = parseInt(document.getElementById('sel-join-seat').value);
+    const name = document.getElementById('inp-join-name').value.trim() || `Thí sinh #${seat+1}`;
     const msg = document.getElementById('join-msg');
-    if (!code) { msg.textContent = 'Nhập mã phòng.'; return; }
+    if (!code) { msg.textContent = 'Hãy nhập mã phòng (VD: KTX-4091).'; return; }
     MY_SEAT = seat;
-    Net.connect(code, seat, (inc) => { G = inc; if (MY_SEAT >= G.players.length) MY_SEAT = G.players.length - 1; App.render(); });
-    const loc = Net.pullLocal();
-    if (loc) { G = loc; if (MY_SEAT >= G.players.length) MY_SEAT = G.players.length - 1; App.render(); }
-    else msg.textContent = `Đang chờ đồng bộ phòng ${code}...`;
+    msg.textContent = `Đang kết nối vào ${code}...`;
+    Net.connectJoin(code, seat, name);
   }
 };
 
 /* ============================================================================
-   7. LAYER 1 — KTX HUB, SHOP, B1 ARCADE & 08:00 3-OF-50 DRAW
+   6. KTX LAYER ACTIONS (STRICT HOST LOCK FOR 08:00 & ENTERING BOOK!)
 ============================================================================ */
 const KTX = {
-  openView(v) { if (G.layer !== 'KTX') return; KTX_VIEW = v; App.syncAndRender(); },
+  rollMyOwnItem() {
+    const me = G.players[MY_SEAT];
+    if (!me || me.itemRolled) return;
+    SFX.click();
+    me.item = rollBlindItem();
+    me.itemRolled = true;
+    if (me.item.eff === 'none') { me.maxHp = 110; me.hp = 110; }
+    Net.sendPlayerUpdate();
+    UI.renderExplore(); UI.renderBag();
+  },
+  openView(v){ if(G.layer!=='KTX') return; KTX_VIEW = v; UI.renderExplore(); },
   sleepTo0800() {
-    if (G.layer !== 'KTX') return;
-    G.day += 1; G.weekdayIdx = (G.weekdayIdx + 1) % 7; G.timeStr = '08:00';
-    G.players.forEach(p => { p.alive = true; p.hp = Math.min(p.maxHp, p.hp + 15); });
+    if (G.layer!=='KTX' || MY_SEAT !== G.hostSeat) return; // HOST LOCK!
+    G.day += 1; G.weekdayIdx = (G.weekdayIdx+1)%7; G.timeStr = '08:00';
+    G.players.forEach(p => { p.alive=true; p.hp=Math.min(p.maxHp, p.hp+15); });
     const pool = FIFTY_BOOKS.filter(b => !G.completedBooks.includes(b.id));
     const fresh = pool.filter(b => !G.recentFws.includes(b.fw));
     const src = fresh.length >= 3 ? fresh : pool;
@@ -729,890 +905,929 @@ const KTX = {
       if (!usedFw.has(b.fw) || picked.length === 2) { picked.push(b.id); usedFw.add(b.fw); }
     }
     G.offeredBooks = picked;
-    KTX_VIEW = 'morning0800';
+    G.ktxLog.push(`08:00 Ngày ${G.day} (${WEEKDAYS[G.weekdayIdx]}). Chủ phòng đang xem 3 Quyển học phần.`);
     SFX.notify();
-    G.ktxLog.push(`08:00 Ngày ${G.day} (${WEEKDAYS[G.weekdayIdx]}). Ba quyển học phần hiện lên trên màn hình điện thoại.`);
-    App.syncAndRender();
+    Net.sendHostSync(false, true);
+    UI.renderAll();
   },
   enterBook(bookId) {
-    if (G.layer !== 'KTX') return;
-    const book = FIFTY_BOOKS.find(b => b.id === bookId); if (!book) return;
+    if (G.layer!=='KTX' || MY_SEAT !== G.hostSeat) return; // HOST LOCK!
+    const book = FIFTY_BOOKS.find(b => b.id===bookId); if (!book) return;
     const ex = build4ZoneExam(book);
     G.layer = 'EXAM'; G.exam = ex; G.flags = {}; G.lastEnding = null; G.b1 = null;
-    ACTIVE_STAGE = null; PHONE_TAB = 'chat';
+    ACTIVE_STAGE = null; KTX_VIEW = 'room';
 
+    const startMap = { Z1:'z1_a', Z2:'z2_a', Z3:'z3_a', Z4:'z4_a' };
     G.players.forEach(p => {
-      p.alive = true; p.itemUsed = false; p.turnsUsed = 0;
-      const startMap = { Z1:'z1_a', Z2:'z2_a', Z3:'z3_a', Z4:'z4_a' };
-      p.room = startMap[p.zones[0]];
-      p.visited = [p.room];
-      p.clues = []; p.penalties = 0; p.feats = 0; p.secretHits = 0; p.repeats = {};
-      p.logs = [{ type:'prose', text:`Cánh cửa khép lại sau lưng. Bạn đang đứng một mình tại ${ex.rooms[p.room].name} thuộc ${ex.place}. Không thấy bóng dáng các thí sinh khác quanh đây.`, t:'0/40' }];
+      if (!p.itemRolled) { p.item = rollBlindItem(); p.itemRolled = true; }
+      p.alive=true; p.itemUsed=false; p.turnsUsed=0;
+      p.room = startMap[p.zones[0]]; p.visited = [p.room];
+      p.clues=[]; p.penalties=0; p.feats=0; p.secretHits=0; p.repeats={};
+      p.logs = [{ type:'prose', text:`Cánh cửa khép lại sau lưng. Bạn đứng một mình tại ${ex.rooms[p.room].name} thuộc ${ex.place}.`, t:'0/40' }];
     });
-    G.chat.push({ time:nowClock(), fromIdx:-1, to:'all', text:`[${book.id}] <${book.title}>` });
-    SFX.bell(); App.syncAndRender();
+    G.chat.push({ time:nowClock(), fromIdx:-1, to:'all', text:`🔒 Chủ phòng đã chọn [${book.id}] <${book.title}>.` });
+    SFX.bell();
+    Net.sendHostSync(false, true);
+    UI.renderAll();
   },
   buyShop(id) {
     if (G.layer !== 'KTX') return;
-    const me = G.players[MY_SEAT], it = SHOP_ITEMS.find(x => x.id === id);
+    const me = G.players[MY_SEAT], it = SHOP_ITEMS.find(x => x.id===id);
     if (!it || (G.shopStock[id]||0)<=0 || me.points < it.price) return;
     me.points -= it.price; G.shopStock[id]--;
     if (id==='appraise') me.hasAppraise = true;
     else if (id==='regen') { me.injured=false; me.limbs='Lành lặn 100%'; me.hp=me.maxHp; }
     else me.inventory[id] = (me.inventory[id]||0) + 1;
-    SFX.unlock(); G.ktxLog.push(`${me.alias} đã mua [${it.name}] (-${it.price}đ).`);
-    App.syncAndRender();
+    SFX.unlock();
+    const note = `${me.alias} đã mua [${it.name}] (-${it.price}đ).`;
+    G.ktxLog.push(note);
+    Net.sendPlayerUpdate(null, note);
+    UI.renderMore(); UI.renderBag();
   },
   askCS() {
     if (G.layer !== 'KTX') return;
     const me = G.players[MY_SEAT], inp = document.getElementById('cs-inp'), q = inp?.value?.trim();
     if (!q || me.credits < 1) return alert('Cần 1 Học phần.');
     me.credits -= 1; inp.value = '';
-    G.ktxLog.push(`[CSKH -1 Học phần]: “Cả 4 tầng đều liên kết chặt với nhau — không tầng nào tự giải hết được một mình.”`);
-    SFX.notify(); App.syncAndRender();
+    const line = `[CSKH -1 HP]: “Mỗi tầng giữ mảnh chìa khóa của tầng khác. Hãy trao đổi chính xác những gì bạn thấy.”`;
+    G.ktxLog.push(line); SFX.notify();
+    Net.sendPlayerUpdate(null, line);
+    UI.renderExplore(); UI.renderMore();
   }
 };
 
-/* --- B1 ARCADE (KTX LAYER ONLY) --- */
+/* --- B1 ARCADE --- */
 const SUITS=['♠️','♥️','♦️','♣️'], RANKS=['2','3','4','5','6','7','8','9','10','J','Q','K','A'];
 function makeDeck(){ const d=[]; for(const s of SUITS) for(const r of RANKS) d.push({r,s,lbl:r+s,red:s==='♥️'||s==='♦️'}); return shuffle(d); }
 function bjVal(cs){ let t=0,a=0; for(const c of cs){ if(c.r==='A'){t+=11;a++;} else if('KQJ'.includes(c.r)) t+=10; else t+=parseInt(c.r); } while(t>21&&a>0){t-=10;a--;} return t; }
 const B1 = {
+  localGame: null, // Kept per-player local so B1 playing NEVER conflicts with other players!
   startBJ(cur, st) {
     const me = G.players[MY_SEAT];
     if (cur==='points' && me.points<st) return alert('Không đủ Điểm.');
     if (cur==='credits' && me.credits<st) return alert('Không đủ Học phần.');
     const deck = makeDeck();
-    G.b1 = { type:'bj', owner:MY_SEAT, cur, st, deck, d:[deck.pop(),deck.pop()], p:[deck.pop(),deck.pop()], rev:false, done:false, msg:'' };
-    SFX.click(); App.syncAndRender();
+    this.localGame = { type:'bj', cur, st, deck, d:[deck.pop(),deck.pop()], p:[deck.pop(),deck.pop()], rev:false, done:false, msg:'' };
+    SFX.click(); UI.renderExplore();
   },
-  bjHit(){ const b=G.b1; if(!b||b.done||b.owner!==MY_SEAT) return; b.p.push(b.deck.pop()); SFX.click(); if(bjVal(b.p)>21) this._end(); else App.syncAndRender(); },
-  bjStand(){ const b=G.b1; if(!b||b.done||b.owner!==MY_SEAT) return; this._end(); },
+  hit(){ const b=this.localGame; if(!b||b.done) return; b.p.push(b.deck.pop()); SFX.click(); if(bjVal(b.p)>21) this._end(); else UI.renderExplore(); },
+  stand(){ if(!this.localGame||this.localGame.done) return; this._end(); },
   _end(){
-    const b=G.b1; b.rev=true; b.done=true; while(bjVal(b.d)<17) b.d.push(b.deck.pop());
-    const ps=bjVal(b.p), ds=bjVal(b.d), me=G.players[b.owner], u=b.cur==='credits'?'HP':'ĐTL';
+    const b=this.localGame; b.rev=true; b.done=true; while(bjVal(b.d)<17) b.d.push(b.deck.pop());
+    const ps=bjVal(b.p), ds=bjVal(b.d), me=G.players[MY_SEAT], u=b.cur==='credits'?'HP':'ĐTL';
     if(ps<=21&&(ds>21||ps>ds)){ if(b.cur==='credits')me.credits+=b.st; else me.points+=b.st; b.msg=`Thắng (${ps} vs ${ds}) • +${b.st} ${u}`; SFX.unlock(); }
     else if(ps>21||ps<ds){ if(b.cur==='credits')me.credits=Math.max(0,me.credits-b.st); else me.points=Math.max(0,me.points-b.st); b.msg=`Thua (${ps} vs ${ds}) • -${b.st} ${u}`; SFX.hurt(); }
     else b.msg=`Hòa (${ps}=${ds})`;
-    refreshRealPlayersRank(G); App.syncAndRender();
+    refreshRanks(G); Net.sendPlayerUpdate(); UI.renderExplore(); UI.renderMore();
   },
   claw(){
     const me=G.players[MY_SEAT]; if(me.points<2) return alert('Cần 2 ĐTL.');
     me.points-=2; SFX.click();
-    const r=Math.random(); let msg='Móc sắt trượt ra ngoài. Trống không.';
+    const r=Math.random(); let msg='Móc sắt trượt khỏi vỏ nhựa. Trống không.';
     if(r<0.42){ me.inventory['water']=(me.inventory['water']||0)+1; msg='Gắp trúng 1 Nước khoáng.'; SFX.unlock(); }
     else if(r<0.62){ me.inventory['gauze']=(me.inventory['gauze']||0)+1; msg='Gắp trúng 1 Băng gạc.'; SFX.unlock(); }
-    G.b1={ type:'claw', done:true, msg }; App.syncAndRender();
+    this.localGame={ type:'claw', done:true, msg };
+    Net.sendPlayerUpdate(); UI.renderExplore(); UI.renderBag();
   }
 };
 
 /* ============================================================================
-   8. LAYER 2 — 4-ZONE EXAM ENGINE + STRICT FIXED SCORING FORMULA
+   7. EXAM LAYER ENGINE (100% ISOLATED PER-SEAT PROGRESS + PATCH SYNC!)
 ============================================================================ */
-function logMe(pIdx, type, text) {
-  const p = G.players[pIdx]; if (!p) return;
-  p.logs.push({ type, text, t:`${p.turnsUsed}/${p.maxTurns}` });
-  if (p.logs.length > 50) p.logs.shift();
+function logMe(type, text, avatar = null) {
+  const me = G.players[MY_SEAT];
+  me.logs.push({ type, text, avatar, t:`${me.turnsUsed}/${me.maxTurns}` });
+  if (me.logs.length > 45) me.logs.shift();
 }
-function addNote(pIdx, key, title, detail) {
-  const p = G.players[pIdx];
-  if (!p || p.clues.some(c => c.key === key)) return false;
-  p.clues.push({ key, title, detail }); p.feats += 1; return true;
+function addNote(key, title, detail) {
+  const me = G.players[MY_SEAT];
+  if (me.clues.some(c => c.key===key)) return false;
+  me.clues.push({ key, title, detail }); me.feats += 1; return true;
 }
-function spendTurn(pIdx) {
-  const p = G.players[pIdx]; if (!p || !p.alive) return false;
-  p.turnsUsed += 1;
-  if (p.turnsUsed >= p.maxTurns && G.layer === 'EXAM') {
-    killInExam(pIdx, 'ERASED', 'Ánh đèn vụt tắt hoàn toàn khi lượt hành động cuối cùng cạn kiệt.');
+function spendTurn() {
+  const me = G.players[MY_SEAT]; if (!me.alive) return false;
+  me.turnsUsed += 1;
+  if (me.turnsUsed >= me.maxTurns && G.layer === 'EXAM') {
+    killMe('ERASED', 'Ánh đèn vụt tắt hoàn toàn khi lượt hành động cuối cùng cạn kiệt.');
     return false;
   }
   return true;
 }
-function hurtInExam(pIdx, dmg, reason, injure=false) {
-  const p = G.players[pIdx]; if (!p || !p.alive) return;
-  if (p.item.eff==='gaze' && !p.itemUsed && dmg>=15 && reason.toLowerCase().includes('nhìn')) {
-    p.itemUsed = true; dmg = Math.floor(dmg/2);
-    const n = 'Mặt gương nhựa trong túi khẽ nứt một đường mảnh, luồng lạnh trước mắt yếu đi phân nửa.';
-    p.itemNotes.push(n); logMe(pIdx, 'prose', n);
+function hurtMe(dmg, reason, injure=false) {
+  const me = G.players[MY_SEAT]; if (!me.alive) return;
+  if (me.item.eff==='gaze' && !me.itemUsed && dmg>=15 && reason.toLowerCase().includes('nhìn')) {
+    me.itemUsed=true; dmg=Math.floor(dmg/2);
+    const n='Mặt gương nhựa trong túi khẽ nứt một đường mảnh, luồng lạnh trước mắt yếu đi phân nửa.';
+    me.itemNotes.push(n); logMe('prose', n);
   }
-  p.hp = Math.max(0, p.hp - dmg);
-  p.penalties += Math.min(18, Math.floor(dmg * 0.65));
-  if (injure) { p.injured = true; p.limbs = 'Tổn thương bàn tay vĩnh viễn'; }
-  SFX.hurt(); logMe(pIdx, 'danger', `${reason} (${p.hp}/${p.maxHp})`);
-  if (p.hp <= 0) killInExam(pIdx, G.exam.deathKind || 'DEAD', 'Thị giác tối sầm. Bạn khuỵu xuống nền đá lạnh.');
+  me.hp = Math.max(0, me.hp - dmg);
+  me.penalties += Math.min(18, Math.floor(dmg * 0.65));
+  if (injure) { me.injured=true; me.limbs='Tổn thương bàn tay vĩnh viễn'; }
+  SFX.hurt(); logMe('danger', `${reason} (KM ${me.hp}/${me.maxHp})`);
+  if (me.hp <= 0) killMe(G.exam.deathKind || 'DEAD', 'Thị giác tối sầm. Bạn khuỵu xuống nền đá lạnh.');
 }
-function killInExam(pIdx, vKey, prose) {
-  const p = G.players[pIdx]; if (!p || !p.alive) return;
-  p.alive = false; p.hp = 0; SFX.death();
-  logMe(pIdx, 'danger', prose);
-  G.chat.push({ time:nowClock(), fromIdx:-1, to:'all', text:`[${p.alias} — MẤT TÍN HIỆU]` });
-  if (pIdx === MY_SEAT) App.showDeathOverlay(vKey, prose, p);
+function killMe(vKey, prose) {
+  const me = G.players[MY_SEAT]; if (!me.alive) return;
+  me.alive = false; me.hp = 0; SFX.death();
+  logMe('danger', prose);
+  Net.sendChat({ time:nowClock(), fromIdx:-1, to:'all', text:`[${me.alias} — MẤT TÍN HIỆU]` });
+  App.showDeath(vKey, prose, me);
+  Net.sendPlayerUpdate();
   if (G.players.every(x => !x.alive)) Exam.finish('WIPEOUT', 'Không còn ai trở về từ kỳ thi này.', 0, false);
-}
-
-function checkReadyFinal() {
-  if (G.flags.z3FloorDone && G.flags.z4MasterPower) {
-    G.flags.readyFinal = true;
-  }
 }
 
 const Exam = {
   moveTo(rid) {
-    const me = G.players[MY_SEAT]; if (!me.alive || G.layer !== 'EXAM') return;
-    const nxt = G.exam.rooms[rid];
-    if (!nxt || !me.zones.includes(nxt.zone) || rid === me.room) return;
-    // Allow moving between linked rooms inside the same zone OR jumping between my assigned zones (for 2-3 player mode)
-    const cur = G.exam.rooms[me.room];
-    const sameZoneOk = cur.zone === nxt.zone && cur.links.includes(rid);
-    const crossMyZoneOk = cur.zone !== nxt.zone && rid.endsWith('_a');
-    if (!sameZoneOk && !crossMyZoneOk) return;
-    if (nxt.lockedBy && !G.flags[nxt.lockedBy]) { logMe(MY_SEAT, 'system', nxt.lockHint); App.syncAndRender(); return; }
-    if (!spendTurn(MY_SEAT)) { App.syncAndRender(); return; }
-    me.room = rid;
-    if (!me.visited.includes(rid)) me.visited.push(rid);
+    const me = G.players[MY_SEAT]; if (!me.alive || G.layer!=='EXAM') return;
+    const nxt = G.exam.rooms[rid], cur = G.exam.rooms[me.room];
+    if (!nxt || !me.zones.includes(nxt.zone) || rid===me.room) return;
+    const ok = (cur.zone===nxt.zone && cur.links.includes(rid)) || (cur.zone!==nxt.zone && rid.endsWith('_a'));
+    if (!ok) return;
+    if (nxt.lockedBy && !G.flags[nxt.lockedBy]) { logMe('system', nxt.lockHint); UI.renderExplore(); return; }
+    if (!spendTurn()) { UI.renderExplore(); return; }
+    me.room = rid; if (!me.visited.includes(rid)) me.visited.push(rid);
     ACTIVE_STAGE = null; SFX.click();
-    if (G.exam.isCold && me.item.eff !== 'cold') hurtInExam(MY_SEAT, 5, 'Gió buốt dưới -30°C thấm qua cổ áo.');
-    App.syncAndRender();
+    if (G.exam.isCold && me.item.eff!=='cold') hurtMe(5, 'Gió buốt dưới -30°C thấm qua cổ áo.');
+    Net.sendPlayerUpdate();
+    UI.setMobileTab('explore');
+    UI.renderExplore(); UI.renderMap(); UI.refreshMetaBarsOnly();
   },
 
-  openNpc(nid){ ACTIVE_STAGE = { kind:'npc', nid }; App.renderLeft(); },
+  openNpc(nid){ ACTIVE_STAGE = { kind:'npc', nid }; UI.renderInteractiveOnly(); },
 
   askNpc(nid, qi) {
-    const me = G.players[MY_SEAT]; if (!me.alive || !spendTurn(MY_SEAT)) { App.syncAndRender(); return; }
+    const me = G.players[MY_SEAT]; if (!me.alive || !spendTurn()) { UI.renderExplore(); return; }
     const n = G.exam.npcs[nid], qa = n.qa[qi];
     const k = `npc_${nid}_${qi}`, cnt = (me.repeats[k]||0) + 1; me.repeats[k] = cnt;
-    const ans = qa.r[Math.min(qa.r.length - 1, cnt - 1)];
-    logMe(MY_SEAT, 'prose', `Bạn hỏi ${n.name}: “${qa.q}”`);
-    logMe(MY_SEAT, 'dialogue', `${n.name}: ${ans}`);
+    const ans = qa.r[Math.min(qa.r.length-1, cnt-1)];
+    logMe('prose', `Bạn hỏi ${n.name}: “${qa.q}”`);
+    logMe('dialogue', `${n.name}: ${ans}`, { color:n.color, glasses:n.glasses });
+    let fp = null;
     if (cnt >= qa.r.length) {
-      addNote(MY_SEAT, k, n.name, ans.replace(/[“”]/g,''));
-      if (nid === 'npc_hidden') { G.flags.metHidden = true; me.secretHits += 2; }
+      addNote(k, n.name, ans.replace(/[“”]/g,''));
+      if (nid==='npc_hidden') { G.flags.metHidden = true; me.secretHits += 2; fp = { metHidden:true }; }
     }
-    App.syncAndRender();
+    Net.sendPlayerUpdate(fp);
+    UI.renderExplore(); UI.renderBag(); UI.refreshMetaBarsOnly();
   },
 
   useShopItem(id) {
     const me = G.players[MY_SEAT]; if (!me.alive || (me.inventory[id]||0)<=0) return;
     me.inventory[id]--;
-    const h = {water:8,gauze:16,calm:26,talisman:12}[id] || 8;
+    const h = {water:8,gauze:16,calm:26,talisman:12}[id]||8;
     me.hp = Math.min(me.maxHp, me.hp + h);
-    logMe(MY_SEAT, 'system', `Sử dụng vật phẩm tiếp tế (+${h} → ${me.hp}/${me.maxHp}).`);
-    SFX.unlock(); App.syncAndRender();
+    logMe('system', `Dùng vật phẩm tiếp tế (+${h} → ${me.hp}/${me.maxHp}).`);
+    SFX.unlock(); Net.sendPlayerUpdate();
+    UI.renderExplore(); UI.renderBag(); UI.refreshMetaBarsOnly();
   },
 
   tryBlindItem() {
-    const me = G.players[MY_SEAT]; if (!me.alive || me.item.id === 'none') return;
-    if (me.itemUsed) { logMe(MY_SEAT, 'system', `${me.item.name} không còn phản ứng gì nữa.`); App.syncAndRender(); return; }
-    if (!spendTurn(MY_SEAT)) { App.syncAndRender(); return; }
-    if (me.item.eff === 'cleanse') {
-      me.itemUsed = true; me.hp = Math.min(me.maxHp, me.hp + 12);
-      const t = `Chà nhẹ ${me.item.name} lên cổ tay — lớp bụi đen mờ tan đi (+12 → ${me.hp}/${me.maxHp}).`;
-      me.itemNotes.push(t); logMe(MY_SEAT, 'prose', t);
-    } else if (me.item.eff === 'pull') {
-      me.itemUsed = true; me.feats += 1;
-      const t = `Đầu cao su bám chặt vào khe gạch hẹp, giật ra một mẩu giấy cũ bị kẹt sâu.`;
-      me.itemNotes.push(t); logMe(MY_SEAT, 'prose', t);
-    } else {
-      logMe(MY_SEAT, 'system', `Bạn cầm ${me.item.name} thử quanh phòng nhưng không thấy hiện tượng gì.`);
-    }
-    App.syncAndRender();
+    const me = G.players[MY_SEAT]; if (!me.alive || me.item.id==='none' || !me.itemRolled) return;
+    if (me.itemUsed) { logMe('system', `${me.item.name} không còn phản ứng gì nữa.`); UI.renderExplore(); return; }
+    if (!spendTurn()) { UI.renderExplore(); return; }
+    if (me.item.eff==='cleanse') {
+      me.itemUsed=true; me.hp=Math.min(me.maxHp, me.hp+12);
+      const t=`Chà nhẹ ${me.item.name} lên cổ tay — lớp bụi đen tan đi (+12 → ${me.hp}/${me.maxHp}).`;
+      me.itemNotes.push(t); logMe('prose', t);
+    } else if (me.item.eff==='pull') {
+      me.itemUsed=true; me.feats+=1;
+      const t='Đầu cao su bám chặt vào khe gạch hẹp, giật ra mẩu giấy cũ bị kẹt sâu.';
+      me.itemNotes.push(t); logMe('prose', t);
+    } else logMe('system', `Bạn thử dùng ${me.item.name} quanh phòng nhưng không có hiện tượng gì.`);
+    Net.sendPlayerUpdate(); UI.renderExplore(); UI.renderBag(); UI.refreshMetaBarsOnly();
   },
 
   trigger(aid) {
-    const me = G.players[MY_SEAT]; if (!me.alive || G.layer !== 'EXAM') return;
-    const room = G.exam.rooms[me.room], act = room.actions.find(a => a.id === aid);
+    const me = G.players[MY_SEAT]; if (!me.alive || G.layer!=='EXAM') return;
+    const room = G.exam.rooms[me.room], act = room.actions.find(a => a.id===aid);
     if (!act) return;
     if (act.puzzle) { Puzzles.open(act.puzzle); return; }
-    if (!spendTurn(MY_SEAT)) { App.syncAndRender(); return; }
+    if (!spendTurn()) { UI.renderExplore(); return; }
+    let fp = null;
 
-    // Zone 1
-    if (aid === 'z1_receipt') { logMe(MY_SEAT,'doc',G.exam.docs.z1_receipt); addNote(MY_SEAT,'z1_rec',`Hóa đơn 14/08/${G.exam.pastYear}`,G.exam.docs.z1_receipt); }
-    else if (aid === 'z1_ritual') {
-      const c = (me.repeats[aid]||0) + 1; me.repeats[aid] = c;
-      if (c===1) logMe(MY_SEAT,'prose','Viên gạch phát ra tiếng rỗng khe khẽ dưới đốt ngón tay.');
-      else if (c===2) logMe(MY_SEAT,'prose','Đèn trần chập chờn; có tiếng thở lạnh vang sát góc tường.');
-      else if (c===3 && G.exam.npcs.npc_hidden.hidden) {
-        G.exam.npcs.npc_hidden.hidden = false; me.secretHits += 2; SFX.unlock();
-        logMe(MY_SEAT,'prose',`Tiếng gõ thứ ba vừa dứt, bóng dáng ${G.exam.npcs.npc_hidden.name} lặng lẽ đứng ngay góc phòng.`);
-      } else logMe(MY_SEAT,'system','Viên gạch không nhúc nhích.');
+    if (aid==='z1_receipt') { logMe('doc', G.exam.docs.z1_receipt); addNote('z1_rec',`Hóa đơn 14/08/${G.exam.pastYear}`,G.exam.docs.z1_receipt); }
+    else if (aid==='z1_ritual') {
+      const c=(me.repeats[aid]||0)+1; me.repeats[aid]=c;
+      if(c===1) logMe('prose','Viên gạch phát ra tiếng rỗng khe khẽ dưới đốt ngón tay.');
+      else if(c===2) logMe('prose','Đèn trần chập chờn; có tiếng thở lạnh sát góc tường.');
+      else if(c===3 && G.exam.npcs.npc_hidden.hidden) {
+        G.exam.npcs.npc_hidden.hidden=false; me.secretHits+=2; SFX.unlock();
+        logMe('prose',`Tiếng gõ thứ ba vừa dứt, bóng dáng ${G.exam.npcs.npc_hidden.name} lặng lẽ đứng ngay góc phòng.`);
+      } else logMe('system','Viên gạch không nhúc nhích.');
     }
-    // Zone 2
-    else if (aid === 'z2_wall') { logMe(MY_SEAT,'doc',G.exam.docs.z2_wall); addNote(MY_SEAT,'z2_wall','Vết khắc sau lớp vữa (Tầng 2)',G.exam.docs.z2_wall); }
-    else if (aid === 'z2_breaker') {
-      G.flags.z2BreakerOn = !G.flags.z2BreakerOn; SFX.click();
-      logMe(MY_SEAT,'prose', G.flags.z2BreakerOn ? 'Bạn kéo cầu dao phụ lên vị trí BẬT. Tiếng rơ-le điện rung trầm bên trong vách tường.' : 'Bạn đẩy cầu dao phụ về vị trí TẮT.');
+    else if (aid==='z2_wall') { logMe('doc', G.exam.docs.z2_wall); addNote('z2_wall','Vết khắc sau vữa (Tầng 2)',G.exam.docs.z2_wall); }
+    else if (aid==='z2_breaker') {
+      G.flags.z2BreakerOn = !G.flags.z2BreakerOn; fp = { z2BreakerOn: G.flags.z2BreakerOn }; SFX.click();
+      logMe('prose', G.flags.z2BreakerOn ? 'Bạn kéo cầu dao phụ lên vị trí BẬT. Rơ-le rung trầm trong vách tường.' : 'Bạn đẩy cầu dao phụ về vị trí TẮT.');
     }
-    else if (aid === 'z2_ironbox') {
+    else if (aid==='z2_ironbox') {
       if (G.flags.keyDroppedToZ2) {
-        G.flags.z2RoomOpen = true; me.feats += 2; SFX.unlock();
-        logMe(MY_SEAT,'prose','Bên trong hộp sắt gỉ vừa có một chiếc chìa khóa đồng nằm trên lớp bụi — vừa khít với ổ khóa Phòng Tranh Kín Tầng 2.');
-      } else {
-        logMe(MY_SEAT,'prose','Bạn cạy nắp hộp sắt dưới viên gạch số 4. Bên trong trống không, chỉ thấy miệng ống sắt tối om thông lên trần.');
-      }
+        G.flags.z2RoomOpen = true; fp = { z2RoomOpen:true }; me.feats += 2; SFX.unlock();
+        logMe('prose','Trong hộp sắt vừa có chiếc chìa khóa đồng nằm trên lớp bụi — vừa khít ổ khóa Phòng Tranh Kín Tầng 2.');
+      } else logMe('prose','Hộp sắt dưới gạch số 4 trống rỗng, chỉ thấy miệng ống sắt tối om thông lên trần.');
     }
-    else if (aid === 'z2_trap') { killInExam(MY_SEAT, G.exam.deathKind || 'CAPTURED', 'Cánh cửa hẹp đóng sập sau lưng ngay khi bạn vừa bước nửa chân qua ngưỡng.'); App.syncAndRender(); return; }
-    // Zone 3
-    else if (aid === 'z3_dropkey') {
-      G.flags.keyDroppedToZ2 = true; me.feats += 2; SFX.click();
-      logMe(MY_SEAT,'prose','Bạn thả chiếc chìa khóa đồng vào miệng ống sắt. Tiếng kim loại va lanh canh trượt sâu xuống phía dưới rồi im bặt.');
+    else if (aid==='z2_trap') { killMe(G.exam.deathKind||'CAPTURED','Cánh cửa hẹp đóng sập khóa chặt sau lưng ngay khi bạn bước nửa chân qua ngưỡng.'); return; }
+    else if (aid==='z3_dropkey') {
+      G.flags.keyDroppedToZ2 = true; fp = { keyDroppedToZ2:true }; me.feats += 2; SFX.click();
+      logMe('prose','Bạn thả chiếc chìa khóa đồng vào miệng ống sắt. Tiếng kim loại va lanh canh trượt xuống phía dưới rồi im bặt.');
     }
-    else if (aid === 'z3_trap') { hurtInExam(MY_SEAT, 22, 'Hình phản chiếu trong gương đồng quay đầu nhìn thẳng vào bạn trước khi bạn kịp nhắm mắt.'); }
-    // Zone 4
-    else if (aid === 'z4_rules') { logMe(MY_SEAT,'doc',G.exam.docs.z4_wireRules); addNote(MY_SEAT,'z4_wr','Trang 14 Sổ kỹ thuật (Tầng 4)',G.exam.docs.z4_wireRules); }
-    else if (aid === 'z4_master_on') {
-      G.flags.z4MasterPower = true; me.feats += 2; SFX.unlock(); checkReadyFinal();
-      logMe(MY_SEAT,'prose','Bạn kéo cầu dao tổng lên hết nấc. Đường dây chính chạy dọc 4 tầng rền lên đều đặn.');
+    else if (aid==='z3_trap') { hurtMe(22,'Hình phản chiếu trong gương đồng quay đầu nhìn thẳng vào bạn trước khi bạn kịp nhắm mắt.'); }
+    else if (aid==='z4_rules') { logMe('doc', G.exam.docs.z4_wireRules); addNote('z4_wr','Trang 14 Sổ kỹ thuật (Tầng 4)',G.exam.docs.z4_wireRules); }
+    else if (aid==='z4_master_on') {
+      G.flags.z4MasterPower = true;
+      const rf = !!(G.flags.z3FloorDone && G.flags.z4MasterPower);
+      if (rf) G.flags.readyFinal = true;
+      fp = rf ? { z4MasterPower:true, readyFinal:true } : { z4MasterPower:true };
+      me.feats += 2; SFX.unlock();
+      logMe('prose','Bạn kéo cầu dao tổng lên hết nấc. Đường dây chính chạy dọc 4 tầng rền lên đều đặn.');
     }
-    else if (aid === 'z4_trap') { killInExam(MY_SEAT, 'DEAD', 'Dòng cao áp phóng thẳng qua cánh tay làm toàn thân tê cứng.'); App.syncAndRender(); return; }
-    // Repeated low-RNG searches
+    else if (aid==='z4_trap') { killMe('DEAD','Dòng cao áp phóng thẳng qua cánh tay làm toàn thân tê cứng.'); return; }
     else if (aid.endsWith('_search')) {
-      const sc = (me.repeats[aid]||0) + 1; me.repeats[aid] = sc;
-      if (!G.flags['f_' + aid] && (Math.random() < 0.25 || sc >= 4)) {
-        G.flags['f_' + aid] = true; me.secretHits += 1;
-        const txt = aid==='z2_search' ? G.exam.docs.z2_tail : `Mẩu giấy biên bản rách (${G.exam.pastYear}): “20:45 — Đã khóa 4 tầng độc lập; chỉ khi cả Trạm Nguồn Tầng 4 và Bệ Công Tắc Tầng 3 cùng đóng mạch mới nhập được mật mã khép kín.”`;
-        logMe(MY_SEAT,'doc',txt); addNote(MY_SEAT,'sec_'+aid,`Mẩu giấy (${room.name})`,txt);
-      } else {
-        logMe(MY_SEAT,'system','Chỉ có bụi ẩm và giấy vụn mục nát.');
-      }
+      const sc=(me.repeats[aid]||0)+1; me.repeats[aid]=sc;
+      if (!G.flags['f_'+aid] && (Math.random()<0.25 || sc>=4)) {
+        G.flags['f_'+aid]=true; fp={ ['f_'+aid]:true }; me.secretHits+=1;
+        const txt = aid==='z2_search' ? G.exam.docs.z2_tail : `Biên bản rách (${G.exam.pastYear}): “Chỉ khi cả Trạm Nguồn Tầng 4 và Bệ Công Tắc Tầng 3 cùng đóng mạch mới nhập được mật mã khép kín.”`;
+        logMe('doc', txt); addNote('sec_'+aid,`Mẩu giấy (${room.name})`,txt);
+      } else logMe('system','Chỉ toàn bụi ẩm và giấy vụn mục nát.');
     }
-    // Early Bail-out (STRICTLY LOW SCORE / NO MVP / FAIL IF ZERO CONTRIBUTION!)
-    else if (aid === 'end_bail') {
-      this.finish('ESCAPE_BAIL', 'Một phía phá cửa thoát sớm khi các tầng chưa đồng bộ xong — cả đội bị đẩy về khu KTX với đánh giá thấp.', 62, true);
+    else if (aid==='end_bail') {
+      this.finish('ESCAPE_BAIL','Một phía phá cửa thoát sớm khi các tầng chưa đồng bộ xong — cả đội bị đẩy về khu KTX với đánh giá thấp.',62,true);
       return;
     }
 
-    App.syncAndRender();
+    Net.sendPlayerUpdate(fp);
+    UI.renderExplore(); UI.renderMap(); UI.renderBag(); UI.refreshMetaBarsOnly();
   },
 
-  /* --- FIXED STRICT MODULE 3 SCORING FORMULA --- */
   finish(code, summary, baseScore, cleared) {
-    const book = G.exam.book;
-    const isBail = code === 'ESCAPE_BAIL';
-    const isRealClear = cleared && !isBail; // TRUE_END or CLEAN_END
+    const book = G.exam.book, isBail = code==='ESCAPE_BAIL', isRealClear = cleared && !isBail;
     G.layer = 'KTX'; G.timeStr = '20:00'; G.elapsedExams += 1;
     G.recentFws = [book.fw, ...G.recentFws].slice(0,2);
     if (isRealClear && !G.completedBooks.includes(book.id)) G.completedBooks.push(book.id);
-    ACTIVE_STAGE = null; KTX_VIEW = 'room'; PHONE_TAB = 'dorm';
+    ACTIVE_STAGE = null; KTX_VIEW = 'room';
 
     const results = G.players.map(p => {
       if (!p.alive) return { idx:p.idx, ps:0, passed:false, pts:0, cr:0, mvp:false, note:'Đã bị loại bỏ' };
       let ps = baseScore - p.penalties + p.secretHits * 3;
-      // On early bail-out, anyone with 0 feats/contribution drops below 60 (TRƯỢT MÔN!)
-      if (isBail) {
-        if (p.feats === 0) ps = Math.min(54, ps - 10);
-        else ps = Math.min(68, ps);
-      }
-      if (p.injured || p.hp < 50) ps -= 8;
+      if (isBail) ps = p.feats===0 ? Math.min(54, ps-10) : Math.min(68, ps);
+      if (p.injured || p.hp<50) ps -= 8;
       ps = Math.max(0, Math.min(100, ps));
-      return { idx:p.idx, ps, passed: cleared && ps >= 60, pts:0, cr:0, mvp:false, note:'' };
+      return { idx:p.idx, ps, passed: cleared && ps>=60, pts:0, cr:0, mvp:false, note:'' };
     });
-
-    // MVP ONLY awarded on real clears (NEVER on bail-out) and requires score >= 75!
     if (isRealClear) {
-      const mvpEligible = results.filter(r => r.passed && r.ps >= 75).sort((a,b) => (b.ps + G.players[b.idx].feats*2) - (a.ps + G.players[a.idx].feats*2));
-      if (mvpEligible.length) mvpEligible[0].mvp = true;
+      const mvpEl = results.filter(r=>r.passed && r.ps>=75).sort((a,b)=>(b.ps+G.players[b.idx].feats*2)-(a.ps+G.players[a.idx].feats*2));
+      if (mvpEl.length) mvpEl[0].mvp = true;
     }
-
     results.forEach(r => {
       const p = G.players[r.idx];
-      if (!p.alive) { p.alive = true; p.hp = 60; return; }
+      if (!p.alive) { p.alive=true; p.hp=60; return; }
       if (r.passed) {
         if (isBail) {
-          // Strict low reward for early bail-out: 2–4 ĐTL max, NO speed bonus, NO MVP!
-          r.pts = Math.min(4, 2 + Math.min(2, p.feats));
-          r.cr = 1; // At most 1 basic credit on low-grade bail-out
-          p.credits += r.cr; p.points += r.pts; p.totalScore += r.pts;
-          r.note = 'Đạt tối thiểu (Thoát sớm)';
+          r.pts = Math.min(4, 2 + Math.min(2, p.feats)); r.cr = 1;
+          p.credits+=r.cr; p.points+=r.pts; p.totalScore+=r.pts; r.note='Đạt tối thiểu (Thoát sớm)';
         } else {
-          const pBase = r.ps >= 90 ? 6 : (r.ps >= 75 ? 4 : 2);
-          const eff = (r.ps >= 75 && p.turnsUsed <= 22) ? 4 : (r.ps >= 75 ? 2 : 0);
-          const rB = r.mvp ? 4 : (r.ps >= 75 ? 2 : 0);
-          const fB = Math.min(6, p.feats * 2);
-          r.pts = Math.min(20, pBase + eff + rB + fB);
-          r.cr = book.cr;
-          p.credits += r.cr; p.points += r.pts; p.totalScore += r.pts;
-          if (r.ps >= 90) p.maxHp += 5;
-          if (r.mvp) { p.certificates += 1; p.mvpCount += 1; }
-          r.note = r.mvp ? 'MVP (+1 Giấy miễn rớt)' : (r.ps >= 90 ? 'Hoàn hảo' : (r.ps >= 75 ? 'Khá' : 'Đạt'));
+          const pB=r.ps>=90?6:(r.ps>=75?4:2), eff=(r.ps>=75&&p.turnsUsed<=22)?4:(r.ps>=75?2:0), rB=r.mvp?4:(r.ps>=75?2:0), fB=Math.min(6,p.feats*2);
+          r.pts=Math.min(20,pB+eff+rB+fB); r.cr=book.cr;
+          p.credits+=r.cr; p.points+=r.pts; p.totalScore+=r.pts;
+          if(r.ps>=90) p.maxHp+=5; if(r.mvp){p.certificates+=1;p.mvpCount+=1;}
+          r.note = r.mvp ? 'MVP (+1 Giấy miễn rớt)' : (r.ps>=90?'Hoàn hảo':(r.ps>=75?'Khá':'Đạt'));
         }
       } else {
-        if (p.certificates > 0) { p.certificates -= 1; r.note = 'TRƯỢT MÔN → Dùng Giấy miễn rớt'; }
-        else { p.credits = Math.max(0, p.credits - 1); r.note = 'TRƯỢT MÔN (-1 HP)'; }
+        if (p.certificates>0){ p.certificates-=1; r.note='TRƯỢT MÔN → Dùng Giấy miễn rớt'; }
+        else { p.credits=Math.max(0,p.credits-1); r.note='TRƯỢT MÔN (-1 HP)'; }
       }
     });
 
-    refreshRealPlayersRank(G);
+    refreshRanks(G);
     G.lastEnding = { bookTitle:`[${book.id}] ${book.title}`, code, summary, results };
     G.ktxLog.push(`20:00 — Kết thúc [${book.id}] <${book.title}>: ${summary}`);
     G.exam = null; SFX.bell();
-    App.syncAndRender();
+    Net.sendHostSync(true, false);
+    UI.renderAll();
   }
 };
 
 /* ============================================================================
-   9. HARD PUZZLES (6x6 MATE-IN-2 CHESS, 3-RING DIAL, ZEBRA WIRES, RADIO,
-      BLIND 5x5 FLOOR, IB ACROSTIC POEM, FINAL CODE)
+   8. HARD PUZZLES (6x6 MATE-IN-2 CHESS, DIAL, ZEBRA WIRES, RADIO, 5x5 FLOOR)
 ============================================================================ */
 const Puzzles = {
   open(spec) {
     let st = { ...spec };
-    if (spec.type === 'dial') st.rings = [0,0,0];
-    else if (spec.type === 'zebra_wires') { st.left = ['Đỏ','Xanh','Trắng','Vàng']; st.right = ['#1','#2','#3','#4']; st.links = {}; st.sel = null; }
-    else if (spec.type === 'radio') { st.major = 100; st.minor = 0; }
-    else if (spec.type === 'blind_floor') { st.r = 4; st.c = 0; }
-    else if (spec.type === 'chess_mate2') {
-      if (G.exam.chessKind === 'A') {
-        st = { type:'chess_mate2', kind:'A', step:1, sel:null, pieces:[
-          {id:'bk',side:'b',p:'♚',r:0,c:5},{id:'br',side:'b',p:'♜',r:0,c:0},{id:'bp1',side:'b',p:'♟',r:1,c:4},{id:'bp2',side:'b',p:'♟',r:1,c:5},
-          {id:'wq',side:'w',p:'♕',r:2,c:3},{id:'wr',side:'w',p:'♖',r:5,c:3},{id:'wk',side:'w',p:'♔',r:5,c:0}
-        ]};
-      } else {
-        st = { type:'chess_mate2', kind:'B', step:1, sel:null, pieces:[
-          {id:'bk',side:'b',p:'♚',r:0,c:5},{id:'br',side:'b',p:'♜',r:0,c:4},{id:'bp0',side:'b',p:'♟',r:0,c:3},{id:'bp1',side:'b',p:'♟',r:1,c:3},{id:'bp2',side:'b',p:'♟',r:1,c:5},
-          {id:'wr',side:'w',p:'♖',r:0,c:2},{id:'wq',side:'w',p:'♕',r:2,c:3},{id:'wn',side:'w',p:'♘',r:2,c:2},{id:'wk',side:'w',p:'♔',r:5,c:0}
-        ]};
-      }
+    if (spec.type==='dial') st.rings=[0,0,0];
+    else if (spec.type==='zebra_wires') { st.left=['Đỏ','Xanh','Trắng','Vàng']; st.right=['#1','#2','#3','#4']; st.links={}; st.sel=null; }
+    else if (spec.type==='radio') { st.major=100; st.minor=0; }
+    else if (spec.type==='blind_floor') { st.r=4; st.c=0; }
+    else if (spec.type==='chess_mate2') {
+      st = G.exam.chessKind==='A'
+        ? { type:'chess_mate2', kind:'A', step:1, sel:null, pieces:[{id:'bk',side:'b',p:'♚',r:0,c:5},{id:'br',side:'b',p:'♜',r:0,c:0},{id:'bp1',side:'b',p:'♟',r:1,c:4},{id:'bp2',side:'b',p:'♟',r:1,c:5},{id:'wq',side:'w',p:'♕',r:2,c:3},{id:'wr',side:'w',p:'♖',r:5,c:3},{id:'wk',side:'w',p:'♔',r:5,c:0}] }
+        : { type:'chess_mate2', kind:'B', step:1, sel:null, pieces:[{id:'bk',side:'b',p:'♚',r:0,c:5},{id:'br',side:'b',p:'♜',r:0,c:4},{id:'bp0',side:'b',p:'♟',r:0,c:3},{id:'bp1',side:'b',p:'♟',r:1,c:3},{id:'bp2',side:'b',p:'♟',r:1,c:5},{id:'wr',side:'w',p:'♖',r:0,c:2},{id:'wq',side:'w',p:'♕',r:2,c:3},{id:'wn',side:'w',p:'♘',r:2,c:2},{id:'wk',side:'w',p:'♔',r:5,c:0}] };
     }
     ACTIVE_STAGE = { kind:'puzzle', st };
-    App.renderLeft();
+    UI.renderInteractiveOnly();
   },
-
-  rotRing(i, d){ ACTIVE_STAGE.st.rings[i] = (ACTIVE_STAGE.st.rings[i]+d+8)%8; SFX.click(); App.renderInteractive(); },
-  checkDial() {
-    const st = ACTIVE_STAGE.st; if (!spendTurn(MY_SEAT)) { App.syncAndRender(); return; }
-    const sol = G.exam.dialSol;
-    if (st.rings[0]===sol[0] && st.rings[1]===sol[1] && st.rings[2]===sol[2]) {
-      G.flags.z1VaultOpen = true; ACTIVE_STAGE = null; G.players[MY_SEAT].feats += 3; SFX.unlock();
-      logMe(MY_SEAT,'prose','Ba vòng đồng khớp vào ngàm đánh cách một tiếng trầm. Cánh cửa Phòng Lưu Trữ Kín Tầng 1 hé mở.');
-    } else hurtInExam(MY_SEAT, 9, 'Ổ đồng kẹt cứng, mũi kim bên trong rỉ hơi lạnh cắt tay.');
-    App.syncAndRender();
+  rotRing(i,d){ ACTIVE_STAGE.st.rings[i]=(ACTIVE_STAGE.st.rings[i]+d+8)%8; SFX.click(); UI.renderInteractiveOnly(); },
+  checkDial(){
+    const st=ACTIVE_STAGE.st; if(!spendTurn()){UI.renderExplore();return;}
+    const s=G.exam.dialSol;
+    if(st.rings[0]===s[0]&&st.rings[1]===s[1]&&st.rings[2]===s[2]){
+      G.flags.z1VaultOpen=true; ACTIVE_STAGE=null; G.players[MY_SEAT].feats+=3; SFX.unlock();
+      logMe('prose','Ba vòng đồng khớp vào ngàm. Cánh cửa Phòng Lưu Trữ Kín Tầng 1 hé mở.');
+      Net.sendPlayerUpdate({ z1VaultOpen:true });
+    } else { hurtMe(9,'Ổ đồng kẹt cứng, mũi kim bên trong rỉ hơi lạnh.'); Net.sendPlayerUpdate(); }
+    UI.renderExplore(); UI.renderMap(); UI.refreshMetaBarsOnly();
   },
-
-  clickChess(r, c) {
-    const st = ACTIVE_STAGE.st, hit = st.pieces.find(x => x.r===r && x.c===c);
-    if (!st.sel) { if (hit && hit.side==='w') { st.sel = hit.id; SFX.click(); App.renderInteractive(); } return; }
-    const pc = st.pieces.find(x => x.id === st.sel); st.sel = null;
-    if (!pc || (pc.r===r && pc.c===c)) { App.renderInteractive(); return; }
-    if (!spendTurn(MY_SEAT)) { App.syncAndRender(); return; }
-
-    if (st.kind === 'A') {
-      if (st.step===1 && pc.id==='wq' && r===0 && c===3) {
-        st.pieces = st.pieces.filter(x => x.id!=='wq');
-        const br = st.pieces.find(x => x.id==='br'); br.r=0; br.c=3; st.step=2; SFX.click();
-        logMe(MY_SEAT,'prose','1. ♕d6+! Xe Đen buộc ăn Hậu (1... ♜×d6). Còn 1 nước chiếu hết.');
-        App.syncAndRender(); return;
-      }
-      if (st.step===2 && pc.id==='wr' && r===0 && c===3) { this._chessWin(); return; }
+  clickChess(r,c){
+    const st=ACTIVE_STAGE.st, hit=st.pieces.find(x=>x.r===r&&x.c===c);
+    if(!st.sel){ if(hit&&hit.side==='w'){st.sel=hit.id; SFX.click(); UI.renderInteractiveOnly();} return; }
+    const pc=st.pieces.find(x=>x.id===st.sel); st.sel=null;
+    if(!pc||(pc.r===r&&pc.c===c)){ UI.renderInteractiveOnly(); return; }
+    if(!spendTurn()){ UI.renderExplore(); return; }
+    if(st.kind==='A'){
+      if(st.step===1&&pc.id==='wq'&&r===0&&c===3){ st.pieces=st.pieces.filter(x=>x.id!=='wq'); const br=st.pieces.find(x=>x.id==='br'); br.r=0; br.c=3; st.step=2; SFX.click(); logMe('prose','1. ♕d6+! Xe Đen buộc ăn Hậu (1... ♜×d6). Còn 1 nước chiếu hết.'); Net.sendPlayerUpdate(); UI.renderExplore(); return; }
+      if(st.step===2&&pc.id==='wr'&&r===0&&c===3){ this._chessWin(); return; }
     } else {
-      if (st.step===1 && pc.id==='wr' && r===0 && c===4) {
-        st.pieces = st.pieces.filter(x => x.id!=='wr' && x.id!=='br');
-        const bk = st.pieces.find(x => x.id==='bk'); bk.r=0; bk.c=4; st.step=2; SFX.click();
-        logMe(MY_SEAT,'prose','1. ♖×e6+! Vua Đen buộc ăn Xe (1... ♚×e6). Còn 1 nước chiếu hết.');
-        App.syncAndRender(); return;
-      }
-      if (st.step===2 && pc.id==='wq' && r===1 && c===4) { this._chessWin(); return; }
+      if(st.step===1&&pc.id==='wr'&&r===0&&c===4){ st.pieces=st.pieces.filter(x=>x.id!=='wr'&&x.id!=='br'); const bk=st.pieces.find(x=>x.id==='bk'); bk.r=0; bk.c=4; st.step=2; SFX.click(); logMe('prose','1. ♖×e6+! Vua Đen buộc ăn Xe (1... ♚×e6). Còn 1 nước chiếu hết.'); Net.sendPlayerUpdate(); UI.renderExplore(); return; }
+      if(st.step===2&&pc.id==='wq'&&r===1&&c===4){ this._chessWin(); return; }
     }
-    hurtInExam(MY_SEAT, 12, 'Nước đi sai — quân Đen phản công, bàn cờ tự đặt lại.');
-    this.open({ type:'chess_mate2' }); App.syncAndRender();
+    hurtMe(12,'Nước đi sai — quân Đen phản công, bàn cờ tự đặt lại.');
+    Net.sendPlayerUpdate(); this.open({ type:'chess_mate2' }); UI.renderExplore();
   },
-  _chessWin() {
-    G.flags.hasChessKey = true; ACTIVE_STAGE = null; G.players[MY_SEAT].feats += 4; SFX.unlock();
-    logMe(MY_SEAT,'prose','Chiếu hết! Ngăn bí mật dưới chân bàn cờ bật mở — bên trong là một chiếc chìa khóa đồng.');
-    App.syncAndRender();
+  _chessWin(){
+    G.flags.hasChessKey=true; ACTIVE_STAGE=null; G.players[MY_SEAT].feats+=4; SFX.unlock();
+    logMe('prose','Chiếu hết! Ngăn bí mật dưới chân bàn cờ bật mở — bên trong là chiếc chìa khóa đồng.');
+    Net.sendPlayerUpdate({ hasChessKey:true }); UI.renderExplore(); UI.refreshMetaBarsOnly();
   },
-
-  wireLeft(i){ ACTIVE_STAGE.st.sel=i; SFX.click(); App.renderInteractive(); },
-  wireRight(j){ const st=ACTIVE_STAGE.st; if(st.sel===null) return; st.links[st.sel]=j; st.sel=null; SFX.click(); App.renderInteractive(); },
-  checkZebraWires() {
-    const st = ACTIVE_STAGE.st; if (!spendTurn(MY_SEAT)) { App.syncAndRender(); return; }
-    const sol = G.flags.z2BreakerOn ? {0:1, 1:3, 2:2, 3:0} : {0:0, 1:2, 2:1, 3:3};
-    if ([0,1,2,3].every(i => st.links[i] === sol[i])) {
-      G.flags.z4PowerRoomOpen = true; ACTIVE_STAGE = null; G.players[MY_SEAT].feats += 3; SFX.unlock();
-      logMe(MY_SEAT,'prose','Mạch điện thông suốt. Chốt cửa thép vào Trạm Nguồn Chính Tầng 4 vừa bật mở.');
-    } else {
-      const dmg = G.players[MY_SEAT].item.eff==='wire' ? 4 : 11;
-      hurtInExam(MY_SEAT, dmg, 'Đấu sai cực dây — tia lửa điện bắn ngược vào cổ tay.');
-      st.links = {};
+  wireLeft(i){ ACTIVE_STAGE.st.sel=i; SFX.click(); UI.renderInteractiveOnly(); },
+  wireRight(j){ const st=ACTIVE_STAGE.st; if(st.sel===null) return; st.links[st.sel]=j; st.sel=null; SFX.click(); UI.renderInteractiveOnly(); },
+  checkZebraWires(){
+    const st=ACTIVE_STAGE.st; if(!spendTurn()){UI.renderExplore();return;}
+    const sol = G.flags.z2BreakerOn ? {0:1,1:3,2:2,3:0} : {0:0,1:2,2:1,3:3};
+    if([0,1,2,3].every(i=>st.links[i]===sol[i])){
+      G.flags.z4PowerRoomOpen=true; ACTIVE_STAGE=null; G.players[MY_SEAT].feats+=3; SFX.unlock();
+      logMe('prose','Mạch điện thông suốt. Chốt cửa thép vào Trạm Nguồn Chính Tầng 4 vừa bật mở.');
+      Net.sendPlayerUpdate({ z4PowerRoomOpen:true });
+    } else { hurtMe(G.players[MY_SEAT].item.eff==='wire'?4:11,'Đấu sai cực dây — tia lửa điện bắn ngược.'); st.links={}; Net.sendPlayerUpdate(); }
+    UI.renderExplore(); UI.renderMap(); UI.refreshMetaBarsOnly();
+  },
+  tuneRadio(dm,dn){ const st=ACTIVE_STAGE.st; st.major=Math.max(88,Math.min(110,st.major+dm)); st.minor=(st.minor+dn+10)%10; SFX.click(); UI.renderInteractiveOnly(); },
+  lockRadio(){
+    const st=ACTIVE_STAGE.st; if(!spendTurn()){UI.renderExplore();return;}
+    const f=`${st.major}.${st.minor}`;
+    if(f===G.exam.freq){
+      ACTIVE_STAGE=null; G.players[MY_SEAT].feats+=3; SFX.unlock();
+      const note=`Băng ghi âm ${f} MHz: “Ghi nhớ 4 chữ số năm ${G.exam.pastYear} — ghép sau từ ẩn trong 4 dòng thơ Tầng 2.”`;
+      logMe('doc',note); addNote('z4_rad',`Tín hiệu ${f} MHz`,note);
+    } else if(f==='108.4') hurtMe(18,'Tần số 108.4 MHz phát tiếng rít siêu âm xé tai!');
+    else hurtMe(6,`Tần số ${f} MHz chỉ có nhiễu trắng.`);
+    Net.sendPlayerUpdate(); UI.renderExplore(); UI.renderBag(); UI.refreshMetaBarsOnly();
+  },
+  submitIbAcrostic(val){
+    const ans=String(val||'').trim().toUpperCase(); if(!ans) return;
+    if(!spendTurn()){UI.renderExplore();return;}
+    if(ans==='FOUR'||ans==='IV'){
+      ACTIVE_STAGE=null; G.players[MY_SEAT].feats+=3; G.flags.ibSolved=true; SFX.unlock();
+      const note=`Tấm thẻ sau khung tranh: “Mật mã đồng bộ 4 tầng = FOUR + [4 chữ số năm biến cố].”`;
+      logMe('doc',note); addNote('z2_ib','Thẻ sau khung tranh (Tầng 2)',note);
+      Net.sendPlayerUpdate({ ibSolved:true });
+    } else { hurtMe(10,'Khung gỗ rít lên lạnh buốt.'); Net.sendPlayerUpdate(); }
+    UI.renderExplore(); UI.renderBag(); UI.refreshMetaBarsOnly();
+  },
+  stepFloor(dr,dc){
+    const st=ACTIVE_STAGE.st, nr=st.r+dr, nc=st.c+dc;
+    if(nr<0||nr>4||nc<0||nc>4) return;
+    if(!spendTurn()){UI.renderExplore();return;}
+    if(G.exam.trapGrid[nr][nc]===1){
+      hurtMe(18,`Phiến đá (${'ABCDE'[nc]}${5-nr}) sụt rỗng dưới chân! Bạn giật lùi về vạch xuất phát.`);
+      st.r=4; st.c=0; Net.sendPlayerUpdate(); UI.renderExplore(); return;
     }
-    App.syncAndRender();
-  },
-
-  tuneRadio(dm, dn){ const st=ACTIVE_STAGE.st; st.major=Math.max(88,Math.min(110,st.major+dm)); st.minor=(st.minor+dn+10)%10; SFX.click(); App.renderInteractive(); },
-  lockRadio() {
-    const st = ACTIVE_STAGE.st; if (!spendTurn(MY_SEAT)) { App.syncAndRender(); return; }
-    const f = `${st.major}.${st.minor}`;
-    if (f === G.exam.freq) {
-      ACTIVE_STAGE = null; G.players[MY_SEAT].feats += 3; SFX.unlock();
-      const note = `Băng ghi âm ${f} MHz: “Ghi nhớ 4 chữ số năm ${G.exam.pastYear} — ghép sau từ ẩn trong 4 dòng thơ ở Tầng 2.”`;
-      logMe(MY_SEAT,'doc',note); addNote(MY_SEAT,'z4_rad',`Tín hiệu ${f} MHz`,note);
-    } else if (f === '108.4') hurtInExam(MY_SEAT, 18, 'Tần số 108.4 MHz phát tiếng rít siêu âm xé tai!');
-    else hurtInExam(MY_SEAT, 6, `Tần số ${f} MHz chỉ có nhiễu trắng.`);
-    App.syncAndRender();
-  },
-
-  submitIbAcrostic(val) {
-    const ans = String(val||'').trim().toUpperCase(); if (!ans) return;
-    if (!spendTurn(MY_SEAT)) { App.syncAndRender(); return; }
-    if (ans==='FOUR' || ans==='IV') {
-      ACTIVE_STAGE = null; G.players[MY_SEAT].feats += 3; G.flags.ibSolved = true; SFX.unlock();
-      const note = `Tấm thẻ sau khung tranh: “Mật mã đồng bộ 4 tầng = FOUR + [4 chữ số năm biến cố].”`;
-      logMe(MY_SEAT,'doc',note); addNote(MY_SEAT,'z2_ib', 'Thẻ sau khung tranh (Tầng 2)', note);
-    } else hurtInExam(MY_SEAT, 10, 'Khung gỗ rít lên lạnh buốt, không có phản ứng.');
-    App.syncAndRender();
-  },
-
-  stepFloor(dr, dc) {
-    const st = ACTIVE_STAGE.st, nr = st.r+dr, nc = st.c+dc;
-    if (nr<0||nr>4||nc<0||nc>4) return;
-    if (!spendTurn(MY_SEAT)) { App.syncAndRender(); return; }
-    if (G.exam.trapGrid[nr][nc] === 1) {
-      hurtInExam(MY_SEAT, 18, `Phiến đá (${'ABCDE'[nc]}${5-nr}) sụt rỗng dưới chân! Bạn giật lùi về vạch xuất phát.`);
-      st.r = 4; st.c = 0; App.syncAndRender(); return;
+    st.r=nr; st.c=nc; SFX.click();
+    if(nr===0&&nc===4){
+      G.flags.z3FloorDone=true;
+      const rf=!!(G.flags.z3FloorDone&&G.flags.z4MasterPower);
+      if(rf) G.flags.readyFinal=true;
+      ACTIVE_STAGE=null; G.players[MY_SEAT].feats+=4; SFX.unlock();
+      logMe('prose','Bạn qua được sàn đá 5×5 và gạt bệ công tắc đá!');
+      Net.sendPlayerUpdate(rf?{z3FloorDone:true,readyFinal:true}:{z3FloorDone:true});
+      UI.renderExplore(); UI.refreshMetaBarsOnly(); return;
     }
-    st.r = nr; st.c = nc; SFX.click();
-    if (nr===0 && nc===4) {
-      G.flags.z3FloorDone = true; ACTIVE_STAGE = null; G.players[MY_SEAT].feats += 4; SFX.unlock(); checkReadyFinal();
-      logMe(MY_SEAT,'prose','Bạn qua được sàn đá 5×5 và gạt bệ công tắc đá! (Cần Trạm Nguồn Tầng 4 cấp điện tổng để mở ô nhập mật mã.)');
-      App.syncAndRender(); return;
-    }
-    App.renderInteractive();
+    Net.sendPlayerUpdate(); UI.renderInteractiveOnly(); UI.refreshMetaBarsOnly();
   },
-
-  submitFinalCode(val) {
-    const ans = String(val||'').trim().toUpperCase().replace(/\s+/g,''); if (!ans) return;
-    if (!spendTurn(MY_SEAT)) { App.syncAndRender(); return; }
-    const exp = 'FOUR' + G.exam.pastYear;
-    if (ans === exp || ans === G.exam.pastYear) {
-      ACTIVE_STAGE = null;
-      const deep = ans === exp && (G.flags.metHidden || G.flags.ibSolved);
-      Exam.finish(deep ? 'TRUE_END' : 'CLEAN_END',
-        deep
-          ? `Mật mã [${exp}] đồng bộ cả 4 tầng không gian. Tiếng chuông tan ca vang lên, cánh cửa về khu ký túc xá mở toang.`
-          : `Mật mã năm ${G.exam.pastYear} mở lối rút lui khỏi 4 tầng không gian.`,
-        deep ? 96 : 84, true);
-    } else {
-      hurtInExam(MY_SEAT, 14, `Mật mã [${ans}] bị từ chối.`); App.syncAndRender();
-    }
+  submitFinalCode(val){
+    const ans=String(val||'').trim().toUpperCase().replace(/\s+/g,''); if(!ans) return;
+    if(!spendTurn()){UI.renderExplore();return;}
+    const exp='FOUR'+G.exam.pastYear;
+    if(ans===exp||ans===G.exam.pastYear){
+      ACTIVE_STAGE=null;
+      const deep=ans===exp&&(G.flags.metHidden||G.flags.ibSolved);
+      Exam.finish(deep?'TRUE_END':'CLEAN_END',
+        deep ? `Mật mã [${exp}] đồng bộ cả 4 tầng không gian. Tiếng chuông tan ca vang lên, cánh cửa về khu ký túc xá mở toang.` : `Mật mã năm ${G.exam.pastYear} mở lối rút lui khỏi 4 tầng.`,
+        deep?96:84, true);
+    } else { hurtMe(14,`Mật mã [${ans}] bị từ chối.`); Net.sendPlayerUpdate(); UI.renderExplore(); }
   }
 };
 
 /* ============================================================================
-   10. UI RENDERER (REAL-PLAYERS-ONLY BXH + 4-ZONE BLIND MAPS)
+   9. MOBILE-FIRST UNDERWORLD OFFICE UI RENDERER (SURGICAL ZERO-FLICKER!)
 ============================================================================ */
 const App = {
-  setPrivacy(v){ PRIVACY=v; },
-  setPhoneTab(t){ PHONE_TAB=t; this.renderPhone(); },
-  setWhisper(v){ WHISPER_TO = v==='all' ? 'all' : parseInt(v); this.renderPhone(); },
-  switchSeat(i) {
-    if (!G || i===MY_SEAT) return;
-    ACTIVE_STAGE = null;
-    if (PRIVACY) {
-      PENDING_SEAT = i;
-      document.getElementById('curtain-name').textContent = `${G.players[i].alias} (${G.players[i].zones.join('+')})`;
-      document.getElementById('privacy-curtain').classList.remove('hidden');
-    } else { MY_SEAT=i; if(WHISPER_TO===MY_SEAT) WHISPER_TO='all'; this.render(); }
-  },
-  dismissCurtain() {
-    document.getElementById('privacy-curtain').classList.add('hidden');
-    if (PENDING_SEAT!==null) { MY_SEAT=PENDING_SEAT; PENDING_SEAT=null; if(WHISPER_TO===MY_SEAT) WHISPER_TO='all'; this.render(); }
-  },
-  showDeathOverlay(vKey, prose, p) {
-    const v = DEATH_VARIANTS[vKey] || DEATH_VARIANTS.DEAD, ov = document.getElementById('death-overlay');
-    ov.style.background = v.bg; ov.style.color = v.color;
-    document.getElementById('death-kicker').textContent = v.kicker;
-    document.getElementById('death-headline').textContent = v.headline;
-    document.getElementById('death-prose').textContent = prose;
-    document.getElementById('death-meta').textContent = `${p.alias} (${p.roomId}) • ${p.zones.join('+')}`;
+  switchSeat(i){ if(!G||i===MY_SEAT||Net.mode==='ws') return; ACTIVE_STAGE=null; MY_SEAT=i; if(WHISPER_TO===MY_SEAT)WHISPER_TO='all'; UI.renderAll(); },
+  showDeath(vKey, prose, p){
+    const v=DEATH_VARIANTS[vKey]||DEATH_VARIANTS.DEAD, ov=document.getElementById('death-overlay');
+    ov.style.background=v.bg; ov.style.color=v.color;
+    document.getElementById('death-kicker').textContent=v.kicker;
+    document.getElementById('death-headline').textContent=v.headline;
+    document.getElementById('death-prose').textContent=prose;
+    document.getElementById('death-meta').textContent=`${p.alias} (${p.roomId})`;
     ov.classList.remove('hidden');
   },
-  closeDeathOverlay(){ document.getElementById('death-overlay').classList.add('hidden'); this.render(); },
-  confirmReset(){ if(confirm('Về màn hình khởi tạo?')){ Net.disconnect(); G=null; ACTIVE_STAGE=null; this.render(); } },
-  sendChat() {
-    const inp=document.getElementById('chat-inp'), txt=inp?.value?.trim();
-    if (!txt || !G.players[MY_SEAT].alive) return;
-    G.chat.push({ time:nowClock(), fromIdx:MY_SEAT, to:WHISPER_TO, text:txt });
-    inp.value=''; this.syncAndRender();
+  closeDeath(){ document.getElementById('death-overlay').classList.add('hidden'); UI.renderExplore(); },
+  confirmReset(){ if(confirm('Về màn hình khởi tạo?')){ Net.disconnect(); G=null; ACTIVE_STAGE=null; UI.renderAll(); } },
+  sendChat(){
+    const inp=document.getElementById('chat-input'), txt=inp?.value?.trim();
+    if(!txt || !G.players[MY_SEAT].alive) return;
+    inp.value='';
+    Net.sendChat({ time:nowClock(), fromIdx:MY_SEAT, to:WHISPER_TO, text:txt });
   },
-  shareNote(k) {
-    const me=G.players[MY_SEAT]; if (!me.alive) return;
-    const c=me.clues.find(x=>x.key===k); if (!c) return;
-    G.chat.push({ time:nowClock(), fromIdx:MY_SEAT, to:WHISPER_TO, text:`[${c.title}]: ${c.detail}` });
-    PHONE_TAB='chat'; this.syncAndRender();
-  },
-  syncAndRender(){ Net.push(G); this.render(); },
+  shareNote(k){
+    const me=G.players[MY_SEAT]; if(!me.alive) return;
+    const c=me.clues.find(x=>x.key===k); if(!c) return;
+    Net.sendChat({ time:nowClock(), fromIdx:MY_SEAT, to:WHISPER_TO, text:`[${c.title}]: ${c.detail}` });
+    UI.setSideTab('chat'); UI.setMobileTab('chat');
+  }
+};
 
-  render() {
-    const sI=document.getElementById('screen-intro'), sM=document.getElementById('screen-main');
+const UI = {
+  mobileTab: 'explore',
+  sideTab: 'chat',
+
+  setWhisper(v){ WHISPER_TO = v==='all' ? 'all' : parseInt(v); },
+
+  setChatUnread(show){
+    const d = document.getElementById('chat-unread-dot');
+    if (d) d.classList.toggle('hidden', !show);
+  },
+
+  setMobileTab(tab) {
+    this.mobileTab = tab;
+    if (tab === 'chat') this.setChatUnread(false);
+    this.applyTabVisibility();
+  },
+
+  setSideTab(tab) {
+    this.sideTab = tab;
+    if (tab === 'chat') this.setChatUnread(false);
+    this.applyTabVisibility();
+  },
+
+  applyTabVisibility() {
+    if (!G) return;
+    const isDesktop = typeof window!=='undefined' && window.innerWidth >= 1024;
+    const ve = document.getElementById('view-explore');
+    const vm = document.getElementById('view-map');
+    const sc = document.getElementById('side-column');
+    const pChat = document.getElementById('pane-chat');
+    const pBag = document.getElementById('pane-bag');
+    const pDMap = document.getElementById('pane-desk-map');
+    const pMore = document.getElementById('pane-more');
+
+    if (isDesktop) {
+      ve.classList.remove('hidden');
+      vm.classList.add('hidden');
+      sc.classList.remove('hidden');
+      pChat.classList.toggle('hidden', this.sideTab !== 'chat');
+      pBag.classList.toggle('hidden', this.sideTab !== 'bag');
+      pDMap.classList.toggle('hidden', this.sideTab !== 'map');
+      pMore.classList.toggle('hidden', this.sideTab !== 'more');
+    } else {
+      const showSide = ['chat','bag','more'].includes(this.mobileTab);
+      ve.classList.toggle('hidden', this.mobileTab !== 'explore');
+      vm.classList.toggle('hidden', this.mobileTab !== 'map');
+      sc.classList.toggle('hidden', !showSide);
+      pChat.classList.toggle('hidden', this.mobileTab !== 'chat');
+      pBag.classList.toggle('hidden', this.mobileTab !== 'bag');
+      pDMap.classList.add('hidden');
+      pMore.classList.toggle('hidden', this.mobileTab !== 'more');
+    }
+
+    ['chat','bag','map','more'].forEach(t => {
+      const b = document.getElementById('dtab-'+t);
+      if (b) b.className = 'py-2 rounded-xl cursor-pointer ' + (this.sideTab===t ? 'bg-[#b93845] text-white' : 'bg-[#23273a] text-[#9fa6c2]');
+    });
+    ['explore','map','chat','bag','more'].forEach(t => {
+      const b = document.getElementById('mtab-'+t);
+      if (b) b.className = 'relative py-2 rounded-xl flex flex-col items-center gap-0.5 cursor-pointer ' + (this.mobileTab===t ? 'bg-[#2a1c26] text-[#ebb05b]' : 'text-[#9fa6c2]');
+    });
+  },
+
+  renderAll() {
+    const sI = document.getElementById('screen-intro'), sG = document.getElementById('screen-game'), nav = document.getElementById('mobile-nav');
     if (!G) {
-      sI.classList.remove('hidden'); sM.classList.add('hidden'); sM.classList.remove('grid');
-      ['hdr-pov-bar','hdr-room-code','privacy-wrap','btn-reset'].forEach(id=>document.getElementById(id).classList.add('hidden'));
+      sI.classList.remove('hidden'); sG.classList.add('hidden'); sG.classList.remove('grid'); nav.classList.add('hidden');
+      ['hdr-pov-bar','hdr-room-code','btn-reset'].forEach(id=>document.getElementById(id).classList.add('hidden'));
       return;
     }
-    sI.classList.add('hidden'); sM.classList.remove('hidden'); sM.classList.add('grid');
-    ['hdr-pov-bar','hdr-room-code','privacy-wrap','btn-reset'].forEach(id=>document.getElementById(id).classList.remove('hidden'));
+    sI.classList.add('hidden'); sG.classList.remove('hidden'); sG.classList.add('grid'); nav.classList.remove('hidden');
+    ['hdr-pov-bar','hdr-room-code','btn-reset'].forEach(id=>document.getElementById(id).classList.remove('hidden'));
 
-    const me = G.players[MY_SEAT];
-    document.getElementById('hdr-room-code').textContent = G.roomCode;
-    document.getElementById('hdr-clock').textContent = `Ngày ${G.day} (${WEEKDAYS[G.weekdayIdx]}) • ${G.timeStr}`;
-    document.getElementById('hdr-layer').textContent = G.layer==='KTX' ? `Khu Ký Túc Xá • ${me.roomId}` : `${G.exam.place} • ${zoneLabel(me.zones)}`;
-
-    const povBar = document.getElementById('hdr-pov-bar');
-    if (Net.mode === 'ws') {
-      povBar.innerHTML = `<span class="mono text-xs px-2.5 py-1 rounded bg-red-950/60 border border-red-800 text-red-300 font-bold">${me.alias} (${me.zones.join('+')})</span>`;
-    } else {
-      povBar.innerHTML = G.players.map(p => `
-        <button onclick="App.switchSeat(${p.idx})" class="px-2.5 py-1 rounded-lg text-xs mono border cursor-pointer ${p.idx===MY_SEAT?'bg-red-700 text-white border-red-600 font-bold':'bg-[var(--background)] border-[var(--border)]'}">
-          #${p.idx+1} (${p.zones.join('+')})${G.layer==='EXAM'?` ${p.turnsUsed}/${p.maxTurns}`:''}${!p.alive?' ✕':''}
-        </button>`).join('');
-    }
-    this.renderLeft();
-    this.renderPhone();
+    this.refreshMetaBarsOnly();
+    this.renderExplore();
+    this.renderMap();
+    this.renderBag();
+    this.renderMore();
+    this.renderChatFull();
+    this.applyTabVisibility();
   },
 
-  renderLeft() {
-    const left = document.getElementById('left-stage'), me = G.players[MY_SEAT];
+  refreshMetaBarsOnly() {
+    if (!G) return;
+    const me = G.players[MY_SEAT];
+    document.getElementById('hdr-room-code').textContent = G.roomCode + ' 📋';
+    document.getElementById('hdr-title').textContent = `Ngày ${G.day} (${WEEKDAYS[G.weekdayIdx]}) • ${G.timeStr}`;
+    document.getElementById('hdr-sub').textContent = G.layer==='KTX'
+      ? `${me.alias} (${me.roomId}) • KM ${me.hp}/${me.maxHp} • ${me.credits}HP ${me.points}đ`
+      : `${me.alias} • ${me.zones.map(zoneName).join('+')} • Lượt ${me.turnsUsed}/${me.maxTurns} • KM ${me.hp}`;
+
+    const pov = document.getElementById('hdr-pov-bar');
+    if (Net.mode === 'ws') {
+      pov.innerHTML = `<span class="mono text-xs px-2.5 py-1 rounded-xl bg-[#262a3f] border border-[#3a405e] text-[#ebb05b] font-bold">${me.alias} ${MY_SEAT===G.hostSeat?'👑':''} • ${me.zones.join('+')}</span>`;
+    } else {
+      pov.innerHTML = G.players.map(p => `<button onclick="App.switchSeat(${p.idx})" class="px-2.5 py-1 rounded-xl text-xs mono border cursor-pointer ${p.idx===MY_SEAT?'bg-[#b93845] text-white border-[#df5360] font-bold':'bg-[#1f2336] border-[#323750] text-[#9fa6c2]'}">#${p.idx+1}${p.idx===0?'👑':''}(${p.zones.join('+')})${!p.alive?'✕':''}</button>`).join('');
+    }
+    this.renderMore();
+  },
+
+  refreshFlagsWithoutFlicker() {
+    // Only re-render action button list & map lock status — NEVER touch open puzzle or chat input!
+    this.renderMap();
+    const actMount = document.getElementById('exam-actions-mount');
+    if (actMount && G.layer === 'EXAM') {
+      const me = G.players[MY_SEAT], room = G.exam.rooms[me.room];
+      const avail = room.actions.filter(a => !a.reqFlag || G.flags[a.reqFlag]);
+      actMount.innerHTML = !me.alive
+        ? `<div class="text-sm mono text-[#df5360]">Đã bị loại bỏ khỏi tầng này.</div>`
+        : avail.map(a => `<button onclick="Exam.trigger('${a.id}')" class="uo-btn">${a.label}</button>`).join('');
+    }
+  },
+
+  renderExplore() {
+    const mount = document.getElementById('view-explore'), me = G.players[MY_SEAT];
+    if (!G || !me) return;
+
+    // Guest hasn't rolled their own 22:00 item yet!
+    const guestRollCard = !me.itemRolled ? `
+      <div class="uo-card p-4 border-[#ebb05b] flex flex-wrap items-center justify-between gap-3">
+        <div><div class="text-xs text-[#ebb05b] uppercase font-bold">Vật phẩm 22:00 của riêng bạn</div><div class="text-sm text-[#9fa6c2]">Chỉ bạn mới thấy món đồ mình bốc.</div></div>
+        <button onclick="KTX.rollMyOwnItem()" class="px-4 py-2.5 rounded-xl bg-[#ebb05b] text-[#11131d] font-bold text-sm cursor-pointer">🎲 Tự bốc (1 lần)</button>
+      </div>` : '';
 
     if (G.layer === 'KTX') {
-      if (KTX_VIEW === 'morning0800') {
-        const books = G.offeredBooks.map(id => FIFTY_BOOKS.find(b => b.id===id)).filter(Boolean);
-        left.innerHTML = `<div class="rounded-xl border border-red-800/60 bg-[var(--card)] p-5 space-y-4 anim-in">
-          <div class="border-b border-[var(--border)] pb-3">
-            <div class="mono text-xs uppercase text-red-500 font-semibold">08:00 • Đề Thi Hằng Ngày (3 / 50 Quyển)</div>
-            <h3 class="text-lg font-bold">Chọn 1 trong 3 Học Phần</h3>
-          </div>
-          <div class="grid gap-3">${books.map((b,i)=>`<button onclick="KTX.enterBook('${b.id}')" class="text-left p-4 rounded-xl border border-[var(--border)] bg-[var(--background)] hover:border-red-600 cursor-pointer space-y-1.5">
-            <div class="flex justify-between text-xs mono"><span class="text-red-400 font-bold">Quyển ${['A','B','C'][i]} • [${b.id}]</span><span class="text-[var(--muted-foreground)]">${me.hasAppraise?`Cấp ${b.grade} (+${b.cr} HP)`:'Cấp ẩn'}</span></div>
-            <div class="text-base font-bold">&lt;${b.title}&gt;</div>
-            <div class="prose-story text-sm text-[var(--muted-foreground)]">${b.intro}</div>
-          </button>`).join('')}</div>
-        </div>`;
-        return;
-      }
-      if (KTX_VIEW === 'b1') {
-        const b = G.b1, cHtml = (c,h)=>h?`<div class="playing-card card-back">?</div>`:`<div class="playing-card card-face ${c.red?'text-red-600':'text-zinc-900'}">${c.lbl}</div>`;
-        left.innerHTML = `<div class="rounded-xl b1-felt p-5 space-y-4 anim-in">
-          <div class="flex justify-between items-center border-b border-emerald-800/70 pb-2">
-            <div><div class="mono text-xs text-emerald-300">TẦNG HẦM B1</div><h3 class="text-base font-bold">Khu Giải Trí</h3></div>
-            <button onclick="KTX.openView('room')" class="px-3 py-1 rounded bg-black/40 text-xs text-zinc-200 cursor-pointer">Về phòng</button>
-          </div>
-          <div class="flex flex-wrap gap-2 text-xs">
-            <button onclick="B1.startBJ('points',5)" class="px-3 py-2 rounded bg-emerald-800 text-white font-semibold cursor-pointer">Blackjack (5 ĐTL)</button>
-            <button onclick="B1.startBJ('credits',1)" class="px-3 py-2 rounded bg-red-800 text-white font-semibold cursor-pointer">Phòng Kính (1 Học phần)</button>
-            <button onclick="B1.claw()" class="px-3 py-2 rounded bg-zinc-800 text-white font-semibold cursor-pointer">Máy Gắp Thú (2 ĐTL)</button>
-          </div>
-          ${b && b.type==='bj' ? `<div class="grid sm:grid-cols-2 gap-3">
-            <div class="rounded bg-black/35 p-3 space-y-2"><div class="text-xs mono">Nhà cái (${b.rev?bjVal(b.d):bjVal([b.d[1]])+'+?'})</div><div class="flex gap-1.5">${b.d.map((c,i)=>cHtml(c,!b.rev&&i===0)).join('')}</div></div>
-            <div class="rounded bg-black/45 p-3 space-y-2 border border-amber-500/40"><div class="text-xs mono text-amber-300">${G.players[b.owner].alias} (${bjVal(b.p)})</div><div class="flex gap-1.5">${b.p.map(c=>cHtml(c,false)).join('')}</div></div>
-          </div>
-          ${!b.done?`<div class="flex gap-2"><button onclick="B1.bjHit()" class="px-4 py-1.5 rounded bg-emerald-700 text-white text-xs font-semibold cursor-pointer">Rút</button><button onclick="B1.bjStand()" class="px-4 py-1.5 rounded bg-amber-700 text-white text-xs font-semibold cursor-pointer">Dằn</button></div>`:`<div class="rounded bg-black/50 p-2.5 text-xs mono text-amber-200">${b.msg}</div>`}`
-          : (b && b.type==='claw' ? `<div class="rounded bg-black/50 p-3 text-xs text-amber-200">${b.msg}</div>` : '')}
-        </div>`;
+      const isHost = MY_SEAT === G.hostSeat;
+      if (G.offeredBooks.length > 0) {
+        const books = G.offeredBooks.map(id => FIFTY_BOOKS.find(b=>b.id===id)).filter(Boolean);
+        mount.innerHTML = `${guestRollCard}
+          ${svgRoomIllustration('KTX', `08:00 • Đề Thi Hằng Ngày (3 / 50 Quyển)`)}
+          <div class="uo-card p-4 sm:p-5 space-y-4">
+            <div class="flex justify-between items-center gap-2">
+              <h3 class="text-lg font-bold text-[#ebb05b]">Chọn 1 trong 3 Học Phần</h3>
+              <span class="text-xs mono px-2.5 py-1 rounded-xl bg-[#23273a] text-[#9fa6c2]">${isHost ? '👑 Bạn là Chủ phòng' : '🔒 Chủ phòng (#1) chọn'}</span>
+            </div>
+            <div class="space-y-3">
+              ${books.map((b,i) => `
+                <button ${isHost ? `onclick="KTX.enterBook('${b.id}')"` : 'disabled'} class="w-full uo-btn flex flex-col gap-1.5 ${isHost?'':'opacity-75 cursor-not-allowed'}">
+                  <div class="flex justify-between items-center text-xs mono text-[#ebb05b]">
+                    <span>Quyển ${['A','B','C'][i]} • [${b.id}]</span>
+                    <span>${me.hasAppraise ? `Cấp ${b.grade} (+${b.cr} HP)` : 'Cấp ẩn'}</span>
+                  </div>
+                  <div class="text-base font-bold text-[#f3ece0]">&lt;${b.title}&gt;</div>
+                  <div class="text-sm font-normal text-[#9fa6c2]">${b.intro}</div>
+                </button>`).join('')}
+            </div>
+            ${!isHost ? `<div class="text-sm text-center text-[#ebb05b] py-1">Đang chờ Chủ phòng (#1) chốt quyển thi...</div>` : ''}
+          </div>`;
         return;
       }
 
-      left.innerHTML = `<div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-5 space-y-4 anim-in">
-        <div class="flex flex-wrap justify-between items-center gap-2 border-b border-[var(--border)] pb-3">
-          <div><div class="mono text-xs text-red-500 font-semibold">PHÒNG ĐƠN • ${me.roomId}</div><h3 class="text-lg font-bold">${me.realName} (${me.alias})</h3></div>
-          <span class="mono text-xs px-2 py-0.5 rounded border border-[var(--border)]">Hạng phòng chơi: ${me.rank}</span>
-        </div>
-        ${G.lastEnding ? `<div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3.5 space-y-2 text-xs">
-          <div class="mono font-bold text-amber-500">${G.lastEnding.bookTitle}</div>
-          <div class="prose-story text-sm">${G.lastEnding.summary}</div>
-          <div class="grid sm:grid-cols-2 gap-1.5 mono pt-1">${G.lastEnding.results.map(r=>`<div class="p-1.5 rounded bg-[var(--card)] border border-[var(--border)] flex justify-between gap-2"><span>${G.players[r.idx].alias}</span><span class="${r.passed?'text-emerald-500':'text-red-500'}">${r.ps}/100 • +${r.cr}HP +${r.pts}đ • ${r.note}</span></div>`).join('')}</div>
-        </div>` : ''}
-        <div class="space-y-2 max-h-[200px] overflow-y-auto">${G.ktxLog.slice(-10).map(t=>`<p class="prose-story text-sm m-0">${t}</p>`).join('')}</div>
-        <div class="grid sm:grid-cols-2 gap-2.5 pt-2 border-t border-[var(--border)]">
-          <button onclick="KTX.sleepTo0800()" class="p-3 rounded-lg bg-red-700 hover:bg-red-800 text-white text-sm font-semibold cursor-pointer">Nghỉ tới 08:00 (Mở 3 Quyển thi)</button>
-          <button onclick="KTX.openView('b1')" class="p-3 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-emerald-600 text-sm cursor-pointer">Xuống Tầng Hầm B1</button>
-        </div>
-      </div>`;
+      if (KTX_VIEW === 'b1') {
+        const b = B1.localGame, cHtml = (c,h)=>h?`<div class="playing-card card-back">?</div>`:`<div class="playing-card card-face ${c.red?'text-red-600':'text-zinc-900'}">${c.lbl}</div>`;
+        mount.innerHTML = `${guestRollCard}
+          <div class="b1-felt p-4 sm:p-5 space-y-4">
+            <div class="flex justify-between items-center border-b border-[#245c46] pb-3">
+              <div><div class="mono text-xs text-[#5ec9a7]">TẦNG HẦM B1</div><h3 class="text-lg font-bold">Khu Giải Trí</h3></div>
+              <button onclick="KTX.openView('room')" class="px-3.5 py-2 rounded-xl bg-black/40 text-sm font-bold text-white cursor-pointer">Về phòng</button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <button onclick="B1.startBJ('points',5)" class="py-3 rounded-xl bg-[#1f5e45] text-white text-sm font-bold cursor-pointer">Blackjack (5 ĐTL)</button>
+              <button onclick="B1.startBJ('credits',1)" class="py-3 rounded-xl bg-[#992b36] text-white text-sm font-bold cursor-pointer">Cược 1 Học phần</button>
+              <button onclick="B1.claw()" class="py-3 rounded-xl bg-[#252a3d] text-white text-sm font-bold cursor-pointer">Máy Gắp Thú (2đ)</button>
+            </div>
+            ${b && b.type==='bj' ? `<div class="grid grid-cols-2 gap-3">
+              <div class="rounded-xl bg-black/35 p-3 space-y-2"><div class="text-xs mono">Nhà cái (${b.rev?bjVal(b.d):bjVal([b.d[1]])+'+?'})</div><div class="flex gap-1.5 flex-wrap">${b.d.map((c,i)=>cHtml(c,!b.rev&&i===0)).join('')}</div></div>
+              <div class="rounded-xl bg-black/45 p-3 space-y-2 border border-[#ebb05b]/40"><div class="text-xs mono text-[#ebb05b]">Bạn (${bjVal(b.p)})</div><div class="flex gap-1.5 flex-wrap">${b.p.map(c=>cHtml(c,false)).join('')}</div></div>
+            </div>
+            ${!b.done?`<div class="grid grid-cols-2 gap-2"><button onclick="B1.hit()" class="py-3 rounded-xl bg-[#1f5e45] text-white font-bold cursor-pointer">Rút bài</button><button onclick="B1.stand()" class="py-3 rounded-xl bg-[#b87a24] text-white font-bold cursor-pointer">Dằn bài</button></div>`:`<div class="rounded-xl bg-black/50 p-3 text-sm font-bold text-[#ebb05b]">${b.msg}</div>`}`
+            : (b && b.type==='claw' ? `<div class="rounded-xl bg-black/50 p-3 text-sm text-[#ebb05b]">${b.msg}</div>` : '')}
+          </div>`;
+        return;
+      }
+
+      mount.innerHTML = `${guestRollCard}
+        ${svgRoomIllustration('KTX', `Phòng Đơn ${me.roomId} • Khu Ký Túc Xá`)}
+        <div class="uo-card p-4 sm:p-5 space-y-4">
+          ${G.lastEnding ? `<div class="uo-doc space-y-2">
+            <div class="font-bold text-[#ebb05b]">${G.lastEnding.bookTitle}</div>
+            <div>${G.lastEnding.summary}</div>
+            <div class="space-y-1.5 pt-1 text-sm mono">
+              ${G.lastEnding.results.map(r=>`<div class="flex justify-between gap-2 bg-black/25 px-2.5 py-1.5 rounded-lg"><span>${G.players[r.idx].alias}</span><span class="${r.passed?'text-[#5ec9a7]':'text-[#df5360]'}">${r.ps}/100 • +${r.cr}HP +${r.pts}đ • ${r.note}</span></div>`).join('')}
+            </div>
+          </div>` : ''}
+          <div class="space-y-2.5 max-h-[210px] overflow-y-auto">
+            ${G.ktxLog.slice(-8).map(t => `<div class="uo-bubble">${t}</div>`).join('')}
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            ${isHost
+              ? `<button onclick="KTX.sleepTo0800()" class="uo-btn uo-btn-primary">👑 Nghỉ tới 08:00 (Mở 3 Quyển)</button>`
+              : `<div class="uo-btn opacity-75 text-center cursor-default">🔒 Chờ Chủ phòng (#1) mở kỳ thi 08:00</div>`}
+            <button onclick="KTX.openView('b1')" class="uo-btn text-center">🎲 Xuống Tầng Hầm B1</button>
+          </div>
+        </div>`;
       return;
     }
 
-    // ================= LAYER 2: 4-ZONE BLIND EXAM (ONLY MY ASSIGNED FLOOR(S)!) =================
+    // ================= EXAM LAYER (ILLUSTRATED UNDERWORLD OFFICE STORY STAGE!) =================
     const ex = G.exam, room = ex.rooms[me.room];
-    const myRooms = Object.entries(ex.rooms).filter(([,r]) => me.zones.includes(r.zone));
-    // Arrange SVG cleanly (1 row if 1 zone = 2 rooms, 2 rows if 2 zones = 4 rooms)
-    const positioned = myRooms.map(([id, r]) => {
-      const zIdx = me.zones.indexOf(r.zone);
-      return [id, { ...r, dy: me.zones.length > 1 ? (zIdx === 0 ? 60 : 165) : 105 }];
-    });
-    const posMap = Object.fromEntries(positioned);
-
-    const edges = [], seen = new Set();
-    positioned.forEach(([id, r]) => {
-      r.links.forEach(nb => {
-        if (!posMap[nb]) return;
-        const k = [id,nb].sort().join('--'); if (seen.has(k)) return; seen.add(k);
-        const r2 = posMap[nb];
-        const lk = (r.lockedBy && !G.flags[r.lockedBy]) || (r2.lockedBy && !G.flags[r2.lockedBy]);
-        edges.push(`<line x1="${r.x}" y1="${r.dy}" x2="${r2.x}" y2="${r2.dy}" stroke="${lk?'#52525b':'#a1a1aa'}" stroke-width="2.2" ${lk?'stroke-dasharray="5,5"':''}/>`);
-      });
-    });
-    if (me.zones.length > 1) {
-      // Stair line connecting the two assigned zones' entry rooms
-      const a = posMap[me.zones[0].toLowerCase() + '_a'], b = posMap[me.zones[1].toLowerCase() + '_a'];
-      if (a && b) edges.push(`<line x1="${a.x}" y1="${a.dy}" x2="${b.x}" y2="${b.dy}" stroke="#71717a" stroke-width="1.8" stroke-dasharray="3,4"/>`);
-    }
-
-    const nodes = positioned.map(([id, r]) => {
-      const here = me.room === id, lk = r.lockedBy && !G.flags[r.lockedBy];
-      const canMove = !lk && !here && ((room.zone === r.zone && room.links.includes(id)) || (room.zone !== r.zone && id.endsWith('_a')));
-      const fill = here ? '#991b1b' : (lk ? '#18181b' : '#27272a');
-      const stroke = here ? '#f87171' : (canMove ? '#e4e4e7' : '#52525b');
-      return `<g onclick="Exam.moveTo('${id}')" style="cursor:${canMove?'pointer':'default'}">
-        <rect x="${r.x-115}" y="${r.dy-25}" width="230" height="50" rx="8" fill="${fill}" stroke="${stroke}" stroke-width="${here?2.5:1.5}"/>
-        <text x="${r.x}" y="${r.dy-3}" text-anchor="middle" fill="#fafafa" font-size="12" font-weight="${here?'700':'500'}">${lk?'🔒 ':''}${r.name}</text>
-        <text x="${r.x}" y="${r.dy+15}" text-anchor="middle" fill="${here?'#fecaca':'#a1a1aa'}" font-size="11">${here?'Vị trí của bạn':(lk?'Đang khóa':(canMove?'Di chuyển →':''))}</text>
-      </g>`;
-    });
-
-    const npcsHere = Object.entries(ex.npcs).filter(([,n]) => n.room === me.room && !n.hidden);
+    const npcsHere = Object.entries(ex.npcs).filter(([,n]) => n.room===me.room && !n.hidden);
     const availActs = room.actions.filter(a => !a.reqFlag || G.flags[a.reqFlag]);
 
-    left.innerHTML = `
-      <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] px-4 py-3 flex flex-wrap justify-between items-center gap-2">
-        <div class="min-w-0">
-          <div class="mono text-xs text-red-500 font-semibold">[${ex.book.id}] • ${zoneLabel(me.zones)}</div>
-          <h2 class="text-base sm:text-lg font-bold truncate">&lt;${ex.book.title}&gt;</h2>
-        </div>
-        <div class="flex items-center gap-2 text-xs mono">
-          <span class="px-2 py-0.5 rounded border border-[var(--border)] text-amber-500 font-bold">Lượt ${me.turnsUsed}/${me.maxTurns}</span>
-          <span class="px-2 py-0.5 rounded border border-[var(--border)] ${me.hp>50?'text-emerald-500':'text-red-500'}">KM ${me.hp}/${me.maxHp}</span>
-        </div>
-      </div>
+    mount.innerHTML = `
+      ${svgRoomIllustration(room.zone, `[${ex.book.id}] ${room.name}`)}
 
-      <div class="rounded-xl stage-dark p-3">
-        <svg viewBox="0 0 640 ${me.zones.length>1?225:205}" class="w-full min-w-[460px] h-auto select-none">${edges.join('')}${nodes.join('')}</svg>
-      </div>
+      <div class="uo-card p-4 space-y-3.5">
+        <div class="flex items-center justify-between gap-2">
+          <span class="mono text-xs font-bold px-2.5 py-1 rounded-xl bg-[#252940] text-[#ebb05b]">${zoneName(room.zone)}</span>
+          <span class="mono text-xs font-bold ${me.hp>50?'text-[#5ec9a7]':'text-[#df5360]'}">♥ ${me.hp}/${me.maxHp} • Lượt ${me.turnsUsed}/${me.maxTurns}</span>
+        </div>
 
-      <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 space-y-3">
-        <h3 class="text-base font-bold border-b border-[var(--border)] pb-2">${room.name}</h3>
-        <p class="prose-story m-0">${room.desc}</p>
-        ${npcsHere.length && me.alive ? `<div class="grid sm:grid-cols-2 gap-2 pt-2 border-t border-[var(--border)]">
-          ${npcsHere.map(([nid,n])=>`<button onclick="Exam.openNpc('${nid}')" class="text-left p-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-red-500 flex items-center gap-2.5 cursor-pointer">
-            <svg viewBox="0 0 36 36" class="w-8 h-8 shrink-0 rounded-full bg-zinc-900 border border-zinc-700"><circle cx="18" cy="13" r="6" fill="#d4d4d8"/><path d="M7,33 C7,24 29,24 29,33" fill="#71717a"/></svg>
-            <span class="text-sm font-semibold truncate">${n.name}</span>
-          </button>`).join('')}
+        <div class="uo-bubble">${room.desc}</div>
+
+        ${npcsHere.length && me.alive ? `<div class="space-y-2">
+          ${npcsHere.map(([nid,n]) => `
+            <button onclick="Exam.openNpc('${nid}')" class="w-full uo-btn flex items-center gap-3">
+              ${svgNpcBust(n.color, n.glasses)}
+              <div class="min-w-0">
+                <div class="text-base font-bold text-[#f3ece0]">${n.name}</div>
+                <div class="text-xs text-[#9fa6c2]">Bấm để bắt chuyện</div>
+              </div>
+            </button>`).join('')}
         </div>` : ''}
-        <div id="exam-log" class="space-y-2 max-h-[210px] overflow-y-auto pt-2 border-t border-[var(--border)]">
+
+        <!-- Story Log Feed -->
+        <div id="exam-story-feed" class="space-y-2.5 max-h-[260px] overflow-y-auto pt-2 border-t-2 border-[#2a2f46]">
           ${me.logs.map(l => {
-            if (l.type==='doc') return `<div class="doc-paper whitespace-pre-line">${l.text}</div>`;
-            const cls = l.type==='danger' ? 'bg-red-950/35 border border-red-800/70 text-red-200 px-3 py-2 rounded-lg text-xs'
-              : (l.type==='dialogue' ? 'border-l-2 border-zinc-500 pl-3 prose-story text-sm'
-              : (l.type==='system' ? 'text-xs mono text-[var(--muted-foreground)]' : 'prose-story text-sm'));
-            return `<div class="${cls}"><span class="mono opacity-45 mr-1.5 text-xs">[${l.t}]</span>${l.text}</div>`;
+            if (l.type==='doc') return `<div class="uo-doc">${l.text}</div>`;
+            if (l.type==='dialogue') return `<div class="uo-bubble flex items-start gap-3 border-[#474e70]">${l.avatar?svgNpcBust(l.avatar.color,l.avatar.glasses):''}<div class="min-w-0 flex-1">${l.text}</div></div>`;
+            if (l.type==='danger') return `<div class="rounded-2xl bg-[#36161d] border-2 border-[#df5360]/70 p-3.5 text-[#ffd1d6] text-sm font-medium">${l.text}</div>`;
+            if (l.type==='system') return `<div class="text-sm text-[#9fa6c2] px-2">${l.text}</div>`;
+            return `<div class="uo-bubble">${l.text}</div>`;
           }).join('')}
         </div>
       </div>
 
-      <div id="interactive-panel" class="${ACTIVE_STAGE && me.alive ? '' : 'hidden'} rounded-xl stage-dark p-4 space-y-3 anim-in"></div>
+      <!-- ACTIVE PUZZLE / NPC DIALOGUE PANEL -->
+      <div id="interactive-stage" class="${ACTIVE_STAGE && me.alive ? '' : 'hidden'} uo-card p-4 space-y-3 border-[#ebb05b]/70"></div>
 
-      <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 space-y-2.5">
+      <!-- LARGE MOBILE-FRIENDLY BARE ACTION BUTTONS -->
+      <div class="uo-card p-4 space-y-3">
         <div class="flex justify-between items-center gap-2">
-          <span class="text-xs uppercase tracking-wider text-[var(--muted-foreground)] font-semibold">Tương tác</span>
-          ${me.alive && me.item.id!=='none' ? `<button onclick="Exam.tryBlindItem()" class="px-2.5 py-1 rounded border border-[var(--border)] hover:border-amber-500 text-xs cursor-pointer">Dùng: ${me.item.name}</button>` : ''}
+          <span class="text-xs uppercase tracking-wider font-bold text-[#9fa6c2]">Tương tác tại đây</span>
+          ${me.alive && me.itemRolled && me.item.id!=='none' ? `<button onclick="Exam.tryBlindItem()" class="px-3 py-1.5 rounded-xl bg-[#2b261f] border border-[#ebb05b]/60 text-xs font-bold text-[#ebb05b] cursor-pointer">🎒 Dùng: ${me.item.name}</button>` : ''}
         </div>
-        ${!me.alive ? `<div class="text-sm mono text-red-400">Đã bị loại bỏ khỏi tầng này.</div>` : `<div class="grid sm:grid-cols-2 gap-2">
-          ${availActs.map(a=>`<button onclick="Exam.trigger('${a.id}')" class="text-left p-3 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-red-600 text-sm font-medium cursor-pointer">${a.label}</button>`).join('')}
-        </div>`}
+        <div id="exam-actions-mount" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          ${!me.alive
+            ? `<div class="text-sm mono text-[#df5360]">Bạn đã bị loại bỏ khỏi tầng này.</div>`
+            : availActs.map(a => `<button onclick="Exam.trigger('${a.id}')" class="uo-btn">${a.label}</button>`).join('')}
+        </div>
       </div>`;
-    const el = document.getElementById('exam-log'); if (el) el.scrollTop = el.scrollHeight;
-    this.renderInteractive();
+
+    const sf = document.getElementById('exam-story-feed');
+    if (sf) sf.scrollTop = sf.scrollHeight;
+    this.renderInteractiveOnly();
   },
 
-  renderInteractive() {
-    const panel = document.getElementById('interactive-panel');
-    if (!panel || !ACTIVE_STAGE || !G.players[MY_SEAT].alive) { if(panel){panel.classList.add('hidden');panel.innerHTML='';} return; }
+  renderInteractiveOnly() {
+    const panel = document.getElementById('interactive-stage');
+    if (!panel || !ACTIVE_STAGE || !G.players[MY_SEAT].alive) {
+      if (panel) { panel.classList.add('hidden'); panel.innerHTML = ''; }
+      return;
+    }
     panel.classList.remove('hidden');
 
     if (ACTIVE_STAGE.kind === 'npc') {
       const n = G.exam.npcs[ACTIVE_STAGE.nid];
-      panel.innerHTML = `<div class="flex justify-between items-center border-b border-white/10 pb-2"><div class="font-bold text-sm">${n.name}</div><button onclick="ACTIVE_STAGE=null;App.renderInteractive()" class="text-xs text-zinc-400 cursor-pointer">✕</button></div>
-        <p class="prose-story text-sm text-zinc-200 m-0">${n.greet}</p>
-        <div class="grid gap-2">${n.qa.map((q,qi)=>`<button onclick="Exam.askNpc('${ACTIVE_STAGE.nid}',${qi})" class="text-left p-2.5 rounded-lg border border-zinc-700 bg-zinc-900 hover:border-red-500 text-xs text-zinc-100 cursor-pointer">${q.q}</button>`).join('')}</div>`;
+      panel.innerHTML = `
+        <div class="flex justify-between items-center border-b-2 border-[#2a2f46] pb-2.5">
+          <div class="flex items-center gap-2.5">${svgNpcBust(n.color, n.glasses)}<span class="font-bold text-base">${n.name}</span></div>
+          <button onclick="ACTIVE_STAGE=null;UI.renderInteractiveOnly()" class="px-3 py-1 rounded-xl bg-[#23273a] text-sm cursor-pointer">✕</button>
+        </div>
+        <div class="uo-bubble">${n.greet}</div>
+        <div class="space-y-2">${n.qa.map((q,qi)=>`<button onclick="Exam.askNpc('${ACTIVE_STAGE.nid}',${qi})" class="w-full uo-btn">${q.q}</button>`).join('')}</div>`;
       return;
     }
 
     const st = ACTIVE_STAGE.st; let body = '';
-    if (st.type === 'dial') {
-      const lbls = ['Vòng Ngoài','Vòng Giữa','Vòng Trong'];
-      body = `<div class="flex justify-center gap-4 flex-wrap py-2">${st.rings.map((v,i)=>`<div class="flex flex-col items-center gap-1.5 bg-zinc-900 border border-zinc-700 rounded-xl p-3 w-24"><span class="text-xs text-zinc-400">${lbls[i]}</span><button onclick="Puzzles.rotRing(${i},1)" class="text-xs px-2 py-0.5 rounded bg-zinc-800 cursor-pointer">▲</button><span class="text-2xl text-amber-300 font-bold">${DIAL_GLYPHS[v]}</span><button onclick="Puzzles.rotRing(${i},-1)" class="text-xs px-2 py-0.5 rounded bg-zinc-800 cursor-pointer">▼</button></div>`).join('')}</div>
-        <button onclick="Puzzles.checkDial()" class="w-full py-2 rounded bg-red-700 text-white text-xs font-semibold cursor-pointer">Xoay chốt kiểm tra</button>`;
-    } else if (st.type === 'chess_mate2') {
-      const cells = [];
-      for (let r=0;r<6;r++) for (let c=0;c<6;c++) {
+    if (st.type==='dial') {
+      const lbls=['Vòng Ngoài','Vòng Giữa','Vòng Trong'];
+      body = `<div class="grid grid-cols-3 gap-2.5 py-2">${st.rings.map((v,i)=>`<div class="flex flex-col items-center gap-2 bg-[#121420] border-2 border-[#323750] rounded-2xl p-3">
+        <span class="text-xs text-[#9fa6c2] text-center">${lbls[i]}</span>
+        <button onclick="Puzzles.rotRing(${i},1)" class="w-full py-1.5 rounded-xl bg-[#23273a] text-sm cursor-pointer">▲</button>
+        <span class="text-3xl text-[#ebb05b] font-bold">${DIAL_GLYPHS[v]}</span>
+        <button onclick="Puzzles.rotRing(${i},-1)" class="w-full py-1.5 rounded-xl bg-[#23273a] text-sm cursor-pointer">▼</button>
+      </div>`).join('')}</div>
+      <button onclick="Puzzles.checkDial()" class="w-full uo-btn uo-btn-primary">Xoay chốt kiểm tra</button>`;
+    } else if (st.type==='chess_mate2') {
+      const cells=[];
+      for(let r=0;r<6;r++) for(let c=0;c<6;c++){
         const pc=st.pieces.find(x=>x.r===r&&x.c===c), sel=pc&&st.sel===pc.id;
-        cells.push(`<button onclick="Puzzles.clickChess(${r},${c})" class="h-11 rounded border ${(r+c)%2?'bg-zinc-800 border-zinc-700':'bg-zinc-700 border-zinc-600'} ${sel?'ring-2 ring-amber-400':''} flex items-center justify-center text-2xl cursor-pointer relative ${pc?(pc.side==='w'?'text-white':'text-red-400'):''}"><span>${pc?pc.p:''}</span><span class="absolute bottom-0.5 right-1 text-[9px] mono opacity-40">${'abcdef'[c]}${6-r}</span></button>`);
+        cells.push(`<button onclick="Puzzles.clickChess(${r},${c})" class="aspect-square rounded-lg border ${(r+c)%2?'bg-[#24283b] border-[#323750]':'bg-[#323852] border-[#42496b]'} ${sel?'ring-2 ring-[#ebb05b]':''} flex items-center justify-center text-2xl sm:text-3xl cursor-pointer relative ${pc?(pc.side==='w'?'text-white':'text-[#f47c87]'):''}"><span>${pc?pc.p:''}</span><span class="absolute bottom-0.5 right-1 text-[10px] mono opacity-45">${'abcdef'[c]}${6-r}</span></button>`);
       }
-      body = `<div class="text-xs text-zinc-300 text-center">Trắng đi trước — chiếu hết Vua Đen (♚) trong đúng 2 nước (Nước ${st.step}/2).</div><div class="grid grid-cols-6 gap-1 max-w-[300px] mx-auto py-1">${cells.join('')}</div>`;
-    } else if (st.type === 'zebra_wires') {
-      const cm={'Đỏ':'#dc2626','Xanh':'#2563eb','Trắng':'#e4e4e7','Vàng':'#eab308'};
-      const lines = Object.entries(st.links).map(([l,r])=>`<line x1="88" y1="${22+parseInt(l)*40}" x2="232" y2="${22+parseInt(r)*40}" stroke="${cm[st.left[l]]}" stroke-width="4" stroke-linecap="round"/>`).join('');
-      body = `<svg viewBox="0 0 320 172" class="w-full max-w-md mx-auto bg-zinc-950 rounded-lg border border-zinc-800">${lines}
-        ${st.left.map((c,i)=>`<g onclick="Puzzles.wireLeft(${i})" style="cursor:pointer"><rect x="10" y="${8+i*40}" width="78" height="28" rx="5" fill="#18181b" stroke="${st.sel===i?'#facc15':cm[c]}" stroke-width="2"/><text x="49" y="${26+i*40}" text-anchor="middle" fill="#fafafa" font-size="12">${c}</text></g>`).join('')}
-        ${st.right.map((c,j)=>`<g onclick="Puzzles.wireRight(${j})" style="cursor:pointer"><rect x="232" y="${8+j*40}" width="78" height="28" rx="5" fill="#18181b" stroke="#71717a" stroke-width="2"/><text x="271" y="${26+j*40}" text-anchor="middle" fill="#fafafa" font-size="12">${c}</text></g>`).join('')}
-      </svg><button onclick="Puzzles.checkZebraWires()" class="w-full py-2 rounded bg-red-700 text-white text-xs font-semibold cursor-pointer">Đóng cầu dao</button>`;
-    } else if (st.type === 'radio') {
-      body = `<div class="text-center space-y-2"><div class="mono text-2xl font-bold text-amber-300">${st.major}.${st.minor} MHz</div>
-        <div class="flex justify-center gap-1.5 flex-wrap text-xs mono">
-          <button onclick="Puzzles.tuneRadio(-4,0)" class="px-2.5 py-1 rounded bg-zinc-800 cursor-pointer">-4</button>
-          <button onclick="Puzzles.tuneRadio(-1,0)" class="px-2.5 py-1 rounded bg-zinc-800 cursor-pointer">-1</button>
-          <button onclick="Puzzles.tuneRadio(1,0)" class="px-2.5 py-1 rounded bg-zinc-800 cursor-pointer">+1</button>
-          <button onclick="Puzzles.tuneRadio(4,0)" class="px-2.5 py-1 rounded bg-zinc-800 cursor-pointer">+4</button>
-          <button onclick="Puzzles.tuneRadio(0,-1)" class="px-2.5 py-1 rounded bg-zinc-800 cursor-pointer">-0.1</button>
-          <button onclick="Puzzles.tuneRadio(0,1)" class="px-2.5 py-1 rounded bg-zinc-800 cursor-pointer">+0.1</button>
-        </div><button onclick="Puzzles.lockRadio()" class="w-full py-2 rounded bg-red-700 text-white text-xs font-semibold cursor-pointer">Khóa sóng</button></div>`;
-    } else if (st.type === 'ib_acrostic') {
-      body = `${SVG_ART.portrait}<div class="doc-paper italic text-amber-200 text-center space-y-0.5">
+      body = `<div class="text-sm text-[#ebb05b] text-center font-semibold">Trắng đi trước — chiếu hết ♚ trong 2 nước (Nước ${st.step}/2)</div>
+        <div class="grid grid-cols-6 gap-1 max-w-[330px] mx-auto py-1">${cells.join('')}</div>`;
+    } else if (st.type==='zebra_wires') {
+      const cm={'Đỏ':'#df5360','Xanh':'#4e8ef7','Trắng':'#f3ece0','Vàng':'#ebb05b'};
+      const lines=Object.entries(st.links).map(([l,r])=>`<line x1="92" y1="${24+parseInt(l)*44}" x2="228" y2="${24+parseInt(r)*44}" stroke="${cm[st.left[l]]}" stroke-width="5" stroke-linecap="round"/>`).join('');
+      body = `<svg viewBox="0 0 320 186" class="w-full max-w-md mx-auto bg-[#10121c] rounded-2xl border-2 border-[#323750]">${lines}
+        ${st.left.map((c,i)=>`<g onclick="Puzzles.wireLeft(${i})" style="cursor:pointer"><rect x="10" y="${8+i*44}" width="82" height="32" rx="8" fill="#1e2234" stroke="${st.sel===i?'#ffffff':cm[c]}" stroke-width="2.5"/><text x="51" y="${29+i*44}" text-anchor="middle" fill="#f3ece0" font-size="13" font-weight="700">${c}</text></g>`).join('')}
+        ${st.right.map((c,j)=>`<g onclick="Puzzles.wireRight(${j})" style="cursor:pointer"><rect x="228" y="${8+j*44}" width="82" height="32" rx="8" fill="#1e2234" stroke="#5b6387" stroke-width="2.5"/><text x="269" y="${29+j*44}" text-anchor="middle" fill="#f3ece0" font-size="13" font-weight="700">${c}</text></g>`).join('')}
+      </svg><button onclick="Puzzles.checkZebraWires()" class="w-full uo-btn uo-btn-primary">Đóng cầu dao</button>`;
+    } else if (st.type==='radio') {
+      body = `<div class="text-center space-y-3"><div class="mono text-3xl font-bold text-[#ebb05b]">${st.major}.${st.minor} MHz</div>
+        <div class="grid grid-cols-3 gap-2 text-sm mono">
+          <button onclick="Puzzles.tuneRadio(-4,0)" class="py-2.5 rounded-xl bg-[#23273a] cursor-pointer">-4</button>
+          <button onclick="Puzzles.tuneRadio(-1,0)" class="py-2.5 rounded-xl bg-[#23273a] cursor-pointer">-1</button>
+          <button onclick="Puzzles.tuneRadio(1,0)" class="py-2.5 rounded-xl bg-[#23273a] cursor-pointer">+1</button>
+          <button onclick="Puzzles.tuneRadio(4,0)" class="py-2.5 rounded-xl bg-[#23273a] cursor-pointer">+4</button>
+          <button onclick="Puzzles.tuneRadio(0,-1)" class="py-2.5 rounded-xl bg-[#23273a] cursor-pointer">-0.1</button>
+          <button onclick="Puzzles.tuneRadio(0,1)" class="py-2.5 rounded-xl bg-[#23273a] cursor-pointer">+0.1</button>
+        </div><button onclick="Puzzles.lockRadio()" class="w-full uo-btn uo-btn-primary">Khóa sóng</button></div>`;
+    } else if (st.type==='ib_acrostic') {
+      body = `<div class="uo-doc italic text-center space-y-1">
         <div>Four candles fade before the bell,</div><div>Open no door when footsteps dwell.</div>
         <div>Under the fourth stone lies the key,</div><div>Read not the light that burns at sea.</div></div>
-        <div class="flex gap-2"><input id="ib-in" type="text" onkeydown="if(event.key==='Enter')Puzzles.submitIbAcrostic(this.value)" class="flex-1 px-3 py-2 rounded bg-zinc-900 border border-zinc-700 text-white mono text-sm uppercase"/><button onclick="Puzzles.submitIbAcrostic(document.getElementById('ib-in').value)" class="px-4 py-2 rounded bg-red-700 text-white text-xs font-semibold cursor-pointer">Nhập</button></div>`;
-    } else if (st.type === 'trap_blueprint') {
-      const grid = G.exam.trapGrid, cells = [];
-      for (let r=0;r<5;r++) for (let c=0;c<5;c++) {
-        const s=r===4&&c===0, e=r===0&&c===4, t=grid[r][c]===1;
-        cells.push(`<div class="h-10 rounded border flex flex-col items-center justify-center mono text-xs ${t?'bg-red-950/80 border-red-600 text-red-300':(s||e?'bg-emerald-950 border-emerald-500 text-emerald-300 font-bold':'bg-zinc-900 border-zinc-700 text-zinc-300')}"><span>${s?'BĐ':(e?'ĐÍCH':(t?'✕':'·'))}</span><span class="text-[9px] opacity-60">${'ABCDE'[c]}${5-r}</span></div>`);
+        <div class="flex gap-2"><input id="ib-in" type="text" onkeydown="if(event.key==='Enter')Puzzles.submitIbAcrostic(this.value)" class="flex-1 px-4 py-3 rounded-xl bg-[#121420] border-2 border-[#323750] text-white mono text-base uppercase"/><button onclick="Puzzles.submitIbAcrostic(document.getElementById('ib-in').value)" class="px-5 py-3 rounded-xl bg-[#b93845] text-white font-bold cursor-pointer">Nhập</button></div>`;
+    } else if (st.type==='trap_blueprint') {
+      const g=G.exam.trapGrid, cells=[];
+      for(let r=0;r<5;r++) for(let c=0;c<5;c++){
+        const s=r===4&&c===0, e=r===0&&c===4, t=g[r][c]===1;
+        cells.push(`<div class="aspect-square rounded-lg border-2 flex flex-col items-center justify-center mono text-xs ${t?'bg-[#3d141c] border-[#df5360] text-[#fda4af]':(s||e?'bg-[#14362a] border-[#5ec9a7] text-[#5ec9a7] font-bold':'bg-[#191d2b] border-[#323750] text-[#9fa6c2]')}"><span>${s?'BĐ':(e?'ĐÍCH':(t?'✕':'·'))}</span><span class="text-[10px] opacity-65">${'ABCDE'[c]}${5-r}</span></div>`);
       }
-      body = `<div class="text-xs text-zinc-400 text-center">Bản vẽ sàn chịu lực 5×5 Tầng 3 — Ô ✕ là hố rỗng.</div><div class="grid grid-cols-5 gap-1.5 max-w-[260px] mx-auto py-1">${cells.join('')}</div>`;
-    } else if (st.type === 'blind_floor') {
-      const cells = [];
-      for (let r=0;r<5;r++) for (let c=0;c<5;c++) {
+      body = `<div class="text-sm text-[#9fa6c2] text-center">Bản vẽ chịu lực 5×5 Tầng 3 (✕ là hố rỗng)</div><div class="grid grid-cols-5 gap-1.5 max-w-[290px] mx-auto">${cells.join('')}</div>`;
+    } else if (st.type==='blind_floor') {
+      const cells=[];
+      for(let r=0;r<5;r++) for(let c=0;c<5;c++){
         const h=r===st.r&&c===st.c, e=r===0&&c===4;
-        cells.push(`<div class="h-10 rounded border flex flex-col items-center justify-center mono text-xs ${h?'bg-amber-700 border-amber-300 text-white font-bold':(e?'bg-emerald-950 border-emerald-500 text-emerald-300':'bg-zinc-900 border-zinc-700 text-zinc-500')}"><span>${h?'●':(e?'★':'')}</span><span class="text-[9px] opacity-60">${'ABCDE'[c]}${5-r}</span></div>`);
+        cells.push(`<div class="aspect-square rounded-lg border-2 flex flex-col items-center justify-center mono text-xs ${h?'bg-[#b87a24] border-[#ebb05b] text-white font-bold':(e?'bg-[#14362a] border-[#5ec9a7] text-[#5ec9a7]':'bg-[#191d2b] border-[#323750] text-[#6d7491]')}"><span>${h?'●':(e?'★':'')}</span><span class="text-[10px] opacity-65">${'ABCDE'[c]}${5-r}</span></div>`);
       }
-      body = `<div class="grid grid-cols-5 gap-1.5 max-w-[260px] mx-auto py-1">${cells.join('')}</div>
-        <div class="flex justify-center gap-2 pt-1 text-xs mono">
-          <button onclick="Puzzles.stepFloor(-1,0)" class="px-3 py-1.5 rounded bg-zinc-800 cursor-pointer">▲ Lên</button>
-          <button onclick="Puzzles.stepFloor(1,0)" class="px-3 py-1.5 rounded bg-zinc-800 cursor-pointer">▼ Xuống</button>
-          <button onclick="Puzzles.stepFloor(0,-1)" class="px-3 py-1.5 rounded bg-zinc-800 cursor-pointer">◀ Trái</button>
-          <button onclick="Puzzles.stepFloor(0,1)" class="px-3 py-1.5 rounded bg-zinc-800 cursor-pointer">▶ Phải</button>
+      body = `<div class="grid grid-cols-5 gap-1.5 max-w-[290px] mx-auto">${cells.join('')}</div>
+        <div class="grid grid-cols-4 gap-2 pt-2 text-sm font-bold">
+          <button onclick="Puzzles.stepFloor(-1,0)" class="py-3 rounded-xl bg-[#23273a] cursor-pointer">▲ Lên</button>
+          <button onclick="Puzzles.stepFloor(1,0)" class="py-3 rounded-xl bg-[#23273a] cursor-pointer">▼ Xuống</button>
+          <button onclick="Puzzles.stepFloor(0,-1)" class="py-3 rounded-xl bg-[#23273a] cursor-pointer">◀ Trái</button>
+          <button onclick="Puzzles.stepFloor(0,1)" class="py-3 rounded-xl bg-[#23273a] cursor-pointer">▶ Phải</button>
         </div>`;
-    } else if (st.type === 'final_code') {
-      body = `<div class="flex gap-2"><input id="fin-in" type="text" placeholder="Mật mã đồng bộ 4 tầng..." onkeydown="if(event.key==='Enter')Puzzles.submitFinalCode(this.value)" class="flex-1 px-3 py-2 rounded bg-zinc-900 border border-zinc-700 text-white mono text-sm uppercase"/><button onclick="Puzzles.submitFinalCode(document.getElementById('fin-in').value)" class="px-4 py-2 rounded bg-red-700 text-white text-xs font-semibold cursor-pointer">Xác nhận</button></div>`;
+    } else if (st.type==='final_code') {
+      body = `<div class="flex gap-2"><input id="fin-in" type="text" placeholder="Mật mã đồng bộ 4 tầng..." onkeydown="if(event.key==='Enter')Puzzles.submitFinalCode(this.value)" class="flex-1 px-4 py-3 rounded-xl bg-[#121420] border-2 border-[#323750] text-white mono text-base uppercase"/><button onclick="Puzzles.submitFinalCode(document.getElementById('fin-in').value)" class="px-5 py-3 rounded-xl bg-[#b93845] text-white font-bold cursor-pointer">Gửi</button></div>`;
     }
 
-    panel.innerHTML = `<div class="flex justify-between items-center border-b border-white/10 pb-2"><span class="mono text-xs text-zinc-400">CƠ QUAN</span><button onclick="ACTIVE_STAGE=null;App.renderInteractive()" class="text-xs text-zinc-400 cursor-pointer">✕</button></div>${body}`;
+    panel.innerHTML = `<div class="flex justify-between items-center border-b-2 border-[#2a2f46] pb-2"><span class="mono text-xs font-bold text-[#ebb05b]">CƠ QUAN</span><button onclick="ACTIVE_STAGE=null;UI.renderInteractiveOnly()" class="px-3 py-1 rounded-xl bg-[#23273a] text-sm cursor-pointer">✕</button></div>${body}`;
   },
 
-  renderPhone() {
-    const me = G.players[MY_SEAT], inExam = G.layer === 'EXAM';
-    const tabs = inExam
-      ? [{id:'chat',l:'Chat'},{id:'notes',l:'Sổ tay'},{id:'item',l:'Đồ vật'},{id:'body',l:'Cơ thể'}]
-      : [{id:'dorm',l:'01 Phòng'},{id:'chat',l:'02 Chat'},{id:'item',l:'03 Đồ'},{id:'body',l:'04 Cơ thể'},{id:'help',l:'05 CSKH'},{id:'shop',l:'06 Shop'},{id:'rank',l:'07 BXH'}];
-    if (!tabs.some(t => t.id === PHONE_TAB)) PHONE_TAB = tabs[0].id;
-
-    let body = '';
-    if (PHONE_TAB === 'dorm') {
-      body = `<div class="rounded-lg bg-white/5 border border-white/10 p-3 space-y-1.5 text-xs">
-        <div class="font-bold text-red-400">${me.roomId} • ${me.realName}</div>
-        <div class="mono text-amber-300">${me.credits} Học phần • ${me.points} ĐTL • Miễn rớt ×${me.certificates}</div>
-        <div class="text-zinc-400">Hạng phòng chơi: ${me.rank} • Đã qua ${G.completedBooks.length}/50 Quyển</div>
+  renderMap() {
+    const mob = document.getElementById('view-map'), desk = document.getElementById('pane-desk-map');
+    const me = G.players[MY_SEAT];
+    let html = '';
+    if (G.layer === 'KTX') {
+      html = `<div class="uo-card p-4 space-y-3">
+        <div class="font-bold text-base text-[#ebb05b]">Sơ đồ Khu Ký Túc Xá</div>
+        <button onclick="KTX.openView('room');UI.setMobileTab('explore')" class="w-full uo-btn">🚪 Phòng Đơn ${me.roomId}</button>
+        <button onclick="KTX.openView('b1');UI.setMobileTab('explore')" class="w-full uo-btn">🎲 Tầng Hầm B1 (Khu Giải Trí)</button>
       </div>`;
-    } else if (PHONE_TAB === 'chat') {
-      const msgs = G.chat.filter(m => m.to==='all' || m.to===MY_SEAT || m.fromIdx===MY_SEAT);
-      const others = G.players.filter(p => p.idx!==MY_SEAT && p.alive);
-      body = `<div id="p-chat" class="max-h-[300px] overflow-y-auto space-y-2 pr-1 text-xs mb-2">
-        ${msgs.map(m => m.fromIdx===-1 ? `<div class="text-center text-zinc-500 mono py-0.5">${m.text}</div>` : `
-          <div class="rounded-lg p-2 ${m.to!=='all'?'bg-amber-950/40 border border-amber-700/50':(m.fromIdx===MY_SEAT?'bg-red-950/45 border border-red-900/50':'bg-white/5 border border-white/10')}">
-            <div class="flex justify-between text-zinc-400 mono mb-0.5"><span>${G.players[m.fromIdx].alias}${m.to!=='all'?` → ${G.players[m.to]?.alias}`:''}</span><span>${m.time}</span></div>
-            <div class="text-zinc-100 break-words whitespace-pre-line">${m.text}</div>
-          </div>`).join('')}
-      </div>
-      <div class="space-y-1.5 border-t border-white/10 pt-2 text-xs">
-        <select onchange="App.setWhisper(this.value)" class="w-full px-2 py-1 rounded bg-zinc-900 border border-zinc-700 text-zinc-100 text-xs">
-          <option value="all" ${WHISPER_TO==='all'?'selected':''}>Kênh chung (${G.players.length} thí sinh)</option>
-          ${others.map(o=>`<option value="${o.idx}" ${WHISPER_TO===o.idx?'selected':''}>/call ${o.alias}</option>`).join('')}
-        </select>
-        <div class="flex gap-1.5">
-          <input id="chat-inp" type="text" placeholder="Trao đổi giữa các tầng..." onkeydown="if(event.key==='Enter')App.sendChat()" class="flex-1 px-2.5 py-1.5 rounded bg-zinc-900 border border-zinc-700 text-zinc-100 text-xs"/>
-          <button onclick="App.sendChat()" class="px-3 py-1.5 rounded bg-red-800 text-white font-semibold cursor-pointer">Gửi</button>
-        </div>
-      </div>`;
-    } else if (PHONE_TAB === 'notes') {
-      body = `<div class="space-y-2 text-xs max-h-[360px] overflow-y-auto pr-1">
-        ${me.clues.length ? me.clues.map(c=>`<div class="rounded-lg bg-white/5 border border-zinc-700 p-2.5 space-y-1.5">
-          <div class="font-semibold text-zinc-100">${c.title}</div>
-          <div class="text-zinc-300 whitespace-pre-line leading-relaxed">${c.detail}</div>
-          <button onclick="App.shareNote('${c.key}')" class="px-2 py-0.5 rounded bg-zinc-800 text-zinc-200 cursor-pointer">Gửi vào Chat</button>
-        </div>`).join('') : '<div class="text-zinc-500 py-8 text-center">Trống.</div>'}
-      </div>`;
-    } else if (PHONE_TAB === 'item') {
-      const inv = Object.entries(me.inventory).filter(([,c]) => c > 0);
-      body = `<div class="space-y-2.5 text-xs">
-        <div class="rounded-lg bg-white/5 border border-white/10 p-3 space-y-1.5">
-          <div class="text-zinc-400">Vật phẩm 22:00</div>
-          <div class="text-sm font-bold text-amber-300">${me.item.name}</div>
-          ${me.itemNotes.length ? me.itemNotes.map(n=>`<div class="text-zinc-300">• ${n}</div>`).join('') : '<div class="text-zinc-500">—</div>'}
-        </div>
-        <div class="rounded-lg bg-white/5 border border-white/10 p-3 space-y-1.5">
-          <div class="text-zinc-400">Đồ tiếp tế</div>
-          ${inv.length ? inv.map(([id,cnt])=>{ const it=SHOP_ITEMS.find(x=>x.id===id); return `<div class="flex justify-between items-center py-1 border-b border-white/5 last:border-0"><span>${it?.name||id} ×${cnt}</span>${inExam&&it?.inExam?`<button onclick="Exam.useShopItem('${id}')" class="px-2 py-0.5 rounded bg-emerald-800 text-white cursor-pointer">Dùng</button>`:''}</div>`; }).join('') : '<div class="text-zinc-500">Trống.</div>'}
-        </div>
-      </div>`;
-    } else if (PHONE_TAB === 'body') {
-      const pct = Math.round((me.hp/me.maxHp)*100);
-      body = `<div class="rounded-lg bg-white/5 border border-white/10 p-3 space-y-2 text-xs">
-        <div class="flex justify-between"><span>Mức độ khỏe mạnh</span><span class="mono font-bold ${pct>50?'text-emerald-400':'text-red-400'}">${me.hp}/${me.maxHp}</span></div>
-        <div class="h-2 rounded-full bg-zinc-800 overflow-hidden"><div class="h-full ${pct>50?'bg-emerald-500':'bg-red-600'}" style="width:${pct}%"></div></div>
-        <div>Tứ chi: <span class="${me.injured?'text-red-400':'text-emerald-400'}">${me.limbs}</span></div>
-        <div>Học phần: <strong class="mono text-amber-300">${me.credits}/100</strong> • Điểm tích lũy: <strong class="mono">${me.points}</strong></div>
-      </div>`;
-    } else if (PHONE_TAB === 'help') {
-      body = `<div class="rounded-lg bg-white/5 border border-white/10 p-3 space-y-2 text-xs">
-        <div class="font-semibold text-red-400">[CSKH Online • -1 Học phần]</div>
-        <input id="cs-inp" type="text" placeholder="Nhập câu hỏi..." class="w-full px-2.5 py-1.5 rounded bg-zinc-900 border border-zinc-700 text-zinc-100 text-xs"/>
-        <button onclick="KTX.askCS()" class="w-full py-1.5 rounded bg-red-800 text-white font-semibold cursor-pointer">Thanh toán 1 Học phần</button>
-      </div>`;
-    } else if (PHONE_TAB === 'shop') {
-      body = `<div class="space-y-2 text-xs max-h-[360px] overflow-y-auto pr-1">
-        <div class="mono text-amber-300 pb-1">Số dư: ${me.points} ĐTL</div>
-        ${SHOP_ITEMS.map(it=>{ const st=G.shopStock[it.id]||0, can=st>0&&me.points>=it.price; return `<div class="rounded-lg bg-white/5 border border-white/10 p-2.5 flex justify-between items-start gap-2">
-          <div><div class="font-semibold text-zinc-100">${it.name}</div><div class="text-zinc-400">${it.desc}</div><div class="mono text-zinc-500">Kho: ${st}</div></div>
-          <button onclick="KTX.buyShop('${it.id}')" ${can?'':'disabled'} class="shrink-0 px-2.5 py-1 rounded mono font-semibold ${can?'bg-red-800 text-white cursor-pointer':'bg-zinc-800 text-zinc-500'}">${it.price}đ</button>
-        </div>`; }).join('')}
-      </div>`;
-    } else if (PHONE_TAB === 'rank') {
-      // REAL PLAYERS ONLY LEADERBOARD (NO FAKE BOTS!)
-      const sorted = [...G.players].sort((a,b) => b.credits-a.credits || b.totalScore-a.totalScore || b.mvpCount-a.mvpCount);
-      body = `<div class="space-y-2.5 text-xs">
-        <div class="flex justify-between mono text-red-400"><span>BXH NGƯỜI THAM GIA</span><span>${G.players.length} thí sinh</span></div>
-        <div class="divide-y divide-white/10">
-          ${sorted.map((p, i) => `<div class="py-2 flex justify-between items-center gap-2 ${p.idx===MY_SEAT?'text-amber-300 font-bold':'text-zinc-200'}">
-            <div>
-              <div>#${i+1} ${p.alias} (${p.roomId})</div>
-              <div class="text-zinc-500 font-normal">${p.realName} • MVP ×${p.mvpCount} • Miễn rớt ×${p.certificates}</div>
-            </div>
-            <div class="text-right mono shrink-0">
-              <div>${p.credits} HP</div>
-              <div class="text-zinc-400">${p.totalScore}đ tổng</div>
-            </div>
-          </div>`).join('')}
+    } else {
+      const myRooms = Object.entries(G.exam.rooms).filter(([,r]) => me.zones.includes(r.zone));
+      html = `<div class="uo-card p-4 space-y-3">
+        <div class="font-bold text-base text-[#ebb05b]">Bản đồ riêng: ${me.zones.map(zoneName).join(' + ')}</div>
+        <div class="space-y-2.5">
+          ${myRooms.map(([id, r]) => {
+            const here = me.room === id, lk = r.lockedBy && !G.flags[r.lockedBy];
+            return `<button onclick="Exam.moveTo('${id}')" class="w-full uo-btn flex items-center justify-between gap-2 ${here?'border-[#ebb05b] bg-[#2a2538]':(lk?'opacity-60':'')}">
+              <span>${lk?'🔒 ':''}${r.name}</span>
+              <span class="mono text-xs ${here?'text-[#ebb05b]':(lk?'text-[#df5360]':'text-[#5ec9a7]')}">${here?'Đang ở đây':(lk?'Đang khóa':'Đi tới →')}</span>
+            </button>`;
+          }).join('')}
         </div>
       </div>`;
     }
+    if (mob) mob.innerHTML = html;
+    if (desk) desk.innerHTML = html;
+  },
 
-    document.getElementById('phone-mount').innerHTML = `
-      <div class="phone-frame rounded-2xl p-3 space-y-2.5">
-        <div class="flex justify-between items-center text-xs mono border-b border-white/10 pb-2">
-          <span class="font-bold text-red-400">● APP SINH TỒN ${inExam?'[PHÓ BẢN]':'[PHÒNG ĐƠN]'}</span>
-          <span class="text-zinc-400">${G.timeStr}</span>
-        </div>
-        <div class="flex gap-1 overflow-x-auto pb-1">${tabs.map(t=>`<button onclick="App.setPhoneTab('${t.id}')" class="px-2 py-1 rounded text-xs whitespace-nowrap cursor-pointer ${PHONE_TAB===t.id?'bg-red-800 text-white font-semibold':'bg-white/5 text-zinc-400'}">${t.l}</button>`).join('')}</div>
-        <div class="min-h-[340px]">${body}</div>
+  renderBag() {
+    const mount = document.getElementById('pane-bag'), me = G.players[MY_SEAT], inExam = G.layer==='EXAM';
+    const inv = Object.entries(me.inventory).filter(([,c]) => c > 0);
+    mount.innerHTML = `
+      <div class="rounded-2xl bg-[#121420] border-2 border-[#2d3249] p-3.5 space-y-2">
+        <div class="text-xs uppercase font-bold text-[#9fa6c2]">Vật phẩm 22:00 của bạn</div>
+        <div class="text-base font-bold text-[#ebb05b]">${me.itemRolled ? me.item.name : 'Chưa bốc'}</div>
+        ${!me.itemRolled ? `<button onclick="KTX.rollMyOwnItem()" class="w-full py-2 rounded-xl bg-[#ebb05b] text-[#11131d] font-bold text-sm cursor-pointer">🎲 Tự bốc (1 lần)</button>` : ''}
+        ${me.itemNotes.map(n=>`<div class="text-sm text-[#d6d9e8]">• ${n}</div>`).join('')}
+      </div>
+
+      <div class="rounded-2xl bg-[#121420] border-2 border-[#2d3249] p-3.5 space-y-2">
+        <div class="text-xs uppercase font-bold text-[#9fa6c2]">Đồ tiếp tế Cửa hàng</div>
+        ${inv.length ? inv.map(([id,cnt])=>{ const it=SHOP_ITEMS.find(x=>x.id===id); return `<div class="flex justify-between items-center py-1.5 border-b border-[#2a2f46] last:border-0 text-sm"><span>${it?.name||id} ×${cnt}</span>${inExam&&it?.inExam?`<button onclick="Exam.useShopItem('${id}')" class="px-3 py-1 rounded-xl bg-[#1f5e45] text-white font-bold text-xs cursor-pointer">Dùng</button>`:''}</div>`; }).join('') : '<div class="text-sm text-[#767d9c]">Trống.</div>'}
+      </div>
+
+      <div class="space-y-2">
+        <div class="text-xs uppercase font-bold text-[#9fa6c2] px-1">Sổ tay riêng (${me.clues.length})</div>
+        ${me.clues.length ? me.clues.map(c=>`<div class="uo-doc space-y-2">
+          <div class="font-bold text-[#ebb05b]">${c.title}</div>
+          <div>${c.detail}</div>
+          <button onclick="App.shareNote('${c.key}')" class="px-3 py-1.5 rounded-xl bg-[#272c42] text-xs font-bold text-[#f3ece0] cursor-pointer">📤 Gửi vào Chat</button>
+        </div>`).join('') : '<div class="text-sm text-[#767d9c] text-center py-4">Chưa có ghi chép nào.</div>'}
       </div>`;
-    const pc = document.getElementById('p-chat'); if (pc) pc.scrollTop = pc.scrollHeight;
+  },
+
+  renderMore() {
+    const mount = document.getElementById('pane-more'), me = G.players[MY_SEAT], inExam = G.layer==='EXAM';
+    const sorted = [...G.players].sort((a,b) => b.credits-a.credits || b.totalScore-a.totalScore || b.mvpCount-a.mvpCount);
+    mount.innerHTML = `
+      <div class="rounded-2xl bg-[#121420] border-2 border-[#2d3249] p-3.5 space-y-2 text-sm">
+        <div class="flex justify-between font-bold"><span>${me.realName} (${me.roomId})</span><span class="text-[#ebb05b] mono">${me.credits}HP • ${me.points}đ</span></div>
+        <div class="text-xs text-[#9fa6c2]">Mức độ khỏe mạnh: ${me.hp}/${me.maxHp} • ${me.limbs} • Giấy miễn rớt ×${me.certificates}</div>
+      </div>
+
+      <div class="rounded-2xl bg-[#121420] border-2 border-[#2d3249] p-3.5 space-y-2">
+        <div class="text-xs uppercase font-bold text-[#ebb05b]">BXH Người Tham Gia (${G.players.length})</div>
+        ${sorted.map((p,i)=>`<div class="flex justify-between items-center py-1.5 border-b border-[#24283b] last:border-0 text-sm ${p.idx===MY_SEAT?'text-[#ebb05b] font-bold':''}">
+          <span>#${i+1} ${p.alias} ${p.idx===0?'👑':''} (${p.realName})</span>
+          <span class="mono text-xs">${p.credits}HP • ${p.totalScore}đ</span>
+        </div>`).join('')}
+      </div>
+
+      ${!inExam ? `
+        <div class="rounded-2xl bg-[#121420] border-2 border-[#2d3249] p-3.5 space-y-2.5">
+          <div class="flex justify-between items-center text-xs uppercase font-bold text-[#ebb05b]"><span>Cửa hàng sinh viên</span><span class="mono">${me.points} ĐTL</span></div>
+          ${SHOP_ITEMS.map(it=>{ const st=G.shopStock[it.id]||0, can=st>0&&me.points>=it.price; return `<div class="flex justify-between items-center gap-2 py-2 border-b border-[#24283b] last:border-0 text-sm">
+            <div><div class="font-semibold">${it.name}</div><div class="text-xs text-[#9fa6c2]">${it.desc} (Kho: ${st})</div></div>
+            <button onclick="KTX.buyShop('${it.id}')" ${can?'':'disabled'} class="shrink-0 px-3 py-1.5 rounded-xl mono font-bold text-xs ${can?'bg-[#b93845] text-white cursor-pointer':'bg-[#23273a] text-[#6d7491]'}">${it.price}đ</button>
+          </div>`; }).join('')}
+        </div>
+        <div class="rounded-2xl bg-[#121420] border-2 border-[#2d3249] p-3.5 space-y-2">
+          <div class="text-xs font-bold text-[#df5360]">[CSKH Online • -1 Học phần]</div>
+          <div class="flex gap-2"><input id="cs-inp" type="text" placeholder="Hỏi..." class="flex-1 px-3 py-2 rounded-xl bg-[#1a1d2b] border border-[#323750] text-sm"/><button onclick="KTX.askCS()" class="px-3.5 py-2 rounded-xl bg-[#b93845] text-white text-xs font-bold cursor-pointer">Gửi</button></div>
+        </div>` : ''}`;
+  },
+
+  renderChatFull() {
+    const list = document.getElementById('chat-messages');
+    const sel = document.getElementById('chat-target-sel');
+    if (!list || !sel || !G) return;
+    const others = G.players.filter(p => p.idx!==MY_SEAT && p.alive);
+    sel.innerHTML = `<option value="all">🌐 Kênh chung cả nhóm</option>` +
+      others.map(o => `<option value="${o.idx}" ${WHISPER_TO===o.idx?'selected':''}>📞 /call Nhắn mật ${o.alias}</option>`).join('');
+    list.innerHTML = '';
+    G.chat.filter(m => m.to==='all' || m.to===MY_SEAT || m.fromIdx===MY_SEAT).forEach(m => this.appendChatBubble(m, false));
+    list.scrollTop = list.scrollHeight;
+  },
+
+  appendChatBubble(m, autoScroll = true) {
+    const list = document.getElementById('chat-messages');
+    if (!list) return;
+    const div = document.createElement('div');
+    if (m.fromIdx === -1) {
+      div.className = 'text-center text-xs mono text-[#9fa6c2] py-1';
+      div.textContent = m.text;
+    } else {
+      const isMe = m.fromIdx === MY_SEAT, isW = m.to !== 'all';
+      const sender = G.players[m.fromIdx]?.alias || `Thí sinh #${m.fromIdx+1}`;
+      const toName = isW ? (G.players[m.to]?.alias || '') : '';
+      div.className = `rounded-2xl p-3 text-sm sm:text-base ${isW ? 'bg-[#332718] border-2 border-[#ebb05b]/60' : (isMe ? 'bg-[#361c25] border-2 border-[#df5360]/50 ml-5' : 'bg-[#23273a] border-2 border-[#343a54] mr-5')}`;
+      div.innerHTML = `<div class="flex justify-between text-xs mono text-[#9fa6c2] mb-1"><span>${sender}${isW?` → Mật ${toName}`:''}</span><span>${m.time}</span></div><div class="break-words whitespace-pre-line">${m.text.replace(/</g,'&lt;')}</div>`;
+    }
+    list.appendChild(div);
+    if (autoScroll) list.scrollTop = list.scrollHeight;
   }
 };
 
-Intro.initSeats();
+window.addEventListener('resize', () => { if (G) UI.applyTabVisibility(); });
+
+// Auto-fill ?room=KTX-XXXX invite link & switch to Join tab automatically!
 try {
   const qs = new URLSearchParams(location.search);
   const rc = qs.get('room');
   if (rc && document.getElementById('inp-join-code')) {
     document.getElementById('inp-join-code').value = rc.toUpperCase();
+    Intro.setMode('join');
   }
-} catch (e) {}
+} catch(e){}
 </script>
 </body>
 </html>
